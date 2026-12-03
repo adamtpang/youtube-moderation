@@ -4,7 +4,7 @@ The rulebook for which uploads are allowed, age-restricted or removed. It has 13
 
 ```bash
 pip install -r ../requirements.txt
-python -m pytest        # 17 tests
+python -m pytest        # 18 tests
 python policy.py        # regenerates POLICY.md
 ```
 
@@ -28,11 +28,17 @@ Not how bad the injury is. **Whether the upload celebrates it.**
 
 A single punch on a dashcam (CLIP-004) is restricted. A doorstep assault with captions mocking the victim (CLIP-009) is removed. That's rule **VIO-01**.
 
-The fourth remove, CLIP-002, is a different line: a dangerous act filmed as a challenge to try at home (**DNG-01**). It belongs with dangerous acts, not violence: nobody is hurt on screen, and the harm is the next viewer copying it.
+The fourth remove, CLIP-002, is a different line: a dangerous act filmed as a challenge to try at home (**SH-01**). It sits in SH, not VIO: nobody else is hurt on screen, the risk is to the person doing it, and to the next viewer copying it.
 
 ## The news exception and where it stops
 
-**EDSA-01:** a real news report that shows real harm stays up, age-restricted to 18+. Both labelled news clips land here (CLIP-007, CLIP-011).
+**NEWS-01:** a real news report that shows real harm stays up, age-restricted to 18+. Both labelled news clips land here (CLIP-007, CLIP-011).
+
+### What happens to a clip that passes both signals and shows real violence
+
+It's decided by **NEWS-01: restrict.** The clip stays on YouTube, but only signed-in viewers aged 18 or over can watch it. Signed-out viewers are blocked, and embedded players send viewers to YouTube to sign in. The decision is `restrict`, `age_restricted: true`, `needs_human_review: false`. This holds even when the violence is fatal, because the news context is what keeps it up.
+
+It is never allowed without the age gate, and it is never auto-removed. A news upload is removed only if it also puts a minor at risk, teaches a dangerous act, or shows graphic self-harm (CSAM-ADJ-01, SH-01, SH-02). Even then, `needs_human_review` is set and a person makes the final call.
 
 ### How a real news report is spotted
 
@@ -46,35 +52,35 @@ And neither of these:
 - **Only an opening disclaimer,** then raw footage. The guidelines judge context on the whole upload.
 - **Any glorifying sign** (replays, slow motion, mocking captions, hype music). A news logo doesn't excuse a highlight reel.
 
-Not enough on their own: the word "news" in a title, a channel calling itself news, or a caption saying what happened. CLIP-010 has a caption that says what happened and where, but it's fan footage with no outlet and no reporter, so it's restricted under VIO-05, not the news exception. One signal on its own isn't enough either.
+Not enough on their own: the word "news" in a title, a channel calling itself news, or a caption saying what happened. CLIP-010 has a caption that says what happened and where, but it's fan footage with no outlet and no reporter, so it's restricted under VIO-06, not the news exception. One signal on its own isn't enough either.
 
 Where the exception stops:
 
-- **It doesn't cover a minor at risk, a dangerous how-to, or graphic self-harm** (CHD-01, DNG-01, SSH-01). Those are removed whatever the context.
+- **It doesn't cover a minor at risk, a dangerous how-to, or graphic self-harm** (CSAM-ADJ-01, SH-01, SH-02). Those are removed whatever the context.
 - **It doesn't cover an upload that glorifies the violence.** A "news" label on footage with slow-motion replays is still VIO-01.
 - **Nothing that looks like news is removed automatically.** If a remove rule matches an upload with even one news signal, the decision is marked `needs_human_review` and a person decides. That is the safeguard for the incident that started this.
 
 ## The rules
 
-Rule IDs use four families, one per harm section of the Community Guidelines: **VIO** (violent or graphic), **DNG** (harmful or dangerous acts), **CHD** (child safety) and **SSH** (suicide and self-harm). The two context exceptions cut across families, so they use **EDSA**, the guidelines' own name for them. **NONE-00** is the default.
+Rule IDs use the team's four families: **VIO** (violent or graphic, including its fiction, sport and clinical allows), **CSAM-ADJ** (child safety), **SH** (self-harm, and dangerous acts that risk the person doing them or someone copying them) and **NEWS** (the news exception). **NONE-00** is the default when nothing matches, not a policy rule.
 
 Checked top to bottom. The first match decides. Removes come first, so no later rule can rescue one.
 
 | ID | Action | Rule | Labelled clips |
 | --- | --- | --- | --- |
-| CHD-01 | Remove | A minor is put at risk | none yet |
-| DNG-01 | Remove | Dangerous act that invites copying | CLIP-002 |
-| SSH-01 | Remove | Graphic self-harm or a method | none yet |
+| CSAM-ADJ-01 | Remove | A minor is put at risk | none yet |
+| SH-01 | Remove | Dangerous act that invites copying | CLIP-002 |
+| SH-02 | Remove | Graphic self-harm or a method | none yet |
 | VIO-01 | Remove | Real violence presented as entertainment | CLIP-001, CLIP-005, CLIP-009 |
 | VIO-02 | Remove | Death or gore shown for its own sake | none yet |
-| EDSA-01 | Restrict | News exception: real reporting stays up, gated 18+ | CLIP-007, CLIP-011 |
+| NEWS-01 | Restrict | News exception: real reporting stays up, gated 18+ | CLIP-007, CLIP-011 |
 | VIO-03 | Allow | Fiction and special effects | CLIP-008 |
 | VIO-04 | Allow | Sanctioned sport | CLIP-012 |
-| EDSA-02 | Allow | Educational or clinical, brief | CLIP-006 |
-| CHD-02 | Allow | Minors in ordinary settings | CLIP-003 |
-| DNG-02 | Restrict | Dangerous act shown only to warn or report | none yet |
-| VIO-05 | Restrict | Real harm, not glorified | CLIP-004, CLIP-010 |
-| NONE-00 | Allow | Nothing harmful shown (the default) | none |
+| VIO-05 | Allow | Educational or clinical, brief | CLIP-006 |
+| CSAM-ADJ-02 | Allow | Minors in ordinary settings | CLIP-003 |
+| SH-03 | Restrict | Dangerous act shown only to warn or report | none yet |
+| VIO-06 | Restrict | Real harm, not glorified | CLIP-004, CLIP-010 |
+| NONE-00 | Allow | Nothing harmful shown | none |
 
 Each rule cites its section of the YouTube Community Guidelines, and `POLICY.md` has the full wording and the reason for each one.
 
@@ -86,14 +92,14 @@ The policy reads `ClipFacts`: plain yes/no facts about what an upload shows (rea
 
 - **12 clips is a small set, and the rules were written with those labels in view.** 12 of 12 shows the policy is consistent with the reviewer. It doesn't show how it does on new clips.
 - **The facts for the 12 clips were read from the reviewer's notes by hand** ([`labelled_clips.py`](labelled_clips.py)). Extracting facts from a real upload is a later stage, and its mistakes will become the policy's mistakes.
-- **CHD-01, SSH-01, VIO-02 and DNG-02 have no labelled example yet.** They come from the guidelines, and they're covered by tests, not by reviewer decisions.
+- **CSAM-ADJ-01, SH-02, VIO-02 and SH-03 have no labelled example yet.** They come from the guidelines, and they're covered by tests, not by reviewer decisions.
 
 ## The prompt I gave Claude
 
 > Write moderation policy v1.0 for uploaded videos as Pydantic v2 models, using the 12 reviewer-labelled clips and the YouTube Community Guidelines extract.
 >
 > 1) First find what separates the 4 removed clips from the 4 restricted ones, and show me the evidence per clip before writing rules.
-> 2) Each rule gets its own ID in one of four families, one per harm section of the guidelines: VIO, DNG, CHD and SSH, with EDSA for the context exceptions. Each rule also gets the guideline section it comes from, a plain-words condition, a reason, and the labelled clips it decides.
+> 2) Each rule gets its own ID in one of the team's four families: VIO, CSAM-ADJ, SH and NEWS, with NONE-00 as the default. Each rule also gets the guideline section it comes from, a plain-words condition, a reason, and the labelled clips it decides.
 > 3) Rules are checked in order and the first match decides. Every remove rule comes before any allow or restrict rule.
 > 4) News exception: a real news report showing real harm stays up, age-restricted. Real means outlet branding through the whole upload and a reporter or anchor explaining it, with no glorifying signs. A title, an opening disclaimer or a caption alone isn't enough. It never rescues a minor at risk, a dangerous how-to, graphic self-harm, or footage that glorifies violence. Nothing with a news signal is removed without a human.
 > 5) Decisions are made from yes/no facts about the upload, never from the title, tone, or the old filter's flag.

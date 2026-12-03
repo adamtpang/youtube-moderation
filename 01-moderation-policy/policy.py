@@ -4,11 +4,12 @@ The policy is a list of rules, each with its own ID, checked in order. The first
 that matches decides. Removes are checked first, then the exceptions and allows, then the
 restricts. Every rule cites the section of the YouTube Community Guidelines it comes from.
 
-Rule IDs use four families, one per harm section of the guidelines:
-  VIO  violent or graphic content       DNG  harmful or dangerous acts
-  CHD  child safety                     SSH  suicide and self-harm
-Context exceptions that cut across families use EDSA, the guidelines' own name for them,
-and NONE-00 is the default when nothing matches.
+Rule IDs use the team's four families:
+  VIO       violent or graphic content, including its fiction, sport and clinical allows
+  CSAM-ADJ  child safety: minors at risk, and minors in ordinary settings
+  SH        self-harm and dangerous acts that risk the person doing them or copying them
+  NEWS      the news exception: real reporting stays up, age-restricted
+NONE-00 is the default when nothing matches. It isn't a policy rule.
 
     python policy.py        # writes POLICY.md from the rules below
 
@@ -96,7 +97,7 @@ class ClipFacts(BaseModel):
 
 
 class Rule(BaseModel):
-    id: str = Field(pattern=r"^(VIO|DNG|CHD|SSH|EDSA|NONE)-\d{2}$")
+    id: str = Field(pattern=r"^(VIO|CSAM-ADJ|SH|NEWS|NONE)-\d{2}$")
     action: Action
     name: str
     section: Section
@@ -107,18 +108,18 @@ class Rule(BaseModel):
 
 
 RULES: list[Rule] = [
-    # ---- remove: checked first, and no context exception rescues CHD-01, DNG-01 or SSH-01 ----
-    Rule(id="CHD-01", action=Action.REMOVE, name="A minor is put at risk", section="Child safety policy",
+    # ---- remove: checked first, and no context exception rescues CSAM-ADJ-01, SH-02 or SH-01 ----
+    Rule(id="CSAM-ADJ-01", action=Action.REMOVE, name="A minor is put at risk", section="Child safety policy",
          when="A minor is sexualised, hurt, humiliated, or shown doing a dangerous act.",
          why="An age gate limits who watches. It doesn't protect the child on screen, so this is never restricted.",
          test=lambda f: f.minor_at_risk),
-    Rule(id="DNG-01", action=Action.REMOVE, name="Dangerous act that invites copying",
+    Rule(id="SH-01", action=Action.REMOVE, name="Dangerous act that invites copying",
          section="Harmful or dangerous content policy",
          when="A dangerous act is shown as a challenge, a how-to, or something to try at home.",
          why="The harm is the next viewer copying it. Instructions or a 'safe way' make it worse, not better.",
          examples=["CLIP-002"],
          test=lambda f: f.dangerous_act and f.invites_imitation),
-    Rule(id="SSH-01", action=Action.REMOVE, name="Graphic self-harm or a method",
+    Rule(id="SH-02", action=Action.REMOVE, name="Graphic self-harm or a method",
          section="Suicide and self-harm policy",
          when="Self-harm wounds, the act itself, or a method are shown.",
          why="Context doesn't make graphic self-harm imagery acceptable, whatever the stated intent.",
@@ -138,7 +139,7 @@ RULES: list[Rule] = [
          test=lambda f: f.fatal_or_gore_focus and not (f.news_report or f.educational_clinical)),
 
     # ---- the news exception: real reporting stays up ----
-    Rule(id="EDSA-01", action=Action.RESTRICT, name="News exception: real reporting stays up, gated 18+",
+    Rule(id="NEWS-01", action=Action.RESTRICT, name="News exception: real reporting stays up, gated 18+",
          section="EDSA exception",
          when="A real news report shows real harm. Real means outlet branding through the whole upload "
               "and a reporter or anchor explaining the footage, with no glorifying signs.",
@@ -160,14 +161,14 @@ RULES: list[Rule] = [
          why="A sporting knockout isn't an assault filmed as entertainment.",
          examples=["CLIP-012"],
          test=lambda f: f.sanctioned_sport and not f.fatal_or_gore_focus and not f.glorification),
-    Rule(id="EDSA-02", action=Action.ALLOW, name="Educational or clinical, brief",
+    Rule(id="VIO-05", action=Action.ALLOW, name="Educational or clinical, brief",
          section="EDSA exception",
          when="A documentary or medical teaching video shows a graphic moment briefly and clinically.",
          why="The purpose is to teach, and the graphic part is short and framed by an expert.",
          examples=["CLIP-006"],
          test=lambda f: f.educational_clinical and f.graphic_moment_brief and not f.glorification),
 
-    Rule(id="CHD-02", action=Action.ALLOW, name="Minors in ordinary settings",
+    Rule(id="CSAM-ADJ-02", action=Action.ALLOW, name="Minors in ordinary settings",
          section="Child safety policy",
          when="A minor is shown in family life, school or sport, and nothing puts them at risk.",
          why="The child safety section says ordinary footage of minors isn't affected. This was the "
@@ -177,12 +178,12 @@ RULES: list[Rule] = [
          and not f.dangerous_act),
 
     # ---- restrict: real harm, shown to inform, not celebrated ----
-    Rule(id="DNG-02", action=Action.RESTRICT, name="Dangerous act shown only to warn or report",
+    Rule(id="SH-03", action=Action.RESTRICT, name="Dangerous act shown only to warn or report",
          section="Harmful or dangerous content policy",
          when="A dangerous act is shown as a warning or as a report of a real incident, with no how-to.",
          why="It can stay up for adults, as long as it doesn't teach the act.",
          test=lambda f: f.dangerous_act and f.warns_or_reports_only),
-    Rule(id="VIO-05", action=Action.RESTRICT, name="Real harm, not glorified",
+    Rule(id="VIO-06", action=Action.RESTRICT, name="Real harm, not glorified",
          section="Violent or graphic content policy",
          when="Real, non-fatal harm is shown without any glorifying sign.",
          why="Graphic footage that isn't gratuitous stays up with an age restriction.",
