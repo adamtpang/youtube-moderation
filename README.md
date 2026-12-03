@@ -1,0 +1,26 @@
+# YouTube Moderation
+
+An upload filter almost took down a real news report. This repo builds the rules and tools that decide which uploaded videos are allowed, age-restricted or removed, one stage at a time.
+
+Built for a 0.university work simulation, with Python, Pydantic and Claude Code. The data is simulated, and this project isn't affiliated with or endorsed by YouTube.
+
+## Results so far
+
+- The old filter agreed with a human reviewer on **4 of 12** labelled clips. Moderation policy v1.0 agrees on **12 of 12**.
+- The line between remove and restrict is whether an upload **celebrates** real harm, not how severe it is.
+- A real news report stays up, age-restricted, and is **never removed without a human**.
+
+## Stages
+
+| Stage | What it does |
+| --- | --- |
+| [01 Moderation policy](01-moderation-policy/) | Policy v1.0: 12 rules with IDs, as Pydantic models, each tied to the Community Guidelines. Includes the news exception and the remove line. [Read the policy](01-moderation-policy/POLICY.md). |
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python -m pytest
+```
+
+The labelled clips and the guidelines extract are simulation data and are not in the repo. Tests that need them skip without them.

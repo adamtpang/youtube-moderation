@@ -1,0 +1,10 @@
+# Simulation data is not published. Put the CSV and the guidelines extract in each stage's data/ folder.
+**/data/
+**/output/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+.vercel/
