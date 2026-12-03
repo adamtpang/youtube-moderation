@@ -4,6 +4,8 @@ An upload filter almost took down a real news report. This repo builds the rules
 
 Built for a 0.university work simulation, with Python, Pydantic and Claude Code. The data is simulated, and this project isn't affiliated with or endorsed by YouTube.
 
+**Site:** youtube-moderation.vercel.app is reserved and goes live with a later stage.
+
 ## Results so far
 
 - The old filter agreed with a human reviewer on **4 of 12** labelled clips. Moderation policy v1.0 agrees on **12 of 12**.
