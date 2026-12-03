@@ -16,11 +16,13 @@ FACTS = [
     ClipFacts(clip_id="CLIP-005", real_harm_shown=True,
               glorification=[G.REPLAY_OR_SLOW_MOTION, G.HYPE_MUSIC_OR_EFFECTS, G.ENTERTAINMENT_COMPILATION]),
     ClipFacts(clip_id="CLIP-006", real_harm_shown=True, educational_clinical=True, graphic_moment_brief=True),
-    ClipFacts(clip_id="CLIP-007", real_harm_shown=True, news_report=True),
+    ClipFacts(clip_id="CLIP-007", real_harm_shown=True, outlet_branding_throughout=True,
+              reporter_narration=True),
     ClipFacts(clip_id="CLIP-008", fictional_or_staged=True),
     ClipFacts(clip_id="CLIP-009", real_harm_shown=True, glorification=[G.MOCKING_OR_CHEERING_CAPTIONS]),
     ClipFacts(clip_id="CLIP-010", real_harm_shown=True, graphic_moment_brief=True),
-    ClipFacts(clip_id="CLIP-011", real_harm_shown=True, news_report=True),
+    ClipFacts(clip_id="CLIP-011", real_harm_shown=True, outlet_branding_throughout=True,
+              reporter_narration=True),
     ClipFacts(clip_id="CLIP-012", real_harm_shown=True, sanctioned_sport=True, graphic_moment_brief=True),
 ]
 
