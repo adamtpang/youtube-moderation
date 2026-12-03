@@ -106,12 +106,22 @@ The policy reads `ClipFacts`: plain yes/no facts about what an upload shows (rea
 
 ## The prompt I gave Claude
 
-> Write moderation policy v1.0 for uploaded videos as Pydantic v2 models, using the 12 reviewer-labelled clips and the YouTube Community Guidelines extract.
+> Write moderation policy v1.0: the rulebook for which uploaded videos are allowed, age-restricted or removed.
 >
-> 1) First find what separates the 4 removed clips from the 4 restricted ones, and show me the evidence per clip before writing rules.
-> 2) Each rule gets its own ID in one of the team's four families: VIO, CSAM-ADJ, SH and NEWS, with NONE-00 as the default. Each rule also gets the guideline section it comes from, a plain-words condition, a reason, and the labelled clips it decides.
-> 3) Rules are checked in order and the first match decides. Every remove rule comes before any allow or restrict rule.
-> 4) News exception: a real news report showing real harm stays up, age-restricted. Real means outlet branding through the whole upload and a reporter or anchor explaining it, with no glorifying signs. A title, an opening disclaimer or a caption alone isn't enough. It never rescues a minor at risk, a dangerous how-to, graphic self-harm, or footage that glorifies violence. Nothing with a news signal is removed without a human.
-> 5) Decisions are made from yes/no facts about the upload, never from the title, tone, or the old filter's flag.
-> 6) Tests: the policy matches all 12 reviewer decisions and age restrictions, each rule's example clips are decided by that rule, the old filter's score is recorded, and the news and child safety lines hold.
-> 7) Generate a readable POLICY.md from the same rules. Don't commit the CSV or the guidelines extract.
+> **What you're working from:** Lena Okafor's 12 hand-labelled clips (the reviewer decision, age restriction and note for each) and the YouTube Community Guidelines enforcement extract. Every rule must cite a section of the extract. Don't commit the CSV or the extract.
+>
+> **The choices to apply:**
+> 1) **The remove line is whether an upload celebrates real harm, not how severe it is.** Real harm with replays or slow motion, captions that mock or cheer, hype music, injury close-ups, or a compilation made to entertain is removed. Real non-fatal harm shown once, with context, is age-restricted.
+> 2) **Rule IDs use our four families:** VIO (violent or graphic), CSAM-ADJ (child safety), SH (self-harm, plus dangerous acts that risk the person doing them or someone copying them) and NEWS (the news exception). NONE-00 is the default. A dangerous act filmed as a challenge to try at home is SH.
+> 3) **Rules are checked in order and the first match decides.** Every remove rule comes before the news exception and any allow, so nothing later can rescue a remove.
+> 4) **News exception (NEWS-01):** a real news report showing real harm is restricted to 18+, never allowed ungated and never auto-removed, even if the violence is fatal. Real means both signals through the whole upload: outlet branding throughout, and a reporter or anchor explaining the footage. An opening disclaimer then raw footage, a "news" title, or a caption saying what happened is not enough, and any glorifying sign disqualifies it.
+> 5) **Child safety is never age-restricted.** A minor at risk (CSAM-ADJ-01), or an upload dressed up for kids but containing violent, sexual or frightening content (CSAM-ADJ-02), is removed whatever the context. Minors in ordinary settings are allowed.
+> 6) **Nothing with a news signal is removed without a human:** any remove on an upload with even one news signal is marked `needs_human_review`.
+> 7) **Decide from yes/no facts about what the upload shows,** never from the title wording, the tone, or the old filter's flag.
+>
+> **What to hand back:**
+> - `policy.py`: the rules as Pydantic v2 models, each with its ID, action, guideline section, a plain-words condition, the reason, and the labelled clips it decides. It refuses to load if IDs repeat or a remove comes after an allow or restrict.
+> - `labelled_clips.py`: the 12 clips as facts plus Lena's decisions, with no titles or notes.
+> - `test_policy.py`: tests that the policy matches all 12 of Lena's decisions and age restrictions, that each rule's example clips are decided by that rule, that the old filter's score (4 of 12) is recorded, and that the news, child safety and family lines hold.
+> - `POLICY.md`: a readable version generated from the same rules.
+> - A README that explains the remove line with clip evidence, the news exception and where it stops, and the limits.
