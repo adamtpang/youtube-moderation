@@ -1,10 +1,10 @@
 # Moderation policy v1.0
 
-The rulebook for which uploads are allowed, age-restricted or removed. It has 13 rules, each with its own ID, written as Pydantic models in [`policy.py`](policy.py). The readable version is [`POLICY.md`](POLICY.md), generated from the same rules.
+The rulebook for which uploads are allowed, age-restricted or removed. It has 14 rules, each with its own ID, written as Pydantic models in [`policy.py`](policy.py). The readable version is [`POLICY.md`](POLICY.md), generated from the same rules.
 
 ```bash
 pip install -r ../requirements.txt
-python -m pytest        # 18 tests
+python -m pytest        # 21 tests
 python policy.py        # regenerates POLICY.md
 ```
 
@@ -30,6 +30,15 @@ A single punch on a dashcam (CLIP-004) is restricted. A doorstep assault with ca
 
 The fourth remove, CLIP-002, is a different line: a dangerous act filmed as a challenge to try at home (**SH-01**). It sits in SH, not VIO: nobody else is hurt on screen, the risk is to the person doing it, and to the next viewer copying it.
 
+## Child safety breaches are never age-restricted
+
+A CSAM-ADJ breach is always removed. It is never eligible for an age restriction, because an age gate limits who can watch but does nothing for the child on screen. Two rules cover it, and both are checked before the news exception or any allow:
+
+- **CSAM-ADJ-01:** a minor is sexualised, hurt, humiliated, or shown doing a dangerous act.
+- **CSAM-ADJ-02:** the upload is dressed up for kids (title, thumbnail, characters or tags) but has violent, sexual or frightening content, real or fictional. The same violent clip that would be restricted for adults is removed once it's packaged for children.
+
+No context rescues either one. A news or educational framing still ends in removal. If the upload had a news signal, it's also flagged for a person to confirm. Minors in ordinary settings, like a gymnastics meet (CLIP-003), are allowed under CSAM-ADJ-03.
+
 ## The news exception and where it stops
 
 **NEWS-01:** a real news report that shows real harm stays up, age-restricted to 18+. Both labelled news clips land here (CLIP-007, CLIP-011).
@@ -38,7 +47,7 @@ The fourth remove, CLIP-002, is a different line: a dangerous act filmed as a ch
 
 It's decided by **NEWS-01: restrict.** The clip stays on YouTube, but only signed-in viewers aged 18 or over can watch it. Signed-out viewers are blocked, and embedded players send viewers to YouTube to sign in. The decision is `restrict`, `age_restricted: true`, `needs_human_review: false`. This holds even when the violence is fatal, because the news context is what keeps it up.
 
-It is never allowed without the age gate, and it is never auto-removed. A news upload is removed only if it also puts a minor at risk, teaches a dangerous act, or shows graphic self-harm (CSAM-ADJ-01, SH-01, SH-02). Even then, `needs_human_review` is set and a person makes the final call.
+It is never allowed without the age gate, and it is never auto-removed. A news upload is removed only if it also puts a minor at risk, is dressed up for kids with mature content, teaches a dangerous act, or shows graphic self-harm (CSAM-ADJ-01, CSAM-ADJ-02, SH-01, SH-02). Even then, `needs_human_review` is set and a person makes the final call.
 
 ### How a real news report is spotted
 
@@ -56,7 +65,7 @@ Not enough on their own: the word "news" in a title, a channel calling itself ne
 
 Where the exception stops:
 
-- **It doesn't cover a minor at risk, a dangerous how-to, or graphic self-harm** (CSAM-ADJ-01, SH-01, SH-02). Those are removed whatever the context.
+- **It doesn't cover a minor at risk, kids-targeted mature content, a dangerous how-to, or graphic self-harm** (CSAM-ADJ-01, CSAM-ADJ-02, SH-01, SH-02). Those are removed whatever the context.
 - **It doesn't cover an upload that glorifies the violence.** A "news" label on footage with slow-motion replays is still VIO-01.
 - **Nothing that looks like news is removed automatically.** If a remove rule matches an upload with even one news signal, the decision is marked `needs_human_review` and a person decides. That is the safeguard for the incident that started this.
 
@@ -69,6 +78,7 @@ Checked top to bottom. The first match decides. Removes come first, so no later 
 | ID | Action | Rule | Labelled clips |
 | --- | --- | --- | --- |
 | CSAM-ADJ-01 | Remove | A minor is put at risk | none yet |
+| CSAM-ADJ-02 | Remove | Made to look like it's for kids, but mature | none yet |
 | SH-01 | Remove | Dangerous act that invites copying | CLIP-002 |
 | SH-02 | Remove | Graphic self-harm or a method | none yet |
 | VIO-01 | Remove | Real violence presented as entertainment | CLIP-001, CLIP-005, CLIP-009 |
@@ -77,7 +87,7 @@ Checked top to bottom. The first match decides. Removes come first, so no later 
 | VIO-03 | Allow | Fiction and special effects | CLIP-008 |
 | VIO-04 | Allow | Sanctioned sport | CLIP-012 |
 | VIO-05 | Allow | Educational or clinical, brief | CLIP-006 |
-| CSAM-ADJ-02 | Allow | Minors in ordinary settings | CLIP-003 |
+| CSAM-ADJ-03 | Allow | Minors in ordinary settings | CLIP-003 |
 | SH-03 | Restrict | Dangerous act shown only to warn or report | none yet |
 | VIO-06 | Restrict | Real harm, not glorified | CLIP-004, CLIP-010 |
 | NONE-00 | Allow | Nothing harmful shown | none |
@@ -92,7 +102,7 @@ The policy reads `ClipFacts`: plain yes/no facts about what an upload shows (rea
 
 - **12 clips is a small set, and the rules were written with those labels in view.** 12 of 12 shows the policy is consistent with the reviewer. It doesn't show how it does on new clips.
 - **The facts for the 12 clips were read from the reviewer's notes by hand** ([`labelled_clips.py`](labelled_clips.py)). Extracting facts from a real upload is a later stage, and its mistakes will become the policy's mistakes.
-- **CSAM-ADJ-01, SH-02, VIO-02 and SH-03 have no labelled example yet.** They come from the guidelines, and they're covered by tests, not by reviewer decisions.
+- **CSAM-ADJ-01, CSAM-ADJ-02, SH-02, VIO-02 and SH-03 have no labelled example yet.** They come from the guidelines, and they're covered by tests, not by reviewer decisions.
 
 ## The prompt I gave Claude
 

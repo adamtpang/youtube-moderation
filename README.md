@@ -16,7 +16,7 @@ Built for a 0.university work simulation, with Python, Pydantic and Claude Code.
 
 | Stage | What it does |
 | --- | --- |
-| [01 Moderation policy](01-moderation-policy/) | Policy v1.0: 13 rules in four families (VIO, CSAM-ADJ, SH, NEWS), as Pydantic models, each tied to the Community Guidelines. Includes the news exception and the remove line. [Read the policy](01-moderation-policy/POLICY.md). |
+| [01 Moderation policy](01-moderation-policy/) | Policy v1.0: 14 rules in four families (VIO, CSAM-ADJ, SH, NEWS), as Pydantic models, each tied to the Community Guidelines. Includes the news exception and the remove line. [Read the policy](01-moderation-policy/POLICY.md). |
 
 ## Run it
 

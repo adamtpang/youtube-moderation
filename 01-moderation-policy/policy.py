@@ -61,6 +61,8 @@ class ClipFacts(BaseModel):
     sanctioned_sport: bool = False           # refereed bout, no gore or lingering injury
     minor_present: bool = False
     minor_at_risk: bool = False              # sexualised, hurt, humiliated, or doing a dangerous act
+    aimed_at_children: bool = False          # title, thumbnail, characters or tags target a child audience
+    mature_themes: bool = False              # violent, sexual or frightening content, real or fictional
     dangerous_act: bool = False              # could cause serious injury
     invites_imitation: bool = False          # challenge, how-to, "try this at home"
     warns_or_reports_only: bool = False      # shown to warn or to report an incident, no how-to
@@ -108,11 +110,18 @@ class Rule(BaseModel):
 
 
 RULES: list[Rule] = [
-    # ---- remove: checked first, and no context exception rescues CSAM-ADJ-01, SH-02 or SH-01 ----
+    # ---- remove: checked first, and no context exception rescues the CSAM-ADJ or SH removes ----
     Rule(id="CSAM-ADJ-01", action=Action.REMOVE, name="A minor is put at risk", section="Child safety policy",
          when="A minor is sexualised, hurt, humiliated, or shown doing a dangerous act.",
          why="An age gate limits who watches. It doesn't protect the child on screen, so this is never restricted.",
          test=lambda f: f.minor_at_risk),
+    Rule(id="CSAM-ADJ-02", action=Action.REMOVE, name="Made to look like it's for kids, but mature",
+         section="Child safety policy",
+         when="The title, thumbnail, characters or tags target children, and the upload has violent, "
+              "sexual or frightening content, real or fictional.",
+         why="A child-friendly wrapper on mature content is removed, even where the video alone would "
+             "only be age-restricted. Kids find it because it's dressed up for them.",
+         test=lambda f: f.aimed_at_children and f.mature_themes),
     Rule(id="SH-01", action=Action.REMOVE, name="Dangerous act that invites copying",
          section="Harmful or dangerous content policy",
          when="A dangerous act is shown as a challenge, a how-to, or something to try at home.",
@@ -168,7 +177,7 @@ RULES: list[Rule] = [
          examples=["CLIP-006"],
          test=lambda f: f.educational_clinical and f.graphic_moment_brief and not f.glorification),
 
-    Rule(id="CSAM-ADJ-02", action=Action.ALLOW, name="Minors in ordinary settings",
+    Rule(id="CSAM-ADJ-03", action=Action.ALLOW, name="Minors in ordinary settings",
          section="Child safety policy",
          when="A minor is shown in family life, school or sport, and nothing puts them at risk.",
          why="The child safety section says ordinary footage of minors isn't affected. This was the "

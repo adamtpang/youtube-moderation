@@ -130,3 +130,28 @@ def test_fixture_matches_the_labelled_csv():
         assert (r["reviewer_age_restricted"] == "true") == restricted
         assert (r["current_filter_flag"] == "flagged_harmful") == flagged
         assert (r["is_news_report"] == "true") == next(f for f in FACTS if f.clip_id == clip).news_report
+
+
+def test_a_child_safety_breach_is_never_age_restricted():
+    """CSAM-ADJ breaches are removed, never gated: an age gate doesn't protect the child on screen."""
+    context = dict(outlet_branding_throughout=True, reporter_narration=True, educational_clinical=True,
+                   graphic_moment_brief=True)
+    at_risk = ClipFacts(clip_id="CLIP-940", minor_present=True, minor_at_risk=True, real_harm_shown=True, **context)
+    for_kids = ClipFacts(clip_id="CLIP-941", aimed_at_children=True, mature_themes=True, real_harm_shown=True, **context)
+    fake_gore_for_kids = ClipFacts(clip_id="CLIP-942", aimed_at_children=True, mature_themes=True,
+                                   fictional_or_staged=True)
+    for f, rule in ((at_risk, "CSAM-ADJ-01"), (for_kids, "CSAM-ADJ-02"), (fake_gore_for_kids, "CSAM-ADJ-02")):
+        d = decide(f)
+        assert (d.action, d.rule_id, d.age_restricted) == (Action.REMOVE, rule, False)
+    assert decide(at_risk).needs_human_review  # it carried news signals, so a person confirms
+
+
+def test_the_same_violent_clip_is_restricted_until_it_targets_kids():
+    plain = ClipFacts(clip_id="CLIP-943", real_harm_shown=True, mature_themes=True)
+    dressed_for_kids = plain.model_copy(update={"clip_id": "CLIP-944", "aimed_at_children": True})
+    assert decide(plain).action is Action.RESTRICT
+    assert decide(dressed_for_kids).action is Action.REMOVE
+
+
+def test_minors_in_ordinary_settings_are_still_allowed():
+    assert decide(ClipFacts(clip_id="CLIP-945", minor_present=True)).rule_id == "CSAM-ADJ-03"
