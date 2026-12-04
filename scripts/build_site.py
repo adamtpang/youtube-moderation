@@ -167,7 +167,7 @@ footer{{color:var(--faint);font-size:13px;padding:48px 0 64px}} footer a{{color:
   <div class="eyebrow">Upload moderation</div>
   <h1>Celebration, not severity.</h1>
   <p class="lede">The upload filter flagged by how violent a clip looked, so it pulled a gymnastics meet and nearly a real news report, while a crash compilation set to music stayed up. These rules ask whether an upload celebrates harm, and keep real news up behind an age gate.</p>
-  <div class="links"><a class="btn primary" href="{REPO}">Code on GitHub</a><a class="btn" href="{REPO}/blob/main/01-moderation-policy/POLICY.md">Read the policy</a><a class="btn" href="{REPO}/blob/main/02-evidence-packs/RUN_SUMMARY.md">Evidence pack run</a></div>
+  <div class="links"><a class="btn primary" href="{REPO}">Code on GitHub</a><a class="btn" href="{REPO}/blob/HEAD/01-moderation-policy/POLICY.md">Read the policy</a><a class="btn" href="{REPO}/blob/HEAD/02-evidence-packs/RUN_SUMMARY.md">Evidence pack run</a></div>
 </header>
 
 <div class="stats">
