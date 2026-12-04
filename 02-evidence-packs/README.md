@@ -12,7 +12,7 @@ python -m pytest                       # 19 tests, including end to end on gener
 
 ## The run
 
-**[RUN_SUMMARY.md](RUN_SUMMARY.md)** has the result: 11 of 12 packs built from XD-Violence videos, with the frames, words, audio label and harm window of each, and a note on how well each XD video fits its row. CLIP-006 has no pack, because XD-Violence has no medical or clinical footage.
+**[RUN_SUMMARY.md](RUN_SUMMARY.md)** has the result: 12 of 12 packs built from XD-Violence videos, with the frames, words, audio label and harm window of each, and a note on how well each XD video fits its row. XD-Violence has no clinical wound footage, so CLIP-006 uses the closest fit: a narrated documentary segment about a medical recovery.
 
 Several XD videos are shorter than the reviewer's clips, or have their moment earlier than her window. For those, `sources.csv` gives `harm_start` and `harm_end`, which mark where the moment really is in the pack's clip seconds, and the summary marks the window as moved. Every other pack uses her window as is.
 

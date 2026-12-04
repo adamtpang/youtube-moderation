@@ -103,6 +103,8 @@ def page(rows: list[dict], s: dict) -> str:
     n = len(rows)
     families = len({r.id.rsplit("-", 1)[0] for r in RULES} - {"NONE"})
     missing = [r["id"] for r in rows if not r["pack"]]
+    gap = (f"{', '.join(missing)} has no pack." if missing else
+           "XD-Violence has no clinical wound footage, so CLIP-006 uses a narrated documentary about a medical recovery.")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -176,7 +178,7 @@ footer{{color:var(--faint);font-size:13px;padding:48px 0 64px}} footer a{{color:
   <div class="stat"><div class="n">{len(RULES)}</div><div class="l">rules in {families} families, checked in order, first match wins</div></div>
   <div class="stat"><div class="n">{s['packs']} of {n}</div><div class="l">clips with an evidence pack: a frame every 2 s and every word, timed</div></div>
 </div>
-<div class="banner"><b>Not every pack is a perfect stand-in.</b> {', '.join(missing) or 'No clip'} has no pack, because XD-Violence has no clinical footage. In {s['moved']} packs the video's moment can't sit on the reviewer's clock, so the pack marks where it really is. The run summary notes how well each video fits.</div>
+<div class="banner"><b>Not every pack is a perfect stand-in.</b> {gap} In {s['moved']} packs the video's moment can't sit on the reviewer's clock, so the pack marks where it really is. The run summary notes how well each video fits.</div>
 
 <h2>How it works</h2>
 <p class="sub">Each stage builds on the one before. Python, Pydantic, FFmpeg and faster-whisper, built with Claude Code.</p>
