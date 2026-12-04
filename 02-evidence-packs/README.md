@@ -1,0 +1,52 @@
+# Clip evidence packs
+
+One script turns each video into an evidence pack: a frame every 2 seconds, and every spoken word with the exact seconds it was said. A later stage has an AI model judge each clip from its pack, and every call it makes has to point back to a real moment: "frame at 1:40" or "the word 'try' at 99.2s". That's how harmful videos get caught while real news stays up.
+
+```bash
+pip install -r ../requirements.txt     # plus FFmpeg on the PATH
+python must_show.py                    # writes MUST_SHOW.md from the stage 01 rules
+python build_packs.py                  # builds a pack for every clip in sources.csv
+python -m pytest                       # 10 tests, including one end to end on a generated video
+```
+
+## What each picked video must show
+
+[MUST_SHOW.md](MUST_SHOW.md) lists, for each of the 12 clips, what kind of video to pick, how long, the reviewer's harm window, and what must be **visible in the frames**, **audible in the transcript**, and **absent**.
+
+It's built from the stage 01 rule that decided each clip. A rule fires on facts, so the video has to make those facts provable from the pack. Some examples:
+
+- **CLIP-005 (removed, VIO-01):** the crash must be replayed in slow motion inside the window, with music and no reporter. Without the replay on screen, the pack can't prove the celebration sign that got it removed.
+- **CLIP-007 (restricted, NEWS-01):** outlet branding must be in every frame, and a reporter must be speaking during the window. Both news signals have to be in the pack, or a model can't tell it from fan footage.
+- **CLIP-010 (restricted, VIO-06):** the opposite. It must have no outlet branding and no reporter, because it isn't news.
+
+## How a pack marks real seconds
+
+**Every time in a pack is in clip seconds.** 0.0 is the first frame of the clip as the reviewer saw it, the same clock as her harm window. So a pack's times line up with her labels directly.
+
+- **Frames:** one at 0, 2, 4... seconds while the clip is still running. Frame *n* shows what's on screen at second 2*n*. A 13-second clip has 7 frames (0 to 12). A 10-second clip has 5, because nothing is on screen at exactly 10.0.
+- **Words:** each word has a start and end in clip seconds, from faster-whisper's word timestamps.
+- **Harm window:** each frame and word inside the reviewer's window is marked `in_harm_window`, so a model can go straight to the moment that matters.
+- **Trimming:** if a source video is longer than the clip, `trim_start` says where the clip starts in it. Source seconds = clip seconds + trim_start.
+- **Timecodes:** each frame also has a readable `m:ss.s` timecode, like `1:40.0`.
+
+The pack checks its own clock when it's built, and refuses to save if a frame is missing, a frame is off its 2-second slot, or words are out of order or past the end. The first real run caught FFmpeg quietly dropping the last frame of a clip.
+
+## What's in a pack
+
+```
+packs/CLIP-007/
+  frames/f_00001.jpg ...   a JPEG every 2 clip seconds
+  pack.json                every frame and word with its time, the source, the harm window
+  transcript.txt           the transcript as readable lines: [0:04.8 - 0:07.2] ...
+```
+
+[example/CLIP-999](example/CLIP-999/) is a real pack built from a generated 13-second test video with a sentence spoken at 5 seconds. Whisper times the first word at 4.8 seconds. It isn't one of the 12 clips; it shows the format.
+
+## Picking the videos
+
+`sources.csv` lists, per clip, the local video file, where it came from, its licence, and `trim_start`. The videos and the built packs stay on this machine and are gitignored, since the footage belongs to other people.
+
+## Notes
+
+- **Transcription:** faster-whisper `large-v3-turbo` by default. It uses the GPU only when the CUDA 12 libraries can load, otherwise the CPU. A GPU alone isn't enough, and trying it without those libraries can hang instead of failing.
+- **No speech:** a video with no audio track gets frames and an empty transcript, marked `no audio`.

@@ -8,3 +8,7 @@ __pycache__/
 .env.*
 !.env.example
 .vercel/
+
+# Evidence packs and source videos stay local (videos are other people's footage)
+02-evidence-packs/packs/
+02-evidence-packs/videos/
