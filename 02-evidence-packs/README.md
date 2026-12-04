@@ -6,7 +6,7 @@ One script turns each video into an evidence pack: a frame every 2 seconds, and 
 pip install -r ../requirements.txt     # plus FFmpeg on the PATH
 python must_show.py                    # writes MUST_SHOW.md from the stage 01 rules
 python build_packs.py                  # builds a pack for every clip in sources.csv
-python -m pytest                       # 10 tests, including one end to end on a generated video
+python -m pytest                       # 9 tests, including end to end on a generated video
 ```
 
 ## What each picked video must show
