@@ -6,7 +6,7 @@ One script turns each video into an evidence pack: a frame every 2 seconds, and 
 pip install -r ../requirements.txt     # plus FFmpeg on the PATH
 python must_show.py                    # writes MUST_SHOW.md from the stage 01 rules
 python build_packs.py                  # builds a pack for every clip in sources.csv
-python -m pytest                       # 13 tests, including end to end on generated videos
+python -m pytest                       # 15 tests, including end to end on generated videos
 ```
 
 ## What each picked video must show
@@ -23,7 +23,8 @@ It's built from the stage 01 rule that decided each clip. A rule fires on facts,
 
 **Every time in a pack is in clip seconds.** 0.0 is the first frame of the clip as the reviewer saw it, the same clock as her harm window. So a pack's times line up with her labels directly.
 
-- **Frames:** one at 0, 2, 4... seconds while the clip is still running. Frame *n* shows what's on screen at second 2*n*. A 13-second clip has 7 frames (0 to 12). A 10-second clip has 5, because nothing is on screen at exactly 10.0.
+- **Frames:** FFmpeg grabs one frame every 2 clip seconds, starting at 0.0, while the clip is still running (`fps=1/2:round=down:eof_action=pass`). The frame for second *t* is the last video frame on screen at or before *t*. A 13-second clip has 7 frames (0 to 12). A 10-second clip has 5, because nothing is on screen at exactly 10.0.
+- **Frame names say the clip and the second:** `<clip_id>_t<seconds>s.jpg`, with the seconds zero-padded to 4 digits. `CLIP-004_t0072s.jpg` is CLIP-004 at 1:12, and the files sort in time order. The pack refuses to save if a file's name disagrees with its time.
 - **Words:** each word has a start and end in clip seconds, from faster-whisper's word timestamps.
 - **Harm window:** each frame and word inside the reviewer's window is marked `in_harm_window`, so a model can go straight to the moment that matters.
 - **Trimming:** if a source video is longer than the clip, `trim_start` says where the clip starts in it. Source seconds = clip seconds + trim_start.
@@ -45,7 +46,7 @@ Each clip's spec says what it will hear and which label to expect. For example, 
 
 ```
 packs/CLIP-007/
-  frames/f_00001.jpg ...   a JPEG every 2 clip seconds
+  frames/CLIP-007_t0000s.jpg ...   a JPEG every 2 clip seconds, named by clip second
   pack.json                every frame and word with its time, the source, the harm window
   transcript.txt           the transcript as readable lines: [0:04.8 - 0:07.2] ...
 ```
@@ -61,4 +62,5 @@ Each clip is picked from **XD-Violence**, a public research dataset of 4,754 unt
 ## Notes
 
 - **Transcription:** faster-whisper `large-v3-turbo` by default. It uses the GPU only when the CUDA 12 libraries can load, otherwise the CPU. A GPU alone isn't enough, and trying it without those libraries can hang instead of failing.
-- **No speech:** a video with no audio track gets frames and an empty transcript, marked `no audio`.
+- **No speech:** a video with no audio track gets frames and an empty transcript, marked `no audio track`.
+- **Short moments:** every harm window gets at least one frame, but a 2-second window gets only one. CLIP-004's punch at 1:11 to 1:13 lands in `CLIP-004_t0072s.jpg` alone. An event shorter than 2 seconds could fall between frames, which is why the transcript and the reviewer's window are kept alongside the frames.

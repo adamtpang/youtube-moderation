@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "01-moderation-policy"))
 
 from labelled_clips import FACTS  # noqa: E402
+from pack import FRAME_EVERY, frame_count, frame_name  # noqa: E402
 from policy import decide  # noqa: E402
 
 DATA = HERE / "data/reviewer_labelled_clips.csv"
@@ -124,6 +125,17 @@ def fmt(t: float) -> str:
     return f"{m}:{s:02d}"
 
 
+def frames_line(clip_id: str, duration: float, w: tuple[float, float] | None) -> str:
+    n = frame_count(duration)
+    first, last = frame_name(clip_id, 0), frame_name(clip_id, (n - 1) * FRAME_EVERY)
+    line = f"**Frames:** {n}, from `{first}` to `{last}`."
+    if w:
+        inside = [frame_name(clip_id, i * FRAME_EVERY) for i in range(n) if w[0] <= i * FRAME_EVERY <= w[1]]
+        shown = inside if len(inside) <= 3 else [inside[0], "...", inside[-1]]
+        line += f" Inside the harm window: {len(inside)} ({', '.join(f'`{x}`' if x != '...' else x for x in shown)})."
+    return line
+
+
 def markdown(rows: dict[str, dict]) -> str:
     rule = {f.clip_id: decide(f) for f in FACTS}
     out = ["# What each picked video must show", "",
@@ -147,7 +159,8 @@ def markdown(rows: dict[str, dict]) -> str:
                 f"**XD-Violence category:** {s.xd}",
                 f"**Pick:** {s.stand_in}, about {fmt(float(r['duration_seconds']))} long.",
                 f"**Harm window:** {fmt(w[0])} to {fmt(w[1])} ({w[0]:g}s to {w[1]:g}s)" if w else
-                "**Harm window:** none (nothing harmful to locate)", "",
+                "**Harm window:** none (nothing harmful to locate)",
+                frames_line(s.clip_id, float(r["duration_seconds"]), w), "",
                 "- **In the frames:** " + "; ".join(s.see),
                 "- **In the transcript:** " + "; ".join(s.hear),
                 f"- **What faster-whisper will listen to:** {s.listen}. Expected audio label: **{s.expect}**."]

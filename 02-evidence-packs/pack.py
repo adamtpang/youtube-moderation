@@ -20,6 +20,12 @@ from pydantic import BaseModel, Field, model_validator
 FRAME_EVERY = 2.0          # seconds between frames
 
 
+def frame_name(clip_id: str, t: float) -> str:
+    """The file name says which clip and which clip second it shows: CLIP-004_t0072s.jpg is
+    CLIP-004 at 1:12. Seconds are zero-padded to 4 digits so the files sort in time order."""
+    return f"{clip_id}_t{int(round(t)):04d}s.jpg"
+
+
 def frame_count(duration: float) -> int:
     """Frames at 0, 2, 4... seconds while the clip is still running: a 13s clip has 7
     (0 to 12), a 10s clip has 5 (0 to 8), because nothing is on screen at exactly 10.0s."""
@@ -114,6 +120,8 @@ class EvidencePack(BaseModel):
         for i, f in enumerate(self.frames):
             if f.index != i or abs(f.t - i * self.frame_every) > 1e-6:
                 raise ValueError(f"frame {i} is at {f.t}s, not {i * self.frame_every}s")
+            if not f.file.endswith(frame_name(self.clip_id, f.t)):
+                raise ValueError(f"frame {i} is named {f.file}, which doesn't say {f.t:g}s")
         last = 0.0
         for w in self.words:
             if w.start + 1e-6 < last:
@@ -139,11 +147,13 @@ def probe_duration(video: Path) -> float:
     return float(out.stdout.strip())
 
 
-def extract_frames(video: Path, out_dir: Path, trim_start: float, duration: float) -> list[tuple[int, float]]:
-    """One JPEG every 2 clip seconds. Frame n shows what's on screen at clip second 2n.
-    Returns (index, clip_seconds) for each frame written, read back from FFmpeg's own timestamps."""
+def extract_frames(video: Path, out_dir: Path, trim_start: float, duration: float,
+                   clip_id: str = "CLIP-000") -> list[tuple[int, float]]:
+    """One JPEG every 2 clip seconds. Frame n shows what's on screen at clip second 2n, and is
+    renamed to say so (see frame_name). Returns (index, clip_seconds) for each frame, read back
+    from FFmpeg's own timestamps."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    for old in out_dir.glob("f_*.jpg"):
+    for old in list(out_dir.glob("f_*.jpg")) + list(out_dir.glob("*_t*s.jpg")):
         old.unlink()
     cmd = ["ffmpeg", "-hide_banner", "-nostdin", "-y", "-ss", f"{trim_start:.3f}", "-i", str(video),
            "-t", f"{duration:.3f}", "-vf", f"fps=1/{FRAME_EVERY:g}:round=down:eof_action=pass,showinfo",
@@ -159,7 +169,13 @@ def extract_frames(video: Path, out_dir: Path, trim_start: float, duration: floa
     keep = frame_count(duration)
     for extra in files[keep:]:
         extra.unlink()
-    return [(i, round(t, 3)) for i, t in enumerate(stamps[:keep])]
+    out = []
+    for i, (f, t) in enumerate(zip(files[:keep], stamps[:keep])):
+        if abs(t - i * FRAME_EVERY) > 0.05:
+            raise RuntimeError(f"frame {i} came out at {t}s, not {i * FRAME_EVERY}s")
+        f.rename(out_dir / frame_name(clip_id, i * FRAME_EVERY))
+        out.append((i, round(t, 3)))
+    return out
 
 
 def extract_audio(video: Path, wav: Path, trim_start: float, duration: float) -> bool:
@@ -233,7 +249,7 @@ def build_pack(src: Source, out_root: Path, harm_window: tuple[float, float] | N
     length = probe_duration(video) - src.trim_start
     duration = round(min(src.duration or length, length), 3)
     pack_dir = out_root / src.clip_id
-    stamps = extract_frames(video, pack_dir / "frames", src.trim_start, duration)
+    stamps = extract_frames(video, pack_dir / "frames", src.trim_start, duration, src.clip_id)
 
     def inside(t0: float, t1: float | None = None) -> bool:
         if not harm_window:
@@ -242,7 +258,7 @@ def build_pack(src: Source, out_root: Path, harm_window: tuple[float, float] | N
         return (t1 if t1 is not None else t0) >= a and t0 <= b
 
     frames = [Frame(index=i, t=i * FRAME_EVERY, timecode=timecode(i * FRAME_EVERY),
-                    file=f"frames/f_{i + 1:05d}.jpg", in_harm_window=inside(i * FRAME_EVERY))
+                    file=f"frames/{frame_name(src.clip_id, i * FRAME_EVERY)}", in_harm_window=inside(i * FRAME_EVERY))
               for i, _ in stamps]
     wav = pack_dir / "audio.wav"
     segs, words, lang = [], [], ""

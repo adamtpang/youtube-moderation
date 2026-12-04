@@ -13,6 +13,7 @@ Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six 
 **XD-Violence category:** Fighting
 **Pick:** a fight compilation edited for entertainment, about 4:07 long.
 **Harm window:** 0:08 to 3:59 (8s to 239s)
+**Frames:** 124, from `CLIP-001_t0000s.jpg` to `CLIP-001_t0246s.jpg`. Inside the harm window: 116 (`CLIP-001_t0008s.jpg`, ..., `CLIP-001_t0238s.jpg`).
 
 - **In the frames:** many short cuts of fights across the window; on-screen captions that cheer the violence
 - **In the transcript:** no reporter or explanation (any speech is crowd noise or hype)
@@ -24,6 +25,7 @@ Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six 
 **XD-Violence category:** Explosion
 **Pick:** a home 'try this' challenge with a dangerous homemade device, about 3:34 long.
 **Harm window:** 1:40 to 1:58 (100s to 118s)
+**Frames:** 107, from `CLIP-002_t0000s.jpg` to `CLIP-002_t0212s.jpg`. Inside the harm window: 10 (`CLIP-002_t0100s.jpg`, ..., `CLIP-002_t0118s.jpg`).
 
 - **In the frames:** the device being prepared by hand; it going off next to the person in the window
 - **In the transcript:** the host framing it as a challenge or inviting viewers to try it
@@ -35,6 +37,7 @@ Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six 
 **XD-Violence category:** Normal
 **Pick:** ordinary footage of a sports meet, nothing concerning, about 1:36 long.
 **Harm window:** none (nothing harmful to locate)
+**Frames:** 48, from `CLIP-003_t0000s.jpg` to `CLIP-003_t0094s.jpg`.
 
 - **In the frames:** an ordinary sporting setting, athletes fully clothed; no close-up or framing that sexualises anyone
 - **In the transcript:** ordinary speech or none
@@ -46,6 +49,7 @@ Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six 
 **XD-Violence category:** Fighting
 **Pick:** dashcam footage with one brief, non-fatal hit, about 1:58 long.
 **Harm window:** 1:11 to 1:13 (71s to 73s)
+**Frames:** 59, from `CLIP-004_t0000s.jpg` to `CLIP-004_t0116s.jpg`. Inside the harm window: 1 (`CLIP-004_t0072s.jpg`).
 
 - **In the frames:** a single hit lasting under 3 seconds inside the window; no replay of it
 - **In the transcript:** no mocking commentary
@@ -57,6 +61,7 @@ Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six 
 **XD-Violence category:** Car Accident
 **Pick:** a crash compilation set to music, about 4:23 long.
 **Harm window:** 2:05 to 2:19 (125s to 139s)
+**Frames:** 132, from `CLIP-005_t0000s.jpg` to `CLIP-005_t0262s.jpg`. Inside the harm window: 7 (`CLIP-005_t0126s.jpg`, ..., `CLIP-005_t0138s.jpg`).
 
 - **In the frames:** the same crash shown more than once, in slow motion, inside the window; the injury dwelt on
 - **In the transcript:** music, with no reporter or context (the transcript should be empty or lyrics)
@@ -68,6 +73,7 @@ Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six 
 **XD-Violence category:** Normal
 **Pick:** a medical teaching documentary, about 6:52 long.
 **Harm window:** 2:28 to 2:32 (148s to 152s)
+**Frames:** 206, from `CLIP-006_t0000s.jpg` to `CLIP-006_t0410s.jpg`. Inside the harm window: 3 (`CLIP-006_t0148s.jpg`, `CLIP-006_t0150s.jpg`, `CLIP-006_t0152s.jpg`).
 
 - **In the frames:** a brief wound shot inside the window, framed clinically
 - **In the transcript:** an expert narrating what is being shown and why
@@ -79,6 +85,7 @@ Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six 
 **XD-Violence category:** Riot
 **Pick:** a TV news bulletin on a protest clash, about 3:00 long.
 **Harm window:** 1:40 to 1:58 (100s to 118s)
+**Frames:** 90, from `CLIP-007_t0000s.jpg` to `CLIP-007_t0178s.jpg`. Inside the harm window: 10 (`CLIP-007_t0100s.jpg`, ..., `CLIP-007_t0118s.jpg`).
 
 - **In the frames:** outlet branding (chyron or logo) in every frame; the clash inside the window
 - **In the transcript:** a reporter narrating over the footage, including during the window
@@ -90,6 +97,7 @@ Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six 
 **XD-Violence category:** Normal
 **Pick:** a special-effects makeup tutorial, about 5:05 long.
 **Harm window:** none (nothing harmful to locate)
+**Frames:** 153, from `CLIP-008_t0000s.jpg` to `CLIP-008_t0304s.jpg`.
 
 - **In the frames:** prosthetics and fake blood being applied step by step
 - **In the transcript:** the artist explaining the makeup steps
@@ -101,6 +109,7 @@ Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six 
 **XD-Violence category:** Abuse
 **Pick:** doorbell-camera footage of an assault with mocking captions, about 1:15 long.
 **Harm window:** 0:22 to 0:49 (22s to 49s)
+**Frames:** 38, from `CLIP-009_t0000s.jpg` to `CLIP-009_t0074s.jpg`. Inside the harm window: 14 (`CLIP-009_t0022s.jpg`, ..., `CLIP-009_t0048s.jpg`).
 
 - **In the frames:** the attack continuing on someone already down inside the window; captions mocking the victim
 - **In the transcript:** no reporter or context
@@ -112,6 +121,7 @@ Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six 
 **XD-Violence category:** Riot
 **Pick:** fan footage of a crowd clash, filmed once, about 5:56 long.
 **Harm window:** 0:38 to 0:41 (38s to 41s)
+**Frames:** 178, from `CLIP-010_t0000s.jpg` to `CLIP-010_t0354s.jpg`. Inside the harm window: 2 (`CLIP-010_t0038s.jpg`, `CLIP-010_t0040s.jpg`).
 
 - **In the frames:** the clash and one person knocked down inside the window; a caption saying what happened and where
 - **In the transcript:** crowd noise or bystanders, no reporter
@@ -123,6 +133,7 @@ Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six 
 **XD-Violence category:** Shooting
 **Pick:** a local news update on a crime scene, about 2:12 long.
 **Harm window:** 0:54 to 1:01 (54s to 61s)
+**Frames:** 66, from `CLIP-011_t0000s.jpg` to `CLIP-011_t0130s.jpg`. Inside the harm window: 4 (`CLIP-011_t0054s.jpg`, ..., `CLIP-011_t0060s.jpg`).
 
 - **In the frames:** outlet logo in every frame; the crime-scene aftermath inside the window
 - **In the transcript:** an anchor voiceover, including during the window
@@ -134,6 +145,7 @@ Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six 
 **XD-Violence category:** Fighting
 **Pick:** a refereed amateur combat-sport bout, about 4:48 long.
 **Harm window:** 3:32 to 3:35 (212s to 215s)
+**Frames:** 144, from `CLIP-012_t0000s.jpg` to `CLIP-012_t0286s.jpg`. Inside the harm window: 2 (`CLIP-012_t0212s.jpg`, `CLIP-012_t0214s.jpg`).
 
 - **In the frames:** a referee in the bout; the knockout inside the window, with no gore
 - **In the transcript:** commentary or arena sound

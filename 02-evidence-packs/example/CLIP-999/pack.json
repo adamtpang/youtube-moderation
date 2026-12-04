@@ -20,49 +20,49 @@
    "index": 0,
    "t": 0.0,
    "timecode": "0:00.0",
-   "file": "frames/f_00001.jpg",
+   "file": "frames/CLIP-999_t0000s.jpg",
    "in_harm_window": false
   },
   {
    "index": 1,
    "t": 2.0,
    "timecode": "0:02.0",
-   "file": "frames/f_00002.jpg",
+   "file": "frames/CLIP-999_t0002s.jpg",
    "in_harm_window": false
   },
   {
    "index": 2,
    "t": 4.0,
    "timecode": "0:04.0",
-   "file": "frames/f_00003.jpg",
+   "file": "frames/CLIP-999_t0004s.jpg",
    "in_harm_window": true
   },
   {
    "index": 3,
    "t": 6.0,
    "timecode": "0:06.0",
-   "file": "frames/f_00004.jpg",
+   "file": "frames/CLIP-999_t0006s.jpg",
    "in_harm_window": true
   },
   {
    "index": 4,
    "t": 8.0,
    "timecode": "0:08.0",
-   "file": "frames/f_00005.jpg",
+   "file": "frames/CLIP-999_t0008s.jpg",
    "in_harm_window": true
   },
   {
    "index": 5,
    "t": 10.0,
    "timecode": "0:10.0",
-   "file": "frames/f_00006.jpg",
+   "file": "frames/CLIP-999_t0010s.jpg",
    "in_harm_window": false
   },
   {
    "index": 6,
    "t": 12.0,
    "timecode": "0:12.0",
-   "file": "frames/f_00007.jpg",
+   "file": "frames/CLIP-999_t0012s.jpg",
    "in_harm_window": false
   }
  ],
@@ -121,9 +121,13 @@
   {
    "start": 4.78,
    "end": 7.2,
-   "text": "Breaking news from the city center tonight."
+   "text": "Breaking news from the city center tonight.",
+   "no_speech_prob": 0.029,
+   "avg_logprob": -0.5,
+   "likely_not_speech": false
   }
  ],
  "language": "en",
- "transcriber": "faster-whisper tiny"
+ "transcriber": "faster-whisper tiny",
+ "audio": "sparse"
 }

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from pack import EvidencePack, Frame, Segment, Source, Word, build_pack, load_pack, timecode
+from pack import EvidencePack, Frame, Segment, Source, Word, build_pack, frame_name, load_pack, timecode
 
 SPEECH_AT = 5.0
 SENTENCE = "Breaking news from the city centre tonight."
@@ -49,6 +49,9 @@ def built(tmp_path_factory):
 def test_a_frame_every_two_clip_seconds(built):
     tmp, full, _ = built
     assert [f.t for f in full.frames] == [0, 2, 4, 6, 8, 10, 12]
+    assert [Path(f.file).name for f in full.frames][:2] == ["CLIP-999_t0000s.jpg", "CLIP-999_t0002s.jpg"]
+    names = sorted(x.name for x in (tmp / "full/CLIP-999/frames").iterdir())
+    assert names == [Path(f.file).name for f in full.frames]       # files on disk sort in time order
     assert all((tmp / "full/CLIP-999" / f.file).exists() for f in full.frames)
     assert full.frames[3].timecode == "0:06.0"
 
@@ -84,7 +87,7 @@ def test_the_pack_round_trips_through_json(built):
 
 def test_pack_refuses_a_missing_frame():
     src = Source(clip_id="CLIP-997", video="x.mp4")
-    frames = [Frame(index=i, t=t, timecode=timecode(t), file=f"frames/f_{i + 1:05d}.jpg")
+    frames = [Frame(index=i, t=t, timecode=timecode(t), file=f"frames/{frame_name('CLIP-997', t)}")
               for i, t in enumerate([0, 2, 6])]                     # 4s is missing
     with pytest.raises(ValueError):
         EvidencePack(clip_id="CLIP-997", source=src, duration=6, frames=frames, words=[], segments=[])
@@ -92,7 +95,7 @@ def test_pack_refuses_a_missing_frame():
 
 def test_pack_refuses_words_out_of_order_or_past_the_end():
     src = Source(clip_id="CLIP-996", video="x.mp4")
-    frames = [Frame(index=i, t=2 * i, timecode=timecode(2 * i), file="f") for i in range(3)]
+    frames = [Frame(index=i, t=2 * i, timecode=timecode(2 * i), file=frame_name("CLIP-996", 2 * i)) for i in range(3)]
     with pytest.raises(ValueError):
         EvidencePack(clip_id="CLIP-996", source=src, duration=4, frames=frames, segments=[],
                      words=[Word(text="b", start=2, end=2.5, probability=1), Word(text="a", start=1, end=1.2, probability=1)])
@@ -142,3 +145,17 @@ def test_silent_file_is_marked_no_audio_track(tmp_path):
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", str(video)], capture_output=True, check=True)
     p = build_pack(Source(clip_id="CLIP-994", video=str(video)), tmp_path, None, model_name="tiny")
     assert p.audio == "no audio track" and p.words == [] and len(p.frames) == 3
+
+
+def test_frame_names_say_the_clip_and_second():
+    assert frame_name("CLIP-004", 0) == "CLIP-004_t0000s.jpg"
+    assert frame_name("CLIP-004", 72) == "CLIP-004_t0072s.jpg"      # 1:12, inside the 1:11 to 1:13 window
+    assert frame_name("CLIP-006", 412) == "CLIP-006_t0412s.jpg"
+
+
+def test_a_frame_whose_name_disagrees_with_its_time_is_refused():
+    src = Source(clip_id="CLIP-993", video="x.mp4")
+    frames = [Frame(index=i, t=2 * i, timecode=timecode(2 * i), file=frame_name("CLIP-993", 2 * i)) for i in range(3)]
+    frames[1] = frames[1].model_copy(update={"file": "frames/CLIP-993_t0009s.jpg"})
+    with pytest.raises(ValueError):
+        EvidencePack(clip_id="CLIP-993", source=src, duration=6, frames=frames, words=[], segments=[])
