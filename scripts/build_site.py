@@ -7,8 +7,8 @@ reviewer's call, the old filter's call and the policy's call, the 14 rules, and 
 pack built for each clip. Every number comes from the repo's code and data. No footage,
 frames or transcripts are published, only the YouTube links of the XD-Violence stand-ins.
 
-Same look as tesla-triage.vercel.app (near-black on white, one red accent, Panelo UI
-patterns: bordered stat cards, tonal pills, filter chips). After building, the shared PostHog
+Laid out like a creator studio dashboard (app bar, left navigation, dashboard cards, a content
+table with tabs), so it reads as a moderation tool. It uses no YouTube logo or wordmark. After building, the shared PostHog
 snippet is added with tools/analytics/posthog-rollout.mjs from the Aether workspace.
 """
 
@@ -41,11 +41,6 @@ def esc(x) -> str:
     return html.escape(str(x))
 
 
-def pill(action: str, restricted: bool = False) -> str:
-    label = {"remove": "Remove", "restrict": "Age-restrict", "allow": "Allow"}[action]
-    return f'<span class="pill {action}">{label}</span>'
-
-
 def clip_rows() -> tuple[list[dict], dict]:
     labels = load_rows()
     sources = {r["clip_id"]: r for r in csv.DictReader((ROOT / "02-evidence-packs/sources.csv").open(encoding="utf-8"))}
@@ -72,21 +67,46 @@ def clip_rows() -> tuple[list[dict], dict]:
     return rows, stats
 
 
+ICON = {
+    "remove": '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#cc0000" stroke-width="2"/><path d="M6 6l12 12" stroke="#cc0000" stroke-width="2"/></svg>',
+    "restrict": '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="#b06000" stroke-width="2"/><text x="12" y="15.5" text-anchor="middle" font-size="8" font-weight="700" fill="#b06000" font-family="Roboto,Arial">18+</text></svg>',
+    "allow": '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#2ba640" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="#2ba640" stroke-width="2"/></svg>',
+}
+STATUS = {"remove": "Removed", "restrict": "Age-restricted", "allow": "Allowed"}
+
+
+def status(action: str) -> str:
+    return f'<span class="status {action}">{ICON[action]}{STATUS[action]}</span>'
+
+
+def nav_icon(d: str) -> str:
+    return f'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+
+
+def clock(seconds: float) -> str:
+    m, s = divmod(int(seconds), 60)
+    return f"{m}:{s:02d}"
+
+
 def clip_table(rows: list[dict]) -> str:
     out = []
     for r in rows:
         p = r["pack"]
         if p:
             w = p.harm_window
-            win = f"{w[0]:g} to {w[1]:g} s{' (moved)' if r['moved'] else ''}" if w else "none"
-            pack = f"{len(p.frames)} frames, {p.audio}, window {win}"
-            xd = f'<a href="{esc(r["url"])}">{esc(r["xd"])}</a>'
+            win = f"{clock(w[0])} to {clock(w[1])}{' (moved)' if r['moved'] else ''}" if w else "none"
+            pack = f'<b>{len(p.frames)}</b> frames<span class="sub2">audio: {p.audio} · window: {win}</span>'
+            xd = f'<a href="{esc(r["url"])}">XD-Violence stand-in: {esc(r["xd"])}</a>'
+            length = clock(p.duration)
         else:
-            pack, xd = "not built", "no XD match"
-        old = ("flagged" if r["flagged"] else "passed") + ("" if r["filter_right"] else ' <span class="miss">wrong</span>')
-        out.append(f'<tr data-a="{r["decision"]}"><td class="mono">{r["id"]}</td><td>{esc(r["what"])}</td>'
-                   f'<td>{pill(r["decision"])}</td><td>{old}</td><td>{pill(r["policy"])} <span class="mono">{r["rule"]}</span></td>'
-                   f'<td>{xd}</td><td>{pack}</td></tr>')
+            pack, xd, length = "not built", "no XD-Violence match", ""
+        old = ("Flagged" if r["flagged"] else "Passed") + ("" if r["filter_right"] else '<span class="sub2 wrong">disagreed with reviewer</span>')
+        out.append(
+            f'<tr data-a="{r["decision"]}"><td><div class="vid"><div class="thumb"><span>{r["id"][-3:]}</span>'
+            f'<i>{length}</i></div><div><div class="vt">{esc(r["what"][0].upper() + r["what"][1:])}</div>'
+            f'<div class="sub2"><span class="mono">{r["id"]}</span> · {xd}</div></div></div></td>'
+            f'<td>{status(r["decision"])}</td><td>{old}</td>'
+            f'<td>{status(r["policy"])}<span class="sub2 mono">{r["rule"]}</span></td><td>{pack}</td></tr>')
     return "\n".join(out)
 
 
@@ -94,136 +114,170 @@ def rule_table() -> str:
     out = []
     for i, r in enumerate(RULES, 1):
         fam = FAMILY[r.id.rsplit("-", 1)[0]]
-        out.append(f'<tr><td>{i}</td><td class="mono">{r.id}</td><td>{fam}</td><td>{pill(r.action.value)}</td>'
-                   f'<td><b>{esc(r.name)}.</b> {esc(r.when)}</td></tr>')
+        out.append(f'<tr><td class="num">{i}</td><td><div class="vt">{esc(r.name)}</div>'
+                   f'<div class="sub2">{esc(r.when)}</div></td><td class="mono">{r.id}</td><td>{fam}</td>'
+                   f'<td>{status(r.action.value)}</td></tr>')
     return "\n".join(out)
 
 
 def page(rows: list[dict], s: dict) -> str:
     n = len(rows)
-    families = len({r.id.rsplit("-", 1)[0] for r in RULES} - {"NONE"})
+    fam_counts: dict[str, int] = {}
+    for r in RULES:
+        key = FAMILY[r.id.rsplit("-", 1)[0]]
+        fam_counts[key] = fam_counts.get(key, 0) + 1
+    families = len(fam_counts) - 1
+    fam_rows = "".join(f'<div class="kv"><span>{k}</span><b>{v}</b></div>' for k, v in fam_counts.items() if k != "Default")
+    packs = [r["pack"] for r in rows if r["pack"]]
+    frames, words = sum(len(p.frames) for p in packs), sum(len(p.words) for p in packs)
     missing = [r["id"] for r in rows if not r["pack"]]
     gap = (f"{', '.join(missing)} has no pack." if missing else
            "XD-Violence has no clinical wound footage, so CLIP-006 uses a narrated documentary about a medical recovery.")
+    count = {a: sum(r["decision"] == a for r in rows) for a in ("remove", "restrict", "allow")}
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YouTube Moderation: celebration, not severity</title>
+<title>Moderation Studio: celebration, not severity</title>
 <meta name="description" content="Upload rules that decide allow, age-restrict or remove. The old filter agreed with a human reviewer on {s['filter']} of {n} clips; policy v1.0 agrees on {s['policy']} of {n}. A work simulation project.">
-<meta property="og:title" content="YouTube Moderation: celebration, not severity">
+<meta property="og:title" content="Moderation Studio: celebration, not severity">
 <meta property="og:description" content="The old filter agreed with the reviewer on {s['filter']} of {n} clips. The new rules agree on {s['policy']} of {n}, and real news stays up.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c8262c'/><path d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff0033'/><path d='M16 6l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V9z' fill='white'/><path d='M12.5 16l2.5 2.5 4.5-5' stroke='%23ff0033' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
 <style>
-/* Same system as tesla-triage.vercel.app: near-black on white, one red accent, tonal pills and
-   bordered stat cards (Panelo UI patterns). No YouTube logo, wordmark or fonts. */
-:root{{--ink:#171a20;--muted:#5c5e62;--faint:#8e9095;--line:#e6e6e6;--soft:#f4f4f4;--bg:#fff;--red:#c8262c;
-  --font:'Inter',system-ui,-apple-system,"Segoe UI",sans-serif;}}
-*{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}}
-.wrap{{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
-header{{padding:64px 0 8px}}
-.eyebrow{{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}}
-h1{{font-size:clamp(34px,6vw,52px);font-weight:600;line-height:1.08;margin:.2em 0 .3em;letter-spacing:-.02em}}
-.lede{{font-size:clamp(17px,2.1vw,19px);color:var(--muted);max-width:740px;margin:0}}
-.links{{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}}
-.btn{{display:inline-block;padding:10px 20px;border-radius:6px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--bg)}}
-.btn:hover{{border-color:var(--ink)}}
-.btn.primary{{background:var(--red);border-color:var(--red);color:#fff}}
-.stats{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:36px 0 16px}}
-.stat{{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg)}}
-.stat .n{{font-size:30px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.15}}
-.stat .l{{font-size:13px;color:var(--muted);margin-top:6px}} .red{{color:var(--red)}}
-.banner{{border:1px solid #f1d29b;background:#fdf3e3;color:#4d3304;border-radius:10px;padding:14px 18px;font-size:15px;margin-bottom:8px}}
-.banner b{{color:#8a5a06}}
-h2{{font-size:24px;font-weight:600;margin:52px 0 6px;letter-spacing:-.01em}} .sub{{color:var(--muted);margin:0 0 18px;max-width:780px}}
-.steps{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
-.step{{border:1px solid var(--line);border-radius:10px;padding:18px}} .step b{{display:block;margin-bottom:6px;font-weight:600}} .step span{{font-size:14px;color:var(--muted)}}
-.callout{{background:var(--ink);color:#fff;padding:18px 20px;border-radius:10px;margin:24px 0;font-size:15px}}
-.callout b{{color:#ff8a8e}}
-.filters{{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}}
-.filters button{{font:inherit;font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}}
-.filters button.on{{background:var(--ink);color:#fff;border-color:var(--ink)}}
-.tablewrap{{overflow-x:auto;border:1px solid var(--line);border-radius:10px}}
-table{{border-collapse:collapse;width:100%;font-size:14px}} th,td{{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}}
-th{{position:sticky;top:0;background:var(--soft);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap}}
-td{{white-space:nowrap}} td.wide,#clips td:nth-child(2),#clips td:nth-child(7),#rules td:nth-child(5){{white-space:normal;min-width:220px}}
-.mono{{font-family:ui-monospace,Consolas,monospace;font-size:13px}} td a{{color:var(--ink)}}
-.pill{{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid}}
-.pill.remove{{background:#fdecec;border-color:#f3b9bb;color:#a3171d}}
-.pill.restrict{{background:#fdf3e3;border-color:#f1d29b;color:#8a5a06}}
-.pill.allow{{background:#e9f5ee;border-color:#b5dcc3;color:#1f6b3f}}
-.miss{{font-size:12px;font-weight:600;color:#a3171d;margin-left:4px}}
-details{{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:14px}} summary{{cursor:pointer;font-weight:600}}
-details p{{font-size:14px;color:var(--muted);margin:10px 0 0}}
-footer{{color:var(--faint);font-size:13px;padding:48px 0 64px}} footer a{{color:var(--muted)}}
-:focus-visible{{outline:2px solid var(--ink);outline-offset:2px}}
-@media (max-width:760px){{.stats{{grid-template-columns:1fr 1fr}} .steps{{grid-template-columns:1fr}} header{{padding-top:40px}}}}
+/* Laid out like a creator studio dashboard: app bar, left navigation, dashboard cards, a content
+   table with tabs. Roboto, near-black on white, blue actions, red used once. No YouTube logo,
+   wordmark or play-button mark; this is a simulation project and says so in the footer. */
+:root{{--ink:#0f0f0f;--muted:#606060;--line:#e5e5e5;--hover:#f2f2f2;--bg:#f9f9f9;--card:#fff;--blue:#065fd4;--red:#ff0033;
+  --font:Roboto,Arial,sans-serif;--mono:'Roboto Mono',ui-monospace,Consolas,monospace}}
+*{{box-sizing:border-box}} html{{scroll-behavior:smooth;scroll-padding-top:72px}}
+body{{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}}
+a{{color:var(--blue);text-decoration:none}} a:hover{{text-decoration:underline}}
+.bar{{position:fixed;inset:0 0 auto 0;height:56px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 16px;z-index:5}}
+.brand{{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:500;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}}
+.brand svg{{flex:none}}
+.search{{flex:1;max-width:560px;margin:0 auto;position:relative}}
+.search input{{width:100%;height:40px;border:1px solid var(--line);border-radius:999px;padding:0 16px 0 44px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)}}
+.search input:focus{{outline:none;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}}
+.search svg{{position:absolute;left:14px;top:9px;color:var(--muted)}}
+.create{{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:18px;background:var(--hover);color:var(--ink);font-weight:500;white-space:nowrap}}
+.create:hover{{background:#e5e5e5;text-decoration:none}}
+nav.side{{position:fixed;top:56px;bottom:0;left:0;width:240px;background:var(--card);border-right:1px solid var(--line);padding:20px 0;overflow:auto}}
+.who{{text-align:center;padding:0 16px 18px}} .avatar{{width:88px;height:88px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;margin:0 auto 12px;font-size:22px;font-weight:500}}
+.who b{{display:block;font-weight:500}} .who span{{color:var(--muted);font-size:12px}}
+nav.side a{{display:flex;align-items:center;gap:20px;height:44px;padding:0 24px;color:var(--ink);font-weight:500}}
+nav.side a:hover{{background:var(--hover);text-decoration:none}} nav.side a.on{{background:var(--hover);box-shadow:inset 4px 0 0 var(--red)}}
+nav.side a svg{{color:var(--muted)}} nav.side a.on svg{{color:var(--red)}}
+main{{margin:56px 0 0 240px;padding:24px 32px 64px;max-width:1500px}}
+h1{{font-size:25px;font-weight:500;margin:0 0 4px;letter-spacing:-.01em}} .lede{{color:var(--muted);max-width:820px;margin:0 0 24px;font-size:15px}}
+h2{{font-size:20px;font-weight:500;margin:40px 0 4px}} .sub{{color:var(--muted);margin:0 0 16px;max-width:820px}}
+.cards{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}}
+.card{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}}
+.card h3{{font-size:18px;font-weight:500;margin:0 0 4px}} .card .cap{{color:var(--muted);font-size:13px;margin:0 0 14px}}
+.big{{font-size:36px;font-weight:400;letter-spacing:-.01em;line-height:1.1;font-variant-numeric:tabular-nums}}
+.meter{{height:4px;border-radius:2px;background:var(--line);margin:8px 0 14px;overflow:hidden}} .meter i{{display:block;height:100%;background:var(--blue)}} .meter.old i{{background:#909090}}
+.kv{{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:13px}} .kv span{{color:var(--muted)}} .kv b{{font-weight:500}}
+.card .go{{display:inline-block;margin-top:14px;font-weight:500;text-transform:uppercase;letter-spacing:.01em}}
+.notice{{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:24px;color:var(--muted)}}
+.notice b{{color:var(--ink);font-weight:500}} .notice svg{{flex:none;color:var(--muted)}}
+.tabs{{display:flex;gap:28px;border-bottom:1px solid var(--line);margin:0 0 0;overflow-x:auto}}
+.tabs button{{font:inherit;font-size:15px;font-weight:500;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 0;cursor:pointer;white-space:nowrap}}
+.tabs button.on{{color:var(--ink);border-bottom-color:var(--ink)}}
+.sheet{{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}} .sheet .tabs{{padding:0 20px}}
+.scroll{{overflow-x:auto}}
+table{{border-collapse:collapse;width:100%}} th,td{{padding:12px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}}
+tr:last-child td{{border-bottom:0}} tbody tr:hover{{background:#fafafa}}
+th{{font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}}
+td{{font-size:13px}} td.num{{color:var(--muted);width:40px}}
+.vid{{display:flex;gap:14px;min-width:360px}} .thumb{{flex:none;width:120px;height:68px;border-radius:8px;background:linear-gradient(135deg,#3d3d3d,#0f0f0f);position:relative;display:grid;place-items:center;color:#fff}}
+.thumb span{{font-family:var(--mono);font-size:18px;font-weight:500;opacity:.9}} .thumb i{{position:absolute;right:4px;bottom:4px;font-style:normal;font-size:11px;font-weight:500;background:rgba(0,0,0,.8);border-radius:4px;padding:1px 4px}}
+.vt{{font-size:13.500px;font-weight:500;color:var(--ink)}} .sub2{{display:block;color:var(--muted);font-size:12px;margin-top:2px}} .sub2.wrong{{color:#cc0000}}
+.status{{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}} .mono{{font-family:var(--mono);font-size:12px}}
+#rules td:nth-child(2){{min-width:300px}} #clips td:nth-child(5){{min-width:190px}}
+.empty{{padding:28px;text-align:center;color:var(--muted);display:none}}
+footer{{color:var(--muted);font-size:12px;margin-top:40px;max-width:820px}}
+:focus-visible{{outline:2px solid var(--blue);outline-offset:2px}}
+@media (max-width:1100px){{.cards{{grid-template-columns:1fr 1fr}}}}
+@media (max-width:820px){{nav.side{{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:0;margin-top:56px;display:flex;overflow-x:auto}}
+  .who{{display:none}} nav.side a{{height:48px;padding:0 16px;gap:8px;white-space:nowrap}} nav.side a.on{{box-shadow:inset 0 -3px 0 var(--red)}}
+  main{{margin:0;padding:20px 16px 48px}} .cards{{grid-template-columns:1fr}} .create span{{display:none}} .brand{{font-size:18px}} .vid{{min-width:280px}} .thumb{{width:96px;height:54px}}}}
+@media (max-width:520px){{.search{{display:none}} .bar{{justify-content:space-between}}}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="eyebrow">Upload moderation</div>
-  <h1>Celebration, not severity.</h1>
+<div class="bar">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff0033"/><path d="M16 6l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V9z" fill="#fff"/><path d="M12.5 16l2.5 2.5 4.5-5" stroke="#ff0033" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Moderation Studio</a>
+  <label class="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="find" type="search" placeholder="Search across {n} clips" aria-label="Search clips"></label>
+  <a class="create" href="{REPO}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Source</span></a>
+</div>
+<nav class="side" aria-label="Sections">
+  <div class="who"><div class="avatar">v1.0</div><b>Moderation policy</b><span>Upload decisions</span></div>
+  <a class="on" href="#top">{nav_icon("M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z")}Dashboard</a>
+  <a href="#content">{nav_icon("M4 6h16v12H4zM10 9.500v5l4.5-2.500z")}Content</a>
+  <a href="#rulebook">{nav_icon("M6 4h12v16H6zM9 8h6M9 12h6M9 16h4")}Rules</a>
+  <a href="{REPO}/blob/HEAD/02-evidence-packs/RUN_SUMMARY.md">{nav_icon("M4 5h16v14H4zM4 15l5-4 4 3 3-2 4 3")}Evidence packs</a>
+  <a href="{REPO}/blob/HEAD/01-moderation-policy/POLICY.md">{nav_icon("M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z")}Policy</a>
+</nav>
+<main id="top">
+  <h1>Moderation dashboard</h1>
   <p class="lede">The upload filter flagged by how violent a clip looked, so it pulled a gymnastics meet and nearly a real news report, while a crash compilation set to music stayed up. These rules ask whether an upload celebrates harm, and keep real news up behind an age gate.</p>
-  <div class="links"><a class="btn primary" href="{REPO}">Code on GitHub</a><a class="btn" href="{REPO}/blob/HEAD/01-moderation-policy/POLICY.md">Read the policy</a><a class="btn" href="{REPO}/blob/HEAD/02-evidence-packs/RUN_SUMMARY.md">Evidence pack run</a></div>
-</header>
 
-<div class="stats">
-  <div class="stat"><div class="n red">{s['policy']} of {n}</div><div class="l">clips where the policy matches the human reviewer</div></div>
-  <div class="stat"><div class="n">{s['filter']} of {n}</div><div class="l">where the old filter matched her</div></div>
-  <div class="stat"><div class="n">{len(RULES)}</div><div class="l">rules in {families} families, checked in order, first match wins</div></div>
-  <div class="stat"><div class="n">{s['packs']} of {n}</div><div class="l">clips with an evidence pack: a frame every 2 s and every word, timed</div></div>
-</div>
-<div class="banner"><b>Not every pack is a perfect stand-in.</b> {gap} In {s['moved']} packs the video's moment can't sit on the reviewer's clock, so the pack marks where it really is. The run summary notes how well each video fits.</div>
+  <div class="cards">
+    <div class="card"><h3>Policy v1.0</h3><p class="cap">Agreement with the human reviewer</p>
+      <div class="big">{s['policy']} of {n}</div><div class="meter"><i style="width:{100 * s['policy'] // n}%"></i></div>
+      <div class="kv"><span>Old upload filter</span><b>{s['filter']} of {n}</b></div><div class="meter old" style="margin:0 0 6px"><i style="width:{100 * s['filter'] // n}%"></i></div>
+      <div class="kv"><span>Removed</span><b>{count['remove']}</b></div><div class="kv"><span>Age-restricted</span><b>{count['restrict']}</b></div><div class="kv"><span>Allowed</span><b>{count['allow']}</b></div>
+      <a class="go" href="#content">Go to content</a></div>
+    <div class="card"><h3>Rules</h3><p class="cap">Checked in order, first match wins</p>
+      <div class="big">{len(RULES)}</div><p class="cap" style="margin-top:6px">rules in {families} families. Every remove rule is checked before any allow rule.</p>
+      {fam_rows}
+      <a class="go" href="#rulebook">See the rules</a></div>
+    <div class="card"><h3>Evidence packs</h3><p class="cap">What a model will judge each clip from</p>
+      <div class="big">{s['packs']} of {n}</div><p class="cap" style="margin-top:6px">clips have a pack: a frame every 2 seconds and every spoken word, timed.</p>
+      <div class="kv"><span>Frames</span><b>{frames:,}</b></div><div class="kv"><span>Timed words</span><b>{words:,}</b></div><div class="kv"><span>Windows moved off the reviewer's clock</span><b>{s['moved']}</b></div>
+      <a class="go" href="{REPO}/blob/HEAD/02-evidence-packs/RUN_SUMMARY.md">Run summary</a></div>
+  </div>
 
-<h2>How it works</h2>
-<p class="sub">Each stage builds on the one before. Python, Pydantic, FFmpeg and faster-whisper, built with Claude Code.</p>
-<div class="steps">
-  <div class="step"><b>1. Moderation policy</b><span>{len(RULES)} rules decide allow, age-restrict or remove from yes/no facts about what an upload shows, never from its title or tone. Removes are checked first.</span></div>
-  <div class="step"><b>2. Evidence packs</b><span>One script turns each video into a pack: a frame every 2 clip seconds, named by second, and every spoken word with its time, on the reviewer's clock.</span></div>
-  <div class="step"><b>Next: decision page</b><span>A model judges each clip from its pack, and every call has to point back to a real frame or word.</span></div>
-</div>
+  <div class="notice"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.500v.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <div><b>The news exception.</b> A bulletin on a protest clash (CLIP-007) and fan footage of a crowd clash (CLIP-010) show the same kind of harm. The bulletin has outlet branding in every frame and a reporter talking through the moment, so it stays up, age-restricted, under NEWS-01. If a news clip ever matches a remove rule, a human checks it before it comes down.</div></div>
 
-<div class="callout"><b>The news exception.</b> A bulletin on a protest clash (CLIP-007) and fan footage of a crowd clash (CLIP-010) show the same kind of harm. The bulletin has outlet branding in every frame and a reporter talking through the moment, so it stays up, age-restricted, under NEWS-01. If a news clip ever matches a remove rule, a human checks it before it comes down.</div>
-
-<h2>The 12 labelled clips</h2>
-<p class="sub">Each clip with the reviewer's call, the old filter's, and the policy's, plus the XD-Violence video standing in for it and what its evidence pack holds.</p>
-<div class="filters" id="filters">
-  <button class="on" data-f="all">All {n}</button>
-  <button data-f="remove">Remove</button><button data-f="restrict">Age-restrict</button><button data-f="allow">Allow</button>
-</div>
-<div class="tablewrap"><table id="clips">
-<thead><tr><th>Clip</th><th>What it shows</th><th>Reviewer</th><th>Old filter</th><th>Policy and rule</th><th>XD stand-in</th><th>Evidence pack</th></tr></thead>
-<tbody id="q">
+  <h2 id="content">Content</h2>
+  <p class="sub">The 12 labelled clips: the reviewer's call, the old filter's, and the policy's, with what each evidence pack holds. Thumbnails are placeholders; no footage is hosted here.</p>
+  <div class="sheet">
+    <div class="tabs" id="tabs"><button class="on" data-f="all">All {n}</button><button data-f="remove">Removed {count['remove']}</button><button data-f="restrict">Age-restricted {count['restrict']}</button><button data-f="allow">Allowed {count['allow']}</button></div>
+    <div class="scroll"><table id="clips">
+    <thead><tr><th>Video</th><th>Reviewer</th><th>Old filter</th><th>Policy</th><th>Evidence pack</th></tr></thead>
+    <tbody id="q">
 {clip_table(rows)}
-</tbody></table></div>
+    </tbody></table></div>
+    <div class="empty" id="empty">No clips match.</div>
+  </div>
+  <div class="notice"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.500v.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <div><b>Not every pack is a perfect stand-in.</b> {gap} In {s['moved']} packs the video's moment can't sit on the reviewer's clock, so the pack marks where it really is. <a href="{REPO}/blob/HEAD/02-evidence-packs/RUN_SUMMARY.md">The run summary</a> notes how well each video fits.</div></div>
 
-<h2>The rules, in order</h2>
-<p class="sub">The first rule that fits decides. Every remove rule comes before every allow rule, so an exception can never let harmful content through.</p>
-<div class="tablewrap"><table id="rules">
-<thead><tr><th>#</th><th>Rule</th><th>Family</th><th>Action</th><th>When it fires</th></tr></thead>
-<tbody>
+  <h2 id="rulebook">Rules</h2>
+  <p class="sub">The first rule that fits decides. The remove line is celebration, not severity: replays, slow motion, mocking captions and hype music are signs an upload is enjoying the harm.</p>
+  <div class="sheet"><div class="scroll"><table id="rules">
+  <thead><tr><th>#</th><th>Rule</th><th>ID</th><th>Family</th><th>Action</th></tr></thead>
+  <tbody>
 {rule_table()}
-</tbody></table></div>
+  </tbody></table></div></div>
 
-<details><summary>Why celebration and not severity?</summary>
-<p>The reviewer removed a crash compilation set to music but age-restricted a bloodier news report. What split them wasn't how bad the injury was. It was replays, slow motion, mocking captions and hype music: signs the upload is enjoying the harm. That's the remove line in VIO-01.</p></details>
-
-<footer>
-  Built for a 0.university work simulation. The labels are simulated, and this project isn't affiliated with or endorsed by YouTube or Google. Stand-in videos are from the XD-Violence research dataset and are linked, not hosted.
-  <a href="{REPO}">Source on GitHub</a>.
-</footer>
-</div>
+  <footer>Built for a 0.university work simulation with Python, Pydantic, FFmpeg, faster-whisper and Claude Code. The labels are simulated. This is an independent portfolio project: it isn't made by, affiliated with or endorsed by YouTube or Google. Stand-in videos are from the XD-Violence research dataset and are linked, not hosted. <a href="{REPO}">Source on GitHub</a>.</footer>
+</main>
 <script>
-document.getElementById('filters').addEventListener('click',function(e){{
-  var b=e.target.closest('button'); if(!b) return;
-  this.querySelectorAll('button').forEach(function(x){{x.classList.toggle('on',x===b)}});
-  var f=b.dataset.f; document.querySelectorAll('#q tr').forEach(function(tr){{tr.style.display=(f==='all'||tr.dataset.a===f)?'':'none'}});
-}});
+(function(){{
+  var f='all',q='',rows=[].slice.call(document.querySelectorAll('#q tr')),empty=document.getElementById('empty');
+  function draw(){{var n=0;rows.forEach(function(tr){{var ok=(f==='all'||tr.dataset.a===f)&&(!q||tr.textContent.toLowerCase().indexOf(q)>-1);tr.style.display=ok?'':'none';n+=ok}});empty.style.display=n?'none':'block'}}
+  document.getElementById('tabs').addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;
+    this.querySelectorAll('button').forEach(function(x){{x.classList.toggle('on',x===b)}});f=b.dataset.f;draw()}});
+  document.getElementById('find').addEventListener('input',function(){{q=this.value.trim().toLowerCase();draw()}});
+  var links=[].slice.call(document.querySelectorAll('nav.side a[href^="#"]'));
+  addEventListener('scroll',function(){{var cur=links[0];links.forEach(function(a){{var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<140)cur=a}});
+    links.forEach(function(a){{a.classList.toggle('on',a===cur)}})}},{{passive:true}});
+}})();
 </script>
 </body>
 </html>
