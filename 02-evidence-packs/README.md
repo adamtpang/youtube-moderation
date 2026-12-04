@@ -6,7 +6,7 @@ One script turns each video into an evidence pack: a frame every 2 seconds, and 
 pip install -r ../requirements.txt     # plus FFmpeg on the PATH
 python must_show.py                    # writes MUST_SHOW.md from the stage 01 rules
 python build_packs.py                  # builds a pack for every clip in sources.csv
-python -m pytest                       # 9 tests, including end to end on a generated video
+python -m pytest                       # 13 tests, including end to end on generated videos
 ```
 
 ## What each picked video must show
@@ -30,6 +30,16 @@ It's built from the stage 01 rule that decided each clip. A rule fires on facts,
 - **Timecodes:** each frame also has a readable `m:ss.s` timecode, like `1:40.0`.
 
 The pack checks its own clock when it's built, and refuses to save if a frame is missing, a frame is off its 2-second slot, or words are out of order or past the end. The first real run caught FFmpeg quietly dropping the last frame of a clip.
+
+## What faster-whisper actually listens to
+
+faster-whisper turns anything audible into timed lines: speech, but also crowds, music and engines, where it can mishear or invent lines like "Thank you for watching". Several picks have no speech at all, so a pack records how far to trust its transcript:
+
+- **Per line:** Whisper's own `no_speech_prob` and `avg_logprob`. A line is marked `likely_not_speech` when Whisper itself doubts it was speech, or when it's one of Whisper's known invented lines.
+- **Per pack:** an audio label: **speech** (real speech for at least a fifth of the clip), **sparse** (a few real words), **none** (an audio track with nothing trustworthy), or **no audio track**.
+- **`trusted_words()`** returns only words from lines that look like real speech. A model citing the transcript uses these.
+
+Each clip's spec says what it will hear and which label to expect. For example, CLIP-005's crash compilation is music only, so its label should be **none**. CLIP-007's bulletin has a reporter talking through the harm window, so it should be **speech**. Evidence that's on screen, like CLIP-001's cheering captions, lives in the frames, not the transcript.
 
 ## What's in a pack
 

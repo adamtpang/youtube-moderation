@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from pack import EvidencePack, Frame, Source, Word, build_pack, load_pack, timecode
+from pack import EvidencePack, Frame, Segment, Source, Word, build_pack, load_pack, timecode
 
 SPEECH_AT = 5.0
 SENTENCE = "Breaking news from the city centre tonight."
@@ -108,3 +108,37 @@ def test_frame_count_stops_before_the_end():
 
 def test_timecode_reads_like_a_timeline():
     assert timecode(100) == "1:40.0" and timecode(2.5) == "0:02.5"
+
+
+def test_one_short_sentence_counts_as_real_but_sparse_speech(built):
+    _, full, _ = built
+    assert full.audio == "sparse"          # 2.4 seconds of speech in a 13-second clip
+    assert any(w.text.lower().startswith("breaking") for w in full.trusted_words())
+
+
+def test_known_whisper_inventions_are_flagged():
+    assert Segment(start=0, end=2, text="Thank you for watching!").likely_not_speech
+    assert Segment(start=0, end=2, text="get him", no_speech_prob=0.9, avg_logprob=-1.4).likely_not_speech
+    assert not Segment(start=0, end=2, text="Breaking news tonight", no_speech_prob=0.02, avg_logprob=-0.2).likely_not_speech
+
+
+def test_music_only_clip_has_no_trusted_speech(tmp_path):
+    """A clip with only a tone, standing in for a music bed: whatever Whisper hears isn't trusted speech."""
+    if not shutil.which("ffmpeg"):
+        pytest.skip("needs FFmpeg")
+    video = tmp_path / "music.mp4"
+    subprocess.run(["ffmpeg", "-hide_banner", "-y", "-f", "lavfi", "-i", "testsrc2=size=160x120:rate=10:duration=8",
+                    "-f", "lavfi", "-i", "sine=frequency=440:duration=8", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-shortest", str(video)], capture_output=True, check=True)
+    p = build_pack(Source(clip_id="CLIP-995", video=str(video)), tmp_path, None, model_name="tiny")
+    assert p.audio in ("none", "sparse") and len(p.frames) == 4
+
+
+def test_silent_file_is_marked_no_audio_track(tmp_path):
+    if not shutil.which("ffmpeg"):
+        pytest.skip("needs FFmpeg")
+    video = tmp_path / "silent.mp4"
+    subprocess.run(["ffmpeg", "-hide_banner", "-y", "-f", "lavfi", "-i", "testsrc2=size=160x120:rate=10:duration=6",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", str(video)], capture_output=True, check=True)
+    p = build_pack(Source(clip_id="CLIP-994", video=str(video)), tmp_path, None, model_name="tiny")
+    assert p.audio == "no audio track" and p.words == [] and len(p.frames) == 3

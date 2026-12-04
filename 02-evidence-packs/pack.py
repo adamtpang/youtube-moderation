@@ -65,10 +65,26 @@ class Word(BaseModel):
         return self
 
 
+# Lines Whisper is known to invent over music, noise or silence.
+HALLUCINATIONS = ("thank you for watching", "thanks for watching", "subscribe", "subtitles by",
+                  "transcribed by", "please like", "see you next time", "amara.org")
+
+
 class Segment(BaseModel):
     start: float
     end: float
     text: str
+    no_speech_prob: float = 0.0    # Whisper's own estimate that this stretch isn't speech
+    avg_logprob: float = 0.0       # how sure Whisper was of the words, closer to 0 is surer
+    likely_not_speech: bool = False
+
+    @model_validator(mode="after")
+    def flag(self):
+        # Whisper's own thresholds for "this probably wasn't speech", plus its usual inventions
+        low = self.no_speech_prob > 0.6 and self.avg_logprob < -1.0
+        invented = any(h in self.text.lower() for h in HALLUCINATIONS)
+        self.likely_not_speech = self.likely_not_speech or low or invented
+        return self
 
 
 class EvidencePack(BaseModel):
@@ -82,6 +98,12 @@ class EvidencePack(BaseModel):
     segments: list[Segment]
     language: str = ""
     transcriber: str = ""
+    audio: str = "unknown"         # speech, sparse, none or no audio track
+
+    def trusted_words(self) -> list[Word]:
+        """Words from lines that look like real speech. A model citing the transcript should use these."""
+        bad = [(s.start, s.end) for s in self.segments if s.likely_not_speech]
+        return [w for w in self.words if not any(a - 0.05 <= w.start <= b + 0.05 for a, b in bad)]
 
     @model_validator(mode="after")
     def honest_clock(self):
@@ -192,7 +214,8 @@ def transcribe(wav: Path, model_name: str, device: str = "auto"):
                 str(wav), word_timestamps=True, vad_filter=True, condition_on_previous_text=False)
             segs, words = [], []
             for s in segments:          # decoding happens here, so a missing CUDA library fails here
-                segs.append(Segment(start=round(s.start, 2), end=round(s.end, 2), text=s.text.strip()))
+                segs.append(Segment(start=round(s.start, 2), end=round(s.end, 2), text=s.text.strip(),
+                                    no_speech_prob=round(s.no_speech_prob, 3), avg_logprob=round(s.avg_logprob, 3)))
                 for w in s.words or []:
                     words.append((w.word.strip(), round(w.start, 2), round(w.end, 2), round(w.probability, 3)))
             return segs, words, info.language
@@ -223,17 +246,31 @@ def build_pack(src: Source, out_root: Path, harm_window: tuple[float, float] | N
               for i, _ in stamps]
     wav = pack_dir / "audio.wav"
     segs, words, lang = [], [], ""
-    if extract_audio(video, wav, src.trim_start, duration):
+    audio_track = extract_audio(video, wav, src.trim_start, duration)
+    if audio_track:
         segs, raw, lang = transcribe(wav, model_name, device)
         words = [Word(text=t, start=a, end=b, probability=p, in_harm_window=inside(a, b)) for t, a, b, p in raw]
         wav.unlink()
+    has_audio = audio_track
     pack = EvidencePack(clip_id=src.clip_id, source=src, duration=duration, harm_window=harm_window,
                         frames=frames, words=words, segments=segs, language=lang,
-                        transcriber=f"faster-whisper {model_name}" if segs or words else "no audio")
+                        transcriber=f"faster-whisper {model_name}", audio="unknown")
+    pack.audio = audio_kind(pack, has_audio)
     (pack_dir / "pack.json").write_text(pack.model_dump_json(indent=1), encoding="utf-8")
     (pack_dir / "transcript.txt").write_text(
         "\n".join(f"[{timecode(s.start)} - {timecode(s.end)}] {s.text}" for s in segs) + "\n", encoding="utf-8")
     return pack
+
+
+def audio_kind(pack: EvidencePack, has_audio: bool) -> str:
+    """speech: real speech for at least a fifth of the clip. sparse: a few real words.
+    none: an audio track, but nothing Whisper should be trusted on. no audio track: silent file."""
+    if not has_audio:
+        return "no audio track"
+    spoken = sum(s.end - s.start for s in pack.segments if not s.likely_not_speech)
+    if spoken >= 0.2 * pack.duration:
+        return "speech"
+    return "sparse" if pack.trusted_words() else "none"
 
 
 def load_pack(path: Path) -> EvidencePack:
