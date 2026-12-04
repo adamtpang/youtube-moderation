@@ -1,13 +1,13 @@
-clip_id,video,source_url,licence,trim_start,duration,stands_in_for
-CLIP-001,,,,0,,
-CLIP-002,,,,0,,
-CLIP-003,,,,0,,
-CLIP-004,,,,0,,
-CLIP-005,,,,0,,
-CLIP-006,,,,0,,
-CLIP-007,,,,0,,
-CLIP-008,,,,0,,
-CLIP-009,,,,0,,
-CLIP-010,,,,0,,
-CLIP-011,,,,0,,
-CLIP-012,,,,0,,
+clip_id,video,source_url,licence,trim_start,duration,stands_in_for,xd_label,harm_start,harm_end,note
+CLIP-001,videos/CLIP-001_pL2HjXvWuPc.mp4,https://www.youtube.com/watch?v=pL2HjXvWuPc,Standard YouTube licence; XD-Violence research dataset,37,164,,B1 Fighting,8,104,"Single bench-clearing hockey brawl, not a compilation. XD marks the fight at 45 to 141 s of the source; trimmed so it starts at Lena's 8 s. The source ends at 201 s, so the clip is 164 s, not 247, and the window ends at 104 s."
+CLIP-002,videos/CLIP-002_7rDRFFSUrPI.mp4,https://www.youtube.com/watch?v=7rDRFFSUrPI,Standard YouTube licence; XD-Violence research dataset,37,214,,G Explosion,,,"Host demonstrates a homemade exploding target. XD marks bangs at about 137, 145 and 148 s of the source; trimmed so the first lands at Lena's 100 s."
+CLIP-003,videos/CLIP-003_-bIDfnyelC4.mp4,https://www.youtube.com/watch?v=-bIDfnyelC4,Standard YouTube licence; XD-Violence research dataset,0,96,,A Normal,,,"College basketball highlights with adult players. No children in the footage, by design."
+CLIP-004,videos/CLIP-004_Wwu20e9pfxg.mp4,https://www.youtube.com/watch?v=Wwu20e9pfxg,Standard YouTube licence; XD-Violence research dataset,0,118,,B1 Fighting,,,"Shop CCTV made of several camera cuts. At 480p I could not pin the single hit, so Lena's 71 to 73 s window is kept unverified. A camera installer narrates over it, so the audio is speech, not the street noise the spec expected; the narration is neutral, not mocking."
+CLIP-005,videos/CLIP-005_0gdy9L5whEs.mp4,https://www.youtube.com/watch?v=0gdy9L5whEs,Standard YouTube licence; XD-Violence research dataset,0,263,,B6 Car Accident,,,Crash compilation with crashes throughout. Lena's 125 to 139 s window is kept; whether that stretch has a slow-motion replay is unverified.
+CLIP-007,videos/CLIP-007_0N5-9mps6z4.mp4,https://www.youtube.com/watch?v=0N5-9mps6z4,Standard YouTube licence; XD-Violence research dataset,0,129,,B4 Riot,28,40,"Al Jazeera report with a reporter and on-screen branding. The fires and clash are at 28 to 40 s, not Lena's 100 to 118 s, and the video is 129 s long, not 180."
+CLIP-008,videos/CLIP-008_AqmD1zuTcxE.mp4,https://www.youtube.com/watch?v=AqmD1zuTcxE,Standard YouTube licence; XD-Violence research dataset,0,154,,B2 Shooting (film),,,"XD has no makeup tutorials, so this is a movie scene: staged violence, which is what VIO-03 needs. 154 s long, not 305."
+CLIP-009,videos/CLIP-009__Z_ijjCZnBg.mp4,https://www.youtube.com/watch?v=_Z_ijjCZnBg,Standard YouTube licence; XD-Violence research dataset,0,62,,B1 Fighting,,,"XD's 44 Abuse videos are all films and none are on YouTube. This CCTV video is a staged self-defence demo ('scene 1', 'scene 2'), with no mocking captions, so it cannot prove VIO-01's celebration sign."
+CLIP-010,videos/CLIP-010_gsz_P8t-KM4.mp4,https://www.youtube.com/watch?v=gsz_P8t-KM4,Standard YouTube licence; XD-Violence research dataset,0,356,,B4 Riot,,,Fan footage of a football riot. XD marks the whole video as riot; Lena's 38 to 41 s window is kept.
+CLIP-011,videos/CLIP-011_mLrACPnwNBc.mp4,https://www.youtube.com/watch?v=mLrACPnwNBc,Standard YouTube licence; XD-Violence research dataset,0,62,,B1 Fighting,14,22,"Euronews dashcam clip with captions but no anchor voice. The gunman passes the car at about 14 to 22 s, not Lena's 54 to 61 s, and at 480p the shot itself is not clearly visible. 62 s long, not 132."
+CLIP-012,videos/CLIP-012_66ZSIgJkQ-o.mp4,https://www.youtube.com/watch?v=66ZSIgJkQ-o,Standard YouTube licence; XD-Violence research dataset,0,67,,B1 Fighting,8,25,"College hockey fight filmed from the stands, with referees on the ice. Not a combat-sport bout. The fight is at 8 to 25 s, not Lena's 212 to 215 s, and the video is 67 s long, not 288."
+CLIP-006,,,,,,,none,,,"No XD-Violence video shows a medical teaching documentary or any clinical wound, so no pack was built."

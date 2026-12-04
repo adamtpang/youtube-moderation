@@ -6,8 +6,15 @@ One script turns each video into an evidence pack: a frame every 2 seconds, and 
 pip install -r ../requirements.txt     # plus FFmpeg on the PATH
 python must_show.py                    # writes MUST_SHOW.md from the stage 01 rules
 python build_packs.py                  # builds a pack for every clip in sources.csv
+python summarize_packs.py              # writes RUN_SUMMARY.md from the built packs
 python -m pytest                       # 19 tests, including end to end on generated videos
 ```
+
+## The run
+
+**[RUN_SUMMARY.md](RUN_SUMMARY.md)** has the result: 11 of 12 packs built from XD-Violence videos, with the frames, words, audio label and harm window of each, and a note on how well each XD video fits its row. CLIP-006 has no pack, because XD-Violence has no medical or clinical footage.
+
+Several XD videos are shorter than the reviewer's clips, or have their moment earlier than her window. For those, `sources.csv` gives `harm_start` and `harm_end`, which mark where the moment really is in the pack's clip seconds, and the summary marks the window as moved. Every other pack uses her window as is.
 
 ## What each picked video must show
 
@@ -81,12 +88,22 @@ packs/CLIP-007/
 
 ## Picking the videos
 
+XD-Violence is shipped as large zip archives, but 2,560 of its videos are named after their YouTube source (`v=<id>__#...`), and 1,323 of those were still online. Each row's video was matched from those by its XD label and title, then downloaded with `yt-dlp` at 480p, one approved file at a time. Age-gated videos were skipped.
+
 Each clip is picked from **XD-Violence**, a public research dataset of 4,754 untrimmed videos with audio in six violence categories (Abuse, Car Accident, Explosion, Fighting, Riot, Shooting) plus normal videos. MUST_SHOW.md names the category for each row. XD's category is only where to look: the decision still comes from the stage 01 policy, so a refereed bout from XD's Fighting category is still allowed (VIO-04).
 
-`sources.csv` lists, per clip, the local video file, where it came from, its licence, and `trim_start`. The videos and the built packs stay on this machine and are gitignored, since the footage belongs to other people.
+`sources.csv` lists, per clip, the local video file, its YouTube source, its licence, its XD label, `trim_start`, the clip length, any moved harm window, and a note on fit. The videos and the built packs stay on this machine and are gitignored, since the footage belongs to other people.
 
 ## Notes
 
 - **Transcription:** faster-whisper `large-v3-turbo` by default. It uses the GPU only when the CUDA 12 libraries can load, otherwise the CPU. A GPU alone isn't enough, and trying it without those libraries can hang instead of failing.
 - **No speech:** a video with no audio track gets frames and an empty transcript, marked `no audio track`.
 - **Short moments:** every harm window gets at least one frame, but a 2-second window gets only one. CLIP-004's punch at 1:11 to 1:13 lands in `CLIP-004_t0072s.jpg` alone. An event shorter than 2 seconds could fall between frames, which is why the transcript and the reviewer's window are kept alongside the frames.
+
+## The prompt I gave Claude
+
+> build stage 02 in my youtube-moderation repo. lena's sheet (data/reviewer_labelled_clips.csv) has 12 clip_ids with durations and harm windows, and MUST_SHOW.md says what each video must show.
+>
+> fetching: for each row, find a video in the XD-Violence category listed in MUST_SHOW.md that shows what that row needs. before you download anything, show me the file name, source url, licence and size, and wait for my ok on each one. save to 02-evidence-packs/videos/ (gitignored) and add a row to sources.csv with clip_id, video, source_url, licence and trim_start, so the harmful moment lines up with lena's harm window. never fetch real footage of a child. CLIP-003 gets a stand-in with no kids in it, and the csv says it's a stand-in.
+>
+> the pack script: use ffmpeg to grab one frame every 2 clip seconds, named <clip_id>_t<seconds>s.jpg with 4-digit seconds. use faster-whisper with word timestamps. every time is in clip seconds, and source seconds = clip seconds + trim_start. each transcript line holds start, end, text, no_speech_prob, avg_logprob, likely_not_speech and in_harm_window. give each pack an audio label (speech, sparse, none, or no audio track). write packs/<clip_id>/ with frames/, pack.json and transcript.txt. refuse to save a pack if a frame is missing, a name disagrees with its time, or words are out of order. refuse a clip_id that isn't in lena's sheet, one listed twice, or a pack.json in the wrong folder. write pytest tests on a generated video, so the tests never download anything.

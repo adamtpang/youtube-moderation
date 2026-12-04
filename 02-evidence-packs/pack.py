@@ -165,10 +165,10 @@ def extract_frames(video: Path, out_dir: Path, trim_start: float, duration: floa
         raise RuntimeError(f"ffmpeg failed on {video}: {run.stderr[-400:]}")
     stamps = [float(m) for m in re.findall(r"pts_time:([0-9.]+)", run.stderr)]
     files = sorted(out_dir.glob("f_*.jpg"))
-    if len(stamps) != len(files):
-        raise RuntimeError(f"ffmpeg wrote {len(files)} frames but reported {len(stamps)} timestamps")
-    # keep only frames that fall inside the clip (fps can add one at the very end)
     keep = frame_count(duration)
+    # fps can report or write one extra frame at the very end; only the clip's own frames must exist
+    if min(len(files), len(stamps)) < keep:
+        raise RuntimeError(f"ffmpeg wrote {len(files)} frames ({len(stamps)} timestamps), the clip needs {keep}")
     for extra in files[keep:]:
         extra.unlink()
     out = []
