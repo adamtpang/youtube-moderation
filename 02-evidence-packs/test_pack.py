@@ -169,3 +169,30 @@ def test_a_frame_whose_name_disagrees_with_its_time_is_refused():
     frames[1] = frames[1].model_copy(update={"file": "frames/CLIP-993_t0009s.jpg"})
     with pytest.raises(ValueError):
         EvidencePack(clip_id="CLIP-993", source=src, duration=6, frames=frames, words=[], segments=[])
+
+
+def test_sources_must_be_the_reviewers_clips_each_once():
+    from build_packs import check_sources
+    labelled = {f"CLIP-{i:03d}" for i in range(1, 13)}
+    ok = [Source(clip_id="CLIP-001", video="a.mp4"), Source(clip_id="CLIP-012", video="b.mp4")]
+    check_sources(ok, labelled)
+    with pytest.raises(ValueError, match="not in the reviewer"):
+        check_sources([Source(clip_id="CLIP-013", video="c.mp4")], labelled)
+    with pytest.raises(ValueError, match="more than once"):
+        check_sources([Source(clip_id="CLIP-004", video="a.mp4"), Source(clip_id="CLIP-004", video="b.mp4")], labelled)
+
+
+def test_a_pack_in_the_wrong_folder_is_refused(built, tmp_path):
+    tmp, _, _ = built
+    wrong = tmp_path / "CLIP-004"
+    wrong.mkdir()
+    shutil.copy(tmp / "full/CLIP-999/pack.json", wrong / "pack.json")
+    with pytest.raises(ValueError, match="its folder is CLIP-004"):
+        load_pack(wrong / "pack.json")
+
+
+def test_each_pack_folder_holds_frames_json_and_transcript(built):
+    tmp, full, _ = built
+    folder = tmp / "full/CLIP-999"
+    assert sorted(x.name for x in folder.iterdir()) == ["frames", "pack.json", "transcript.txt"]
+    assert all(x.name.startswith("CLIP-999_t") for x in (folder / "frames").iterdir())

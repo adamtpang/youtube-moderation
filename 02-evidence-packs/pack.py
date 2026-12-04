@@ -293,4 +293,9 @@ def audio_kind(pack: EvidencePack, has_audio: bool) -> str:
 
 
 def load_pack(path: Path) -> EvidencePack:
-    return EvidencePack.model_validate(json.loads(Path(path).read_text(encoding="utf-8")))
+    """Load packs/<clip_id>/pack.json and check the folder and the pack agree on which clip it is."""
+    path = Path(path)
+    pack = EvidencePack.model_validate(json.loads(path.read_text(encoding="utf-8")))
+    if path.parent.name != pack.clip_id:
+        raise ValueError(f"{path} holds {pack.clip_id}, but its folder is {path.parent.name}")
+    return pack

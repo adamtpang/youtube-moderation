@@ -6,7 +6,7 @@ One script turns each video into an evidence pack: a frame every 2 seconds, and 
 pip install -r ../requirements.txt     # plus FFmpeg on the PATH
 python must_show.py                    # writes MUST_SHOW.md from the stage 01 rules
 python build_packs.py                  # builds a pack for every clip in sources.csv
-python -m pytest                       # 16 tests, including end to end on generated videos
+python -m pytest                       # 19 tests, including end to end on generated videos
 ```
 
 ## What each picked video must show
@@ -74,6 +74,8 @@ packs/CLIP-007/
   pack.json                every frame and word with its time, the source, the harm window
   transcript.txt           the transcript as readable lines: [0:04.8 - 0:07.2] ...
 ```
+
+**How the 12 packs stay apart:** each pack's folder is named exactly the `clip_id` from the reviewer's sheet (`CLIP-001` to `CLIP-012`), and the same id is in every frame's file name and inside `pack.json`. So a frame copied out of its folder still says which clip it came from. The builder refuses a `sources.csv` row whose `clip_id` isn't in the sheet, or that appears twice, and `load_pack` refuses a `pack.json` sitting in a folder with a different name. Source videos live apart in `videos/`; both `videos/` and `packs/` are gitignored.
 
 [example/CLIP-999](example/CLIP-999/) is a real pack built from a generated 13-second test video with a sentence spoken at 5 seconds. Whisper times the first word at 4.8 seconds. It isn't one of the 12 clips; it shows the format.
 

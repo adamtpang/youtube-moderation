@@ -34,6 +34,17 @@ def read_sources(path: Path) -> list[Source]:
                    stands_in_for=r.get("stands_in_for", "")) for r in rows]
 
 
+def check_sources(sources: list[Source], labelled: set[str]) -> None:
+    """Keep the 12 packs separate: every pack is one of the reviewer's clip_ids, once."""
+    ids = [s.clip_id for s in sources]
+    unknown = sorted(set(ids) - labelled)
+    if unknown:
+        raise ValueError(f"not in the reviewer's sheet: {', '.join(unknown)}")
+    dupes = sorted({i for i in ids if ids.count(i) > 1})
+    if dupes:
+        raise ValueError(f"listed more than once in sources.csv: {', '.join(dupes)}")
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("clips", nargs="*")
@@ -48,8 +59,9 @@ def main(argv: list[str]) -> int:
     if not sources:
         print("no clips with a video in sources.csv yet")
         return 1
+    check_sources(sources, set(labels))
     for src in sources:
-        window = harm_window(labels[src.clip_id]) if src.clip_id in labels else None
+        window = harm_window(labels[src.clip_id])
         pack = build_pack(src, Path(args.out), window, args.model, args.device)
         hits = pack.frames_in_window()
         print(f"{src.clip_id}: {len(pack.frames)} frames over {timecode(pack.duration)}, "
