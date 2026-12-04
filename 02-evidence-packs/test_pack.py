@@ -65,10 +65,20 @@ def test_words_carry_clip_second_times(built):
     assert all(a.start <= b.start for a, b in zip(full.words, full.words[1:]))
 
 
-def test_harm_window_is_marked_on_frames_and_words(built):
+def test_harm_window_is_marked_on_frames_words_and_lines(built):
     _, full, _ = built
     assert [f.t for f in full.frames_in_window()] == [4, 6, 8]
     assert any(w.in_harm_window for w in full.words)
+    assert full.segments[0].in_harm_window          # the sentence spoken at 5s overlaps the 4-8s window
+
+
+def test_every_time_in_a_line_is_in_clip_seconds(built):
+    _, full, trimmed = built
+    line = full.segments[0]
+    assert set(line.model_dump()) == {"start", "end", "text", "no_speech_prob", "avg_logprob",
+                                      "likely_not_speech", "in_harm_window"}
+    assert 0 <= line.start < line.end <= full.duration
+    assert trimmed.segments[0].start == pytest.approx(line.start - 3.0, abs=0.5)
 
 
 def test_trimming_moves_the_clock(built):

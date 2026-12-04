@@ -77,12 +77,14 @@ HALLUCINATIONS = ("thank you for watching", "thanks for watching", "subscribe", 
 
 
 class Segment(BaseModel):
-    start: float
-    end: float
+    """One transcript line. Times are clip seconds, rounded to hundredths."""
+    start: float = Field(ge=0)     # clip seconds
+    end: float = Field(ge=0)       # clip seconds
     text: str
     no_speech_prob: float = 0.0    # Whisper's own estimate that this stretch isn't speech
     avg_logprob: float = 0.0       # how sure Whisper was of the words, closer to 0 is surer
     likely_not_speech: bool = False
+    in_harm_window: bool = False   # the line overlaps the reviewer's harm window
 
     @model_validator(mode="after")
     def flag(self):
@@ -266,6 +268,7 @@ def build_pack(src: Source, out_root: Path, harm_window: tuple[float, float] | N
     if audio_track:
         segs, raw, lang = transcribe(wav, model_name, device)
         words = [Word(text=t, start=a, end=b, probability=p, in_harm_window=inside(a, b)) for t, a, b, p in raw]
+        segs = [g.model_copy(update={"in_harm_window": inside(g.start, g.end)}) for g in segs]
         wav.unlink()
     has_audio = audio_track
     pack = EvidencePack(clip_id=src.clip_id, source=src, duration=duration, harm_window=harm_window,

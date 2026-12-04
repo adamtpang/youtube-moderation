@@ -124,7 +124,8 @@
    "text": "Breaking news from the city center tonight.",
    "no_speech_prob": 0.029,
    "avg_logprob": -0.5,
-   "likely_not_speech": false
+   "likely_not_speech": false,
+   "in_harm_window": true
   }
  ],
  "language": "en",

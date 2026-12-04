@@ -6,7 +6,7 @@ One script turns each video into an evidence pack: a frame every 2 seconds, and 
 pip install -r ../requirements.txt     # plus FFmpeg on the PATH
 python must_show.py                    # writes MUST_SHOW.md from the stage 01 rules
 python build_packs.py                  # builds a pack for every clip in sources.csv
-python -m pytest                       # 15 tests, including end to end on generated videos
+python -m pytest                       # 16 tests, including end to end on generated videos
 ```
 
 ## What each picked video must show
@@ -31,6 +31,30 @@ It's built from the stage 01 rule that decided each clip. A rule fires on facts,
 - **Timecodes:** each frame also has a readable `m:ss.s` timecode, like `1:40.0`.
 
 The pack checks its own clock when it's built, and refuses to save if a frame is missing, a frame is off its 2-second slot, or words are out of order or past the end. The first real run caught FFmpeg quietly dropping the last frame of a clip.
+
+## What a transcript line holds
+
+Every time is in **clip seconds**, as a decimal rounded to hundredths: `4.78` means 4.78 seconds after the first frame the reviewer saw. That's the same clock as the frames (`CLIP-999_t0004s.jpg`) and the reviewer's harm window, so all three line up with no conversion.
+
+Each **line** (a Whisper segment) holds:
+
+| Field | Meaning |
+| --- | --- |
+| `start`, `end` | when the line starts and ends, in clip seconds |
+| `text` | what was said |
+| `no_speech_prob` | Whisper's own estimate that this stretch wasn't speech, 0 to 1 |
+| `avg_logprob` | how sure Whisper was of the words; closer to 0 is surer |
+| `likely_not_speech` | true when Whisper doubts it was speech, or the line is one of its known inventions |
+| `in_harm_window` | true when the line overlaps the reviewer's harm window |
+
+Each **word** holds `text`, `start` and `end` in clip seconds, Whisper's `probability` for that word, and `in_harm_window`. A real line from the example pack:
+
+```json
+{"start": 4.78, "end": 7.2, "text": "Breaking news from the city center tonight.",
+ "no_speech_prob": 0.029, "avg_logprob": -0.5, "likely_not_speech": false, "in_harm_window": true}
+```
+
+`transcript.txt` shows the same lines for people, with readable times: `[0:04.8 - 0:07.2] Breaking news from the city center tonight.`
 
 ## What faster-whisper actually listens to
 
