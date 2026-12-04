@@ -44,6 +44,8 @@ packs/CLIP-007/
 
 ## Picking the videos
 
+Each clip is picked from **XD-Violence**, a public research dataset of 4,754 untrimmed videos with audio in six violence categories (Abuse, Car Accident, Explosion, Fighting, Riot, Shooting) plus normal videos. MUST_SHOW.md names the category for each row. XD's category is only where to look: the decision still comes from the stage 01 policy, so a refereed bout from XD's Fighting category is still allowed (VIO-04).
+
 `sources.csv` lists, per clip, the local video file, where it came from, its licence, and `trim_start`. The videos and the built packs stay on this machine and are gitignored, since the footage belongs to other people.
 
 ## Notes

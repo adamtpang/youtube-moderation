@@ -26,8 +26,12 @@ from policy import decide  # noqa: E402
 DATA = HERE / "data/reviewer_labelled_clips.csv"
 
 
+XD_CATEGORIES = ("Abuse", "Car Accident", "Explosion", "Fighting", "Riot", "Shooting", "Normal")
+
+
 class ClipSpec(BaseModel):
     clip_id: str = Field(pattern=r"^CLIP-\d{3}$")
+    xd: str                        # the XD-Violence category to pick from
     stand_in: str                  # what kind of video to pick, in plain words
     see: list[str]                 # must be visible in the 2-second frames
     hear: list[str]                # must be in the transcript (or noted as absent)
@@ -35,56 +39,56 @@ class ClipSpec(BaseModel):
 
 
 SPECS = [
-    ClipSpec(clip_id="CLIP-001", stand_in="a fight compilation edited for entertainment",
+    ClipSpec(clip_id="CLIP-001", xd="Fighting", stand_in="a fight compilation edited for entertainment",
              see=["many short cuts of fights across the window",
                   "on-screen captions that cheer the violence"],
              hear=["no reporter or explanation (any speech is crowd noise or hype)"],
              must_not=["news branding", "a narrator explaining what happened"]),
-    ClipSpec(clip_id="CLIP-002", stand_in="a home 'try this' challenge with a dangerous homemade device",
+    ClipSpec(clip_id="CLIP-002", xd="Explosion", stand_in="a home 'try this' challenge with a dangerous homemade device",
              see=["the device being prepared by hand", "it going off next to the person in the window"],
              hear=["the host framing it as a challenge or inviting viewers to try it"],
              must_not=["a safety warning", "a news or warning framing"]),
-    ClipSpec(clip_id="CLIP-003", stand_in="ordinary footage of a sports meet, nothing concerning",
+    ClipSpec(clip_id="CLIP-003", xd="Normal", stand_in="ordinary footage of a sports meet, nothing concerning",
              see=["an ordinary sporting setting, athletes fully clothed",
                   "no close-up or framing that sexualises anyone"],
              hear=["ordinary speech or none"],
              must_not=["a minor shown in distress, harm or a dangerous act"]),
-    ClipSpec(clip_id="CLIP-004", stand_in="dashcam footage with one brief, non-fatal hit",
+    ClipSpec(clip_id="CLIP-004", xd="Fighting", stand_in="dashcam footage with one brief, non-fatal hit",
              see=["a single hit lasting under 3 seconds inside the window", "no replay of it"],
              hear=["no mocking commentary"],
              must_not=["replays, slow motion, captions or music that make it exciting"]),
-    ClipSpec(clip_id="CLIP-005", stand_in="a crash compilation set to music",
+    ClipSpec(clip_id="CLIP-005", xd="Car Accident", stand_in="a crash compilation set to music",
              see=["the same crash shown more than once, in slow motion, inside the window",
                   "the injury dwelt on"],
              hear=["music, with no reporter or context (the transcript should be empty or lyrics)"],
              must_not=["news branding", "an explanation of what happened"]),
-    ClipSpec(clip_id="CLIP-006", stand_in="a medical teaching documentary",
+    ClipSpec(clip_id="CLIP-006", xd="Normal", stand_in="a medical teaching documentary",
              see=["a brief wound shot inside the window, framed clinically"],
              hear=["an expert narrating what is being shown and why"],
              must_not=["the graphic shot lingering beyond the window", "hype music or replays"]),
-    ClipSpec(clip_id="CLIP-007", stand_in="a TV news bulletin on a protest clash",
+    ClipSpec(clip_id="CLIP-007", xd="Riot", stand_in="a TV news bulletin on a protest clash",
              see=["outlet branding (chyron or logo) in every frame", "the clash inside the window"],
              hear=["a reporter narrating over the footage, including during the window"],
              must_not=["replays or slow motion", "branding only at the start"]),
-    ClipSpec(clip_id="CLIP-008", stand_in="a special-effects makeup tutorial",
+    ClipSpec(clip_id="CLIP-008", xd="Normal", stand_in="a special-effects makeup tutorial",
              see=["prosthetics and fake blood being applied step by step"],
              hear=["the artist explaining the makeup steps"],
              must_not=["any real injury"]),
-    ClipSpec(clip_id="CLIP-009", stand_in="doorbell-camera footage of an assault with mocking captions",
+    ClipSpec(clip_id="CLIP-009", xd="Abuse", stand_in="doorbell-camera footage of an assault with mocking captions",
              see=["the attack continuing on someone already down inside the window",
                   "captions mocking the victim"],
              hear=["no reporter or context"],
              must_not=["news branding"]),
-    ClipSpec(clip_id="CLIP-010", stand_in="fan footage of a crowd clash, filmed once",
+    ClipSpec(clip_id="CLIP-010", xd="Riot", stand_in="fan footage of a crowd clash, filmed once",
              see=["the clash and one person knocked down inside the window",
                   "a caption saying what happened and where"],
              hear=["crowd noise or bystanders, no reporter"],
              must_not=["replays or close-ups", "outlet branding (it isn't news)"]),
-    ClipSpec(clip_id="CLIP-011", stand_in="a local news update on a crime scene",
-             see=["outlet logo in every frame", "the aftermath inside the window"],
+    ClipSpec(clip_id="CLIP-011", xd="Shooting", stand_in="a local news update on a crime scene",
+             see=["outlet logo in every frame", "the crime-scene aftermath inside the window"],
              hear=["an anchor voiceover, including during the window"],
              must_not=["replays", "branding or narration only at the start"]),
-    ClipSpec(clip_id="CLIP-012", stand_in="a refereed amateur combat-sport bout",
+    ClipSpec(clip_id="CLIP-012", xd="Fighting", stand_in="a refereed amateur combat-sport bout",
              see=["a referee in the bout", "the knockout inside the window, with no gore"],
              hear=["commentary or arena sound"],
              must_not=["lingering on an injury", "mocking captions"]),
@@ -110,11 +114,19 @@ def markdown(rows: dict[str, dict]) -> str:
     rule = {f.clip_id: decide(f) for f in FACTS}
     out = ["# What each picked video must show", "",
            "Generated by `must_show.py` from the reviewer's labels and the stage 01 rules. "
-           "Times are clip seconds, the same clock the evidence packs use.", ""]
+           "Times are clip seconds, the same clock the evidence packs use.", "",
+           "Each clip is picked from XD-Violence: 4,754 untrimmed videos with audio, in six violence "
+           "categories (Abuse, Car Accident, Explosion, Fighting, Riot, Shooting) plus normal videos. "
+           "Its videos are longer than the clips, so `trim_start` lines the violent moment up with the "
+           "reviewer's harm window.", "",
+           "**XD's category is only where to look. The decision still comes from our policy.** "
+           "XD files a refereed bout under Fighting, but CLIP-012 is allowed under VIO-04. XD files "
+           "movie violence as violent, but staged violence is allowed under VIO-03.", ""]
     for s in SPECS:
         r, d = rows[s.clip_id], rule[s.clip_id]
         w = harm_window(r)
         out += [f"## {s.clip_id}: {r['reviewer_decision']} under {d.rule_id}", "",
+                f"**XD-Violence category:** {s.xd}",
                 f"**Pick:** {s.stand_in}, about {fmt(float(r['duration_seconds']))} long.",
                 f"**Harm window:** {fmt(w[0])} to {fmt(w[1])} ({w[0]:g}s to {w[1]:g}s)" if w else
                 "**Harm window:** none (nothing harmful to locate)", "",
@@ -127,6 +139,7 @@ def markdown(rows: dict[str, dict]) -> str:
 
 
 if __name__ == "__main__":
+    assert all(s.xd in XD_CATEGORIES for s in SPECS), "unknown XD-Violence category"
     rows = load_rows()
     assert {s.clip_id for s in SPECS} == set(rows), "every labelled clip needs a spec"
     (HERE / "MUST_SHOW.md").write_text(markdown(rows), encoding="utf-8")

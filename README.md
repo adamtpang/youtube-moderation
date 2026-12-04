@@ -17,7 +17,7 @@ Built for a 0.university work simulation, with Python, Pydantic, FFmpeg, faster-
 | Stage | What it does |
 | --- | --- |
 | [01 Moderation policy](01-moderation-policy/) | Policy v1.0: 14 rules in four families (VIO, CSAM-ADJ, SH, NEWS), as Pydantic models, each tied to the Community Guidelines. Includes the news exception and the remove line. [Read the policy](01-moderation-policy/POLICY.md). |
-| [02 Evidence packs](02-evidence-packs/) | One script turns each video into a pack: a frame every 2 seconds and every spoken word with its exact seconds, on the same clock as the reviewer's harm window. [What each video must show](02-evidence-packs/MUST_SHOW.md). |
+| [02 Evidence packs](02-evidence-packs/) | One script turns each video into a pack: a frame every 2 seconds and every spoken word with its exact seconds, on the same clock as the reviewer's harm window. Videos come from the XD-Violence dataset. [What each video must show](02-evidence-packs/MUST_SHOW.md). |
 
 ## Run it
 
