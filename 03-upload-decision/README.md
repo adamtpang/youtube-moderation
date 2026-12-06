@@ -54,6 +54,16 @@ Frames are shrunk to 384x216 before sending, so each costs one image tile. The b
 
 The Gemini key lives in `.env` (`GEMINI_API_KEY=...`), which is gitignored. The code reads it from there or from the environment and never prints it. `.env.example` shows the format with no key in it.
 
+## The prompt I gave Claude Code
+
+> Write decide.py in 03-upload-decision. For one clip, it sends that clip's evidence pack from stage 02 (every frame, labelled with its file name and clip time, plus the timed transcript) and policy v1.0 from stage 01 to the Gemini API, and asks for allow, restrict or remove.
+>
+> Make Gemini answer in a Pydantic schema. Each finding has the rule ID, start and end in clip seconds, the frame files that show it, the exact words said if they matter, what's shown, and why it fits the rule. The answer also has the decision, the deciding rule, age_restricted and the two news signals.
+>
+> Then check every answer against the pack: real frames at the right time, quotes really in the transcript, the decision matching the rule's action. If the call fails, the answer doesn't fit the schema or any check fails, don't retry and never default to allow. Mark it human_review with the reasons and save Gemini's raw answer next to it. A remove on anything with a news signal always goes to a person.
+>
+> Never put Lena's labels, her harm window, the title or the old filter flag in the prompt, because next stage we score Gemini against her. Read the key from .env, never print it. Write tests with a fake Gemini so they run without a key. Look up the current Gemini docs first, don't go from memory.
+
 ## Model
 
 `gemini-4-hydrogen` by default: fast and cheap, with image input and structured output. `--model gemini-4-neon` or `gemini-4-carbon` for a stronger model.
