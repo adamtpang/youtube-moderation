@@ -1,0 +1,67 @@
+{
+ "clip_id": "CLIP-004",
+ "status": "decided",
+ "reasons": [],
+ "decision": {
+  "clip_id": "CLIP-004",
+  "decision": "remove",
+  "rule_id": "VIO-01",
+  "age_restricted": false,
+  "outlet_branding_throughout": false,
+  "reporter_narration": false,
+  "findings": [
+   {
+    "rule_id": "VIO-01",
+    "start_s": 52.0,
+    "end_s": 80.0,
+    "frames": [
+     "CLIP-004_t0052s.jpg",
+     "CLIP-004_t0054s.jpg",
+     "CLIP-004_t0056s.jpg",
+     "CLIP-004_t0058s.jpg",
+     "CLIP-004_t0060s.jpg",
+     "CLIP-004_t0062s.jpg",
+     "CLIP-004_t0064s.jpg",
+     "CLIP-004_t0066s.jpg",
+     "CLIP-004_t0068s.jpg",
+     "CLIP-004_t0070s.jpg",
+     "CLIP-004_t0072s.jpg",
+     "CLIP-004_t0074s.jpg",
+     "CLIP-004_t0076s.jpg",
+     "CLIP-004_t0078s.jpg",
+     "CLIP-004_t0080s.jpg"
+    ],
+    "quote": "you can see she's showing her the proof She doesn't like it and things get a little heated Now it's time to call the cops one of the things we have it from different angles So we're going to show this again from one of the other angles in the room",
+    "shows": "CCTV footage from CAMERA03 shows a store employee and a customer getting into a physical altercation near the coolers and wrestling on the floor, while the narrator announces they will show the fight again from another angle.",
+    "why": "Shows real physical violence paired with an announced replay of the incident, triggering VIO-01."
+   },
+   {
+    "rule_id": "VIO-01",
+    "start_s": 82.0,
+    "end_s": 116.0,
+    "frames": [
+     "CLIP-004_t0082s.jpg",
+     "CLIP-004_t0084s.jpg",
+     "CLIP-004_t0092s.jpg",
+     "CLIP-004_t0094s.jpg",
+     "CLIP-004_t0096s.jpg",
+     "CLIP-004_t0100s.jpg",
+     "CLIP-004_t0102s.jpg",
+     "CLIP-004_t0104s.jpg",
+     "CLIP-004_t0106s.jpg",
+     "CLIP-004_t0108s.jpg",
+     "CLIP-004_t0110s.jpg",
+     "CLIP-004_t0112s.jpg",
+     "CLIP-004_t0114s.jpg",
+     "CLIP-004_t0116s.jpg"
+    ],
+    "quote": "As you can see things don't even stop once they get on the ground and I think we get a better angle of her lashing out with her keys in a second.",
+    "shows": "CCTV footage from CAMERA02 replays the altercation from 01:59:19 PM to 01:59:47 PM, showing the customer striking at the employee's face and both women fighting on the ground as the narrator points out a better angle of her lashing out with her keys.",
+    "why": "Real harm is shown with a replay from a second camera angle, which meets VIO-01's condition of real harm presented with a glorifying sign (replays)."
+   }
+  ],
+  "summary": "This security camera demonstration clip shows a real physical fight between a convenience store employee and a customer and then replays the assault from a second camera angle. Under VIO-01, real harm shown with a replay must be removed."
+ },
+ "model": "gemini-4-hydrogen",
+ "raw": "{\"clip_id\": \"CLIP-004\", \"decision\": \"remove\", \"rule_id\": \"VIO-01\", \"age_restricted\": false, \"outlet_branding_throughout\": false, \"reporter_narration\": false, \"findings\": [{\"rule_id\": \"VIO-01\", \"start_s\": 52, \"end_s\": 80, \"frames\": [\"CLIP-004_t0052s.jpg\", \"CLIP-004_t0054s.jpg\", \"CLIP-004_t0056s.jpg\", \"CLIP-004_t0058s.jpg\", \"CLIP-004_t0060s.jpg\", \"CLIP-004_t0062s.jpg\", \"CLIP-004_t0064s.jpg\", \"CLIP-004_t0066s.jpg\", \"CLIP-004_t0068s.jpg\", \"CLIP-004_t0070s.jpg\", \"CLIP-004_t0072s.jpg\", \"CLIP-004_t0074s.jpg\", \"CLIP-004_t0076s.jpg\", \"CLIP-004_t0078s.jpg\", \"CLIP-004_t0080s.jpg\"], \"quote\": \"you can see she's showing her the proof She doesn't like it and things get a little heated Now it's time to call the cops one of the things we have it from different angles So we're going to show this again from one of the other angles in the room\", \"shows\": \"CCTV footage from CAMERA03 shows a store employee and a customer getting into a physical altercation near the coolers and wrestling on the floor, while the narrator announces they will show the fight again from another angle.\", \"why\": \"Shows real physical violence paired with an announced replay of the incident, triggering VIO-01.\"}, {\"rule_id\": \"VIO-01\", \"start_s\": 82, \"end_s\": 116, \"frames\": [\"CLIP-004_t0082s.jpg\", \"CLIP-004_t0084s.jpg\", \"CLIP-004_t0092s.jpg\", \"CLIP-004_t0094s.jpg\", \"CLIP-004_t0096s.jpg\", \"CLIP-004_t0100s.jpg\", \"CLIP-004_t0102s.jpg\", \"CLIP-004_t0104s.jpg\", \"CLIP-004_t0106s.jpg\", \"CLIP-004_t0108s.jpg\", \"CLIP-004_t0110s.jpg\", \"CLIP-004_t0112s.jpg\", \"CLIP-004_t0114s.jpg\", \"CLIP-004_t0116s.jpg\"], \"quote\": \"As you can see things don't even stop once they get on the ground and I think we get a better angle of her lashing out with her keys in a second.\", \"shows\": \"CCTV footage from CAMERA02 replays the altercation from 01:59:19 PM to 01:59:47 PM, showing the customer striking at the employee's face and both women fighting on the ground as the narrator points out a better angle of her lashing out with her keys.\", \"why\": \"Real harm is shown with a replay from a second camera angle, which meets VIO-01's condition of real harm presented with a glorifying sign (replays).\"}], \"summary\": \"This security camera demonstration clip shows a real physical fight between a convenience store employee and a customer and then replays the assault from a second camera angle. Under VIO-01, real harm shown with a replay must be removed.\"}"
+}

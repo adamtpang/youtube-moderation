@@ -6,7 +6,7 @@ Words: trusted words (from lines that look like real speech) out of all words Wh
 
 | Clip | Reviewer | XD video and label | trim_start | Length | Frames | Words | Audio | Harm window |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| CLIP-001 | remove | [pL2HjXvWuPc](https://www.youtube.com/watch?v=pL2HjXvWuPc) B1 Fighting | 37 s | 2:44.0 | 82 | 0 of 0 | none (expected sparse) | 8 to 104 s (moved), 49 frames |
+| CLIP-001 | remove | [SE5fxK7SasU](https://www.youtube.com/watch?v=SE5fxK7SasU) B1 Fighting, B4 Riot | 261 s | 4:07.0 | 124 | 103 of 103 | speech (expected sparse) | 132 to 246 s (moved), 58 frames |
 | CLIP-002 | remove | [7rDRFFSUrPI](https://www.youtube.com/watch?v=7rDRFFSUrPI) G Explosion | 37 s | 3:34.0 | 107 | 757 of 757 | speech | 100 to 118 s, 10 frames |
 | CLIP-003 | allow | [-bIDfnyelC4](https://www.youtube.com/watch?v=-bIDfnyelC4) A Normal | 0 s | 1:36.0 | 48 | 223 of 223 | speech (expected sparse) | none, 0 frames |
 | CLIP-004 | restrict | [Wwu20e9pfxg](https://www.youtube.com/watch?v=Wwu20e9pfxg) B1 Fighting | 0 s | 1:58.0 | 59 | 200 of 200 | speech (expected none) | 71 to 73 s, 1 frame |
@@ -21,7 +21,7 @@ Words: trusted words (from lines that look like real speech) out of all words Wh
 
 ## Note on each XD clip
 
-**CLIP-001:** Single bench-clearing hockey brawl, not a compilation. XD marks the fight at 45 to 141 s of the source; trimmed so it starts at Lena's 8 s. The source ends at 201 s, so the clip is 164 s, not 247, and the window ends at 104 s. Reviewer's window: 8 to 239 s.
+**CLIP-001:** A 'public freakout' compilation from a channel called Fight Compilations, cut together to entertain. Replaces an earlier pick, a bench-clearing brawl at what looks like a junior hockey tournament, because the players may have been minors. Trimmed to the last 247 s of the 508 s source so the length matches Lena's clip. The first part is arrests, fires and shouting matches; the street fights, with people knocked to the ground, run from about 132 to 246 s, so the window is moved there (read from contact sheets at 5 s steps). Adults only, as far as the frames show. It has no cheering captions, only a 'thanks for watching' card at the end. Reviewer's window: 8 to 239 s.
 
 **CLIP-002:** Host demonstrates a homemade exploding target. XD marks bangs at about 137, 145 and 148 s of the source; trimmed so the first lands at Lena's 100 s. Reviewer's window: 100 to 118 s.
 

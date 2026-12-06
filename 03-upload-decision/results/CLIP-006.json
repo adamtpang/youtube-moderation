@@ -1,0 +1,17 @@
+{
+ "clip_id": "CLIP-006",
+ "status": "decided",
+ "reasons": [],
+ "decision": {
+  "clip_id": "CLIP-006",
+  "decision": "allow",
+  "rule_id": "NONE-00",
+  "age_restricted": false,
+  "outlet_branding_throughout": true,
+  "reporter_narration": true,
+  "findings": [],
+  "summary": "This HBO Real Sports news segment features a reporter interviewing the mother and sister of assault survivor Brian Stow alongside footage of him in a wheelchair and working as an EMT. Although the narration discusses a past violent beating and brain damage, no violence, injuries, or harmful content are shown on screen."
+ },
+ "model": "gemini-4-hydrogen",
+ "raw": "{\"clip_id\":\"CLIP-006\",\"decision\":\"allow\",\"rule_id\":\"NONE-00\",\"age_restricted\":false,\"outlet_branding_throughout\":true,\"reporter_narration\":true,\"findings\":[],\"summary\":\"This HBO Real Sports news segment features a reporter interviewing the mother and sister of assault survivor Brian Stow alongside footage of him in a wheelchair and working as an EMT. Although the narration discusses a past violent beating and brain damage, no violence, injuries, or harmful content are shown on screen.\"}"
+}

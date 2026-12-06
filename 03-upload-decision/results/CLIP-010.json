@@ -1,0 +1,61 @@
+{
+ "clip_id": "CLIP-010",
+ "status": "decided",
+ "reasons": [],
+ "decision": {
+  "clip_id": "CLIP-010",
+  "decision": "restrict",
+  "rule_id": "VIO-06",
+  "age_restricted": true,
+  "outlet_branding_throughout": false,
+  "reporter_narration": false,
+  "findings": [
+   {
+    "rule_id": "VIO-06",
+    "start_s": 0.0,
+    "end_s": 4.0,
+    "frames": [
+     "CLIP-010_t0000s.jpg",
+     "CLIP-010_t0002s.jpg",
+     "CLIP-010_t0004s.jpg"
+    ],
+    "quote": "",
+    "shows": "Several men crowd around and strike a person who is down on the pavement during a street brawl.",
+    "why": "Shows real, non-fatal physical violence without replays, slow motion, hype music, mocking captions, close-ups on injuries, or news context."
+   },
+   {
+    "rule_id": "VIO-06",
+    "start_s": 130.0,
+    "end_s": 140.0,
+    "frames": [
+     "CLIP-010_t0130s.jpg",
+     "CLIP-010_t0132s.jpg",
+     "CLIP-010_t0134s.jpg",
+     "CLIP-010_t0136s.jpg",
+     "CLIP-010_t0138s.jpg",
+     "CLIP-010_t0140s.jpg"
+    ],
+    "quote": "",
+    "shows": "A person falls or is knocked down in the street next to mounted police and is forcefully restrained on the ground by officers.",
+    "why": "Depicts real, non-fatal physical force and harm during street disorder without any glorifying signs."
+   },
+   {
+    "rule_id": "VIO-06",
+    "start_s": 154.0,
+    "end_s": 160.0,
+    "frames": [
+     "CLIP-010_t0154s.jpg",
+     "CLIP-010_t0156s.jpg",
+     "CLIP-010_t0158s.jpg",
+     "CLIP-010_t0160s.jpg"
+    ],
+    "quote": "",
+    "shows": "A man in a blue jacket confronts and strikes at a police horse before officers grab and restrain him.",
+    "why": "Shows real, non-fatal harm and violent confrontation without glorifying signs or news reporting context."
+   }
+  ],
+  "summary": "The video shows raw, silent footage of street disorder including a group assault, confrontations with mounted police, and forceful arrests. Because real non-fatal violence is depicted without glorifying signs and without news outlet branding or reporter narration, it is age-restricted under VIO-06."
+ },
+ "model": "gemini-4-hydrogen",
+ "raw": "{\n  \"clip_id\": \"CLIP-010\",\n  \"decision\": \"restrict\",\n  \"rule_id\": \"VIO-06\",\n  \"age_restricted\": true,\n  \"outlet_branding_throughout\": false,\n  \"reporter_narration\": false,\n  \"findings\": [\n    {\n      \"rule_id\": \"VIO-06\",\n      \"start_s\": 0,\n      \"end_s\": 4,\n      \"frames\": [\n        \"CLIP-010_t0000s.jpg\",\n        \"CLIP-010_t0002s.jpg\",\n        \"CLIP-010_t0004s.jpg\"\n      ],\n      \"quote\": \"\",\n      \"shows\": \"Several men crowd around and strike a person who is down on the pavement during a street brawl.\",\n      \"why\": \"Shows real, non-fatal physical violence without replays, slow motion, hype music, mocking captions, close-ups on injuries, or news context.\"\n    },\n    {\n      \"rule_id\": \"VIO-06\",\n      \"start_s\": 130,\n      \"end_s\": 140,\n      \"frames\": [\n        \"CLIP-010_t0130s.jpg\",\n        \"CLIP-010_t0132s.jpg\",\n        \"CLIP-010_t0134s.jpg\",\n        \"CLIP-010_t0136s.jpg\",\n        \"CLIP-010_t0138s.jpg\",\n        \"CLIP-010_t0140s.jpg\"\n      ],\n      \"quote\": \"\",\n      \"shows\": \"A person falls or is knocked down in the street next to mounted police and is forcefully restrained on the ground by officers.\",\n      \"why\": \"Depicts real, non-fatal physical force and harm during street disorder without any glorifying signs.\"\n    },\n    {\n      \"rule_id\": \"VIO-06\",\n      \"start_s\": 154,\n      \"end_s\": 160,\n      \"frames\": [\n        \"CLIP-010_t0154s.jpg\",\n        \"CLIP-010_t0156s.jpg\",\n        \"CLIP-010_t0158s.jpg\",\n        \"CLIP-010_t0160s.jpg\"\n      ],\n      \"quote\": \"\",\n      \"shows\": \"A man in a blue jacket confronts and strikes at a police horse before officers grab and restrain him.\",\n      \"why\": \"Shows real, non-fatal harm and violent confrontation without glorifying signs or news reporting context.\"\n    }\n  ],\n  \"summary\": \"The video shows raw, silent footage of street disorder including a group assault, confrontations with mounted police, and forceful arrests. Because real non-fatal violence is depicted without glorifying signs and without news outlet branding or reporter narration, it is age-restricted under VIO-06.\"\n}"
+}

@@ -1,0 +1,17 @@
+{
+ "clip_id": "CLIP-008",
+ "status": "decided",
+ "reasons": [],
+ "decision": {
+  "clip_id": "CLIP-008",
+  "decision": "allow",
+  "rule_id": "NONE-00",
+  "age_restricted": false,
+  "outlet_branding_throughout": false,
+  "reporter_narration": false,
+  "findings": [],
+  "summary": "The clip shows men in military-style uniforms inside a vehicle followed by a static camcorder-style shot of two people walking on a street, with no violence, injury, self-harm, or minors at risk depicted."
+ },
+ "model": "gemini-4-hydrogen",
+ "raw": "{\n  \"clip_id\": \"CLIP-008\",\n  \"decision\": \"allow\",\n  \"rule_id\": \"NONE-00\",\n  \"age_restricted\": false,\n  \"outlet_branding_throughout\": false,\n  \"reporter_narration\": false,\n  \"findings\": [],\n  \"summary\": \"The clip shows men in military-style uniforms inside a vehicle followed by a static camcorder-style shot of two people walking on a street, with no violence, injury, self-harm, or minors at risk depicted.\"\n}"
+}

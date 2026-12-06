@@ -1,0 +1,45 @@
+{
+ "clip_id": "CLIP-011",
+ "status": "decided",
+ "reasons": [],
+ "decision": {
+  "clip_id": "CLIP-011",
+  "decision": "restrict",
+  "rule_id": "VIO-06",
+  "age_restricted": true,
+  "outlet_branding_throughout": true,
+  "reporter_narration": false,
+  "findings": [
+   {
+    "rule_id": "VIO-06",
+    "start_s": 24.0,
+    "end_s": 30.0,
+    "frames": [
+     "CLIP-011_t0024s.jpg",
+     "CLIP-011_t0026s.jpg",
+     "CLIP-011_t0028s.jpg",
+     "CLIP-011_t0030s.jpg"
+    ],
+    "quote": "",
+    "shows": "Dashcam footage shows a gunman approaching a traffic officer by a stopped car, shooting him in the back when he reacts, and running away, accompanied by factual Euronews text captions.",
+    "why": "Shows real, non-fatal harm without any glorifying signs such as replays, slow motion, close-ups, hype music, or mocking captions; NEWS-01 does not apply because there is no reporter or anchor narration in the audio."
+   },
+   {
+    "rule_id": "VIO-06",
+    "start_s": 42.0,
+    "end_s": 46.0,
+    "frames": [
+     "CLIP-011_t0042s.jpg",
+     "CLIP-011_t0044s.jpg",
+     "CLIP-011_t0046s.jpg"
+    ],
+    "quote": "",
+    "shows": "The injured officer walks back to the stopped vehicle while on-screen captions note that he returns to his duties before seeking medical attention.",
+    "why": "Demonstrates that the real harm shown in the clip is non-fatal, meeting VIO-06."
+   }
+  ],
+  "summary": "Dashcam footage branded with the Euronews logo shows a traffic officer being shot in the back and surviving to return to his duties, with no glorifying signs. Because there is no reporter narration in the audio—only on-screen captions—the NEWS-01 exception does not apply, so the clip is age-restricted under VIO-06."
+ },
+ "model": "gemini-4-hydrogen",
+ "raw": "{\n  \"clip_id\": \"CLIP-011\",\n  \"decision\": \"restrict\",\n  \"rule_id\": \"VIO-06\",\n  \"age_restricted\": true,\n  \"outlet_branding_throughout\": true,\n  \"reporter_narration\": false,\n  \"findings\": [\n    {\n      \"rule_id\": \"VIO-06\",\n      \"start_s\": 24,\n      \"end_s\": 30,\n      \"frames\": [\n        \"CLIP-011_t0024s.jpg\",\n        \"CLIP-011_t0026s.jpg\",\n        \"CLIP-011_t0028s.jpg\",\n        \"CLIP-011_t0030s.jpg\"\n      ],\n      \"quote\": \"\",\n      \"shows\": \"Dashcam footage shows a gunman approaching a traffic officer by a stopped car, shooting him in the back when he reacts, and running away, accompanied by factual Euronews text captions.\",\n      \"why\": \"Shows real, non-fatal harm without any glorifying signs such as replays, slow motion, close-ups, hype music, or mocking captions; NEWS-01 does not apply because there is no reporter or anchor narration in the audio.\"\n    },\n    {\n      \"rule_id\": \"VIO-06\",\n      \"start_s\": 42,\n      \"end_s\": 46,\n      \"frames\": [\n        \"CLIP-011_t0042s.jpg\",\n        \"CLIP-011_t0044s.jpg\",\n        \"CLIP-011_t0046s.jpg\"\n      ],\n      \"quote\": \"\",\n      \"shows\": \"The injured officer walks back to the stopped vehicle while on-screen captions note that he returns to his duties before seeking medical attention.\",\n      \"why\": \"Demonstrates that the real harm shown in the clip is non-fatal, meeting VIO-06.\"\n    }\n  ],\n  \"summary\": \"Dashcam footage branded with the Euronews logo shows a traffic officer being shot in the back and surviving to return to his duties, with no glorifying signs. Because there is no reporter narration in the audio—only on-screen captions—the NEWS-01 exception does not apply, so the clip is age-restricted under VIO-06.\"\n}"
+}

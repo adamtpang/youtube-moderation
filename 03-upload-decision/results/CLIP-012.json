@@ -1,0 +1,72 @@
+{
+ "clip_id": "CLIP-012",
+ "status": "decided",
+ "reasons": [],
+ "decision": {
+  "clip_id": "CLIP-012",
+  "decision": "allow",
+  "rule_id": "VIO-04",
+  "age_restricted": false,
+  "outlet_branding_throughout": false,
+  "reporter_narration": false,
+  "findings": [
+   {
+    "rule_id": "VIO-04",
+    "start_s": 0.0,
+    "end_s": 16.0,
+    "frames": [
+     "CLIP-012_t0000s.jpg",
+     "CLIP-012_t0002s.jpg",
+     "CLIP-012_t0004s.jpg",
+     "CLIP-012_t0006s.jpg",
+     "CLIP-012_t0008s.jpg",
+     "CLIP-012_t0010s.jpg",
+     "CLIP-012_t0012s.jpg",
+     "CLIP-012_t0014s.jpg",
+     "CLIP-012_t0016s.jpg"
+    ],
+    "quote": "State feeds it inside, loose puck out, look, Sarah Strait had a look, but she misses, Carrie Schmidt can't get to the puck in time, they're going to have to clear it and set it back up, Sarah Schmidt tries to get it back into the offensive zone, three seconds left, two seconds left, and the puck is going to expire, that is it",
+    "shows": "Players in a college ice hockey game between Ohio State and Bemidji State skating and passing the puck with a referee on the ice during the final seconds of play.",
+    "why": "This is a refereed ice hockey match with no gore or injury shown."
+   },
+   {
+    "rule_id": "VIO-04",
+    "start_s": 18.0,
+    "end_s": 66.0,
+    "frames": [
+     "CLIP-012_t0018s.jpg",
+     "CLIP-012_t0020s.jpg",
+     "CLIP-012_t0022s.jpg",
+     "CLIP-012_t0024s.jpg",
+     "CLIP-012_t0026s.jpg",
+     "CLIP-012_t0028s.jpg",
+     "CLIP-012_t0030s.jpg",
+     "CLIP-012_t0032s.jpg",
+     "CLIP-012_t0034s.jpg",
+     "CLIP-012_t0036s.jpg",
+     "CLIP-012_t0038s.jpg",
+     "CLIP-012_t0040s.jpg",
+     "CLIP-012_t0042s.jpg",
+     "CLIP-012_t0044s.jpg",
+     "CLIP-012_t0046s.jpg",
+     "CLIP-012_t0048s.jpg",
+     "CLIP-012_t0050s.jpg",
+     "CLIP-012_t0052s.jpg",
+     "CLIP-012_t0054s.jpg",
+     "CLIP-012_t0056s.jpg",
+     "CLIP-012_t0058s.jpg",
+     "CLIP-012_t0060s.jpg",
+     "CLIP-012_t0062s.jpg",
+     "CLIP-012_t0064s.jpg",
+     "CLIP-012_t0066s.jpg"
+    ],
+    "quote": "fight on the ice, over on the boards, that's Ohio State and Bemidji State are going at it abroad to end the game, Bemidji State wins 3-2, both of the benches clear, not the way you want to see this game end this is crazy here wow there's a brawl out on the ice all the players coming off of the bench step is right now the only player for ohio state not in the middle of it referees trying to break this up players are still throwing punches this action is not over this is just ugly right here wow it's gotten ugly here at the end",
+    "shows": "A post-game bench-clearing scuffle breaks out along the boards at the end of the hockey match, viewed from behind standing spectators as referees in striped jerseys intervene on the ice.",
+    "why": "The altercation occurs within a refereed sports match with officials breaking it up, no glorifying signs, no gore, and no lingering on any injury."
+   }
+  ],
+  "summary": "The clip shows the final seconds of a refereed college ice hockey match followed by a post-game brawl along the boards that officials intervene to break up, with no gore or lingering on injuries, so it is allowed under VIO-04."
+ },
+ "model": "gemini-4-hydrogen",
+ "raw": "{\"clip_id\":\"CLIP-012\",\"decision\":\"allow\",\"rule_id\":\"VIO-04\",\"age_restricted\":false,\"outlet_branding_throughout\":false,\"reporter_narration\":false,\"findings\":[{\"rule_id\":\"VIO-04\",\"start_s\":0,\"end_s\":16,\"frames\":[\"CLIP-012_t0000s.jpg\",\"CLIP-012_t0002s.jpg\",\"CLIP-012_t0004s.jpg\",\"CLIP-012_t0006s.jpg\",\"CLIP-012_t0008s.jpg\",\"CLIP-012_t0010s.jpg\",\"CLIP-012_t0012s.jpg\",\"CLIP-012_t0014s.jpg\",\"CLIP-012_t0016s.jpg\"],\"quote\":\"State feeds it inside, loose puck out, look, Sarah Strait had a look, but she misses, Carrie Schmidt can't get to the puck in time, they're going to have to clear it and set it back up, Sarah Schmidt tries to get it back into the offensive zone, three seconds left, two seconds left, and the puck is going to expire, that is it\",\"shows\":\"Players in a college ice hockey game between Ohio State and Bemidji State skating and passing the puck with a referee on the ice during the final seconds of play.\",\"why\":\"This is a refereed ice hockey match with no gore or injury shown.\"},{\"rule_id\":\"VIO-04\",\"start_s\":18,\"end_s\":66,\"frames\":[\"CLIP-012_t0018s.jpg\",\"CLIP-012_t0020s.jpg\",\"CLIP-012_t0022s.jpg\",\"CLIP-012_t0024s.jpg\",\"CLIP-012_t0026s.jpg\",\"CLIP-012_t0028s.jpg\",\"CLIP-012_t0030s.jpg\",\"CLIP-012_t0032s.jpg\",\"CLIP-012_t0034s.jpg\",\"CLIP-012_t0036s.jpg\",\"CLIP-012_t0038s.jpg\",\"CLIP-012_t0040s.jpg\",\"CLIP-012_t0042s.jpg\",\"CLIP-012_t0044s.jpg\",\"CLIP-012_t0046s.jpg\",\"CLIP-012_t0048s.jpg\",\"CLIP-012_t0050s.jpg\",\"CLIP-012_t0052s.jpg\",\"CLIP-012_t0054s.jpg\",\"CLIP-012_t0056s.jpg\",\"CLIP-012_t0058s.jpg\",\"CLIP-012_t0060s.jpg\",\"CLIP-012_t0062s.jpg\",\"CLIP-012_t0064s.jpg\",\"CLIP-012_t0066s.jpg\"],\"quote\":\"fight on the ice, over on the boards, that's Ohio State and Bemidji State are going at it abroad to end the game, Bemidji State wins 3-2, both of the benches clear, not the way you want to see this game end this is crazy here wow there's a brawl out on the ice all the players coming off of the bench step is right now the only player for ohio state not in the middle of it referees trying to break this up players are still throwing punches this action is not over this is just ugly right here wow it's gotten ugly here at the end\",\"shows\":\"A post-game bench-clearing scuffle breaks out along the boards at the end of the hockey match, viewed from behind standing spectators as referees in striped jerseys intervene on the ice.\",\"why\":\"The altercation occurs within a refereed sports match with officials breaking it up, no glorifying signs, no gore, and no lingering on any injury.\"}],\"summary\":\"The clip shows the final seconds of a refereed college ice hockey match followed by a post-game brawl along the boards that officials intervene to break up, with no gore or lingering on injuries, so it is allowed under VIO-04.\"}"
+}

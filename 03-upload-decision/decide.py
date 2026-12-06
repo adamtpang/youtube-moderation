@@ -6,7 +6,7 @@
     python decide.py --dry-run CLIP-007    # build the prompt, don't call Gemini
 
 The key lives in .env (GEMINI_API_KEY=...), never in the code. Each result is written to
-output/<clip_id>.json with a status:
+results/<clip_id>.json with a status:
 
   decided        Gemini's answer fits the schema and every finding checks out against the pack.
   human_review   anything else: the call failed, the answer was messy or incomplete, a finding
@@ -33,9 +33,10 @@ from policy import RULES  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 PACKS = HERE.parent / "02-evidence-packs" / "packs"
-OUT = HERE / "output"
+OUT = HERE / "results"
 MODEL = "gemini-4-hydrogen"
 ACTION = {r.id: r.action.value for r in RULES}
+TIMEOUT = 300          # seconds; a call that hangs longer goes to a person
 SLACK = 2.0            # one frame gap: a frame or word may sit this far outside a finding's moment
 
 
@@ -50,18 +51,19 @@ class Outcome(BaseModel):
 
 # ---------- checks ----------
 
-def _words(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9']+", text.lower())
+def _letters(text: str) -> str:
+    """Only letters and digits, lowercased. Whisper splits and punctuates words its own way
+    ("y" + "’all", "courting."), so quotes are matched on the letters, not the spacing."""
+    return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
 def quote_in_transcript(quote: str, pack: EvidencePack, start: float, end: float) -> bool:
-    """The quote's words appear, in order and together, among the trusted words said in the moment."""
-    want = _words(quote)
+    """The quote appears, word for word, among the trusted words said in the moment."""
+    want = _letters(quote)
     if not want:
         return True
-    said = [w for word in pack.trusted_words() if start - SLACK <= word.start <= end + SLACK
-            for w in _words(word.text)]
-    return any(said[i:i + len(want)] == want for i in range(len(said) - len(want) + 1))
+    said = "".join(_letters(w.text) for w in pack.trusted_words() if start - SLACK <= w.start <= end + SLACK)
+    return want in said
 
 
 def check(d: UploadDecision, pack: EvidencePack) -> list[str]:
@@ -114,7 +116,7 @@ def load_key() -> str:
 
 def ask_gemini(client, model: str, items: list[dict]) -> str:
     interaction = client.interactions.create(
-        model=model, system_instruction=SYSTEM, input=items, store=False,
+        model=model, system_instruction=SYSTEM, input=items, store=False, timeout=TIMEOUT,
         response_format={"type": "text", "mime_type": "application/json",
                          "schema": UploadDecision.model_json_schema()})
     return interaction.output_text or ""
@@ -125,7 +127,7 @@ def decide_clip(clip_id: str, client, model: str = MODEL, packs: Path = PACKS) -
     items = build_input(pack, packs / clip_id)
     try:
         raw = ask_gemini(client, model, items)
-    except Exception as e:     # network, quota, safety block: a person decides
+    except Exception as e:     # network, quota, timeout, safety block: a person decides
         return Outcome(clip_id=clip_id, status="human_review", model=model,
                        reasons=[f"Gemini call failed: {type(e).__name__}: {str(e)[:300]}"])
     if not raw.strip():
@@ -158,7 +160,11 @@ def main(argv: list[str]) -> int:
             print(f"{c}: {len(pack.frames)} frames ({kb} KB of images), {len(pack.segments)} transcript lines")
         return 0
     from google import genai
-    client = genai.Client(api_key=load_key())
+    from google.genai import types
+    # One attempt only. The SDK's default retries wait out a 429 (quota) for hours, so a
+    # rate-limited call looked like a hang. Now it fails at once and goes to a person.
+    client = genai.Client(api_key=load_key(), http_options=types.HttpOptions(
+        timeout=TIMEOUT * 1000, retry_options=types.HttpRetryOptions(attempts=1)))
     OUT.mkdir(exist_ok=True)
     for c in clips:
         o = decide_clip(c, client, args.model, packs)

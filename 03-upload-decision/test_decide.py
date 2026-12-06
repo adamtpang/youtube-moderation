@@ -170,7 +170,27 @@ def test_the_prompt_never_shows_the_reviewers_answers(packs):
 
 def test_unreliable_lines_are_marked(packs):
     from pack import load_pack
-    assert "[unreliable] Thanks for watching" in pack_text(load_pack(packs / CLIP / "pack.json"))
+    text = pack_text(load_pack(packs / CLIP / "pack.json"))
+    assert "[4.0s - 5.7s] Police cleared the square." in text
+    assert "[8.0s - 8.3s] [unreliable] Thanks" in text
+
+
+def test_a_long_line_is_cut_into_short_timed_chunks():
+    from prompt import transcript_chunks
+    words = [Word(text=f"w{i}", start=i * 1.0, end=i * 1.0 + 0.5, probability=0.9) for i in range(20)]
+    pack = EvidencePack(clip_id=CLIP, source=Source(clip_id=CLIP, video="x.mp4"), duration=20.0,
+                        frames=[Frame(index=i, t=i * 2.0, timecode="", file=f"frames/{frame_name(CLIP, i * 2.0)}")
+                                for i in range(10)],
+                        words=words, segments=[Segment(start=0, end=19.5, text="one long line")])
+    chunks = transcript_chunks(pack)
+    assert len(chunks) == 4 and chunks[0].startswith("[0.0s - 5.5s] w0 w1")
+
+
+def test_curly_apostrophes_still_match(packs):
+    from pack import load_pack
+    pack = load_pack(packs / CLIP / "pack.json")
+    pack.words[0] = Word(text="Y’all", start=4.0, end=4.4, probability=0.9)
+    assert quote_in_transcript("y'all cleared the square", pack, 4, 6)
 
 
 def test_every_policy_rule_is_in_the_schema_and_prompt():

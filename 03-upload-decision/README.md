@@ -8,10 +8,14 @@ cp .env.example .env                  # then paste your Gemini key into .env
 python decide.py --dry-run            # builds every prompt, calls nothing
 python decide.py CLIP-007             # one clip
 python decide.py                      # all 12
-python -m pytest                      # 18 tests, Gemini faked, no key needed
+python summarize_decisions.py         # writes RESULTS.md
+python -m pytest                      # 20 tests, Gemini faked, no key needed
 ```
 
-Each result is written to `output/<clip_id>.json` (kept local) with a status: `decided` or `human_review`, and the reasons. **[RUN.md](RUN.md)** shows a real run on CLIP-007.
+Each result is written to `results/<clip_id>.json` with a status, `decided` or `human_review`, the reasons, and Gemini's raw answer.
+
+- **[RESULTS.md](RESULTS.md):** all 12 clips, Gemini's call next to Lena's.
+- **[RUN.md](RUN.md):** one clip, CLIP-007, step by step: what went in and what came back.
 
 ## What every finding must include
 
@@ -32,7 +36,7 @@ Around the findings, the answer gives the decision, the deciding rule, `age_rest
 
 Fitting the schema isn't enough. `check()` in [decide.py](decide.py) tests every answer against the pack itself. Any one of these sends the clip to `human_review`:
 
-- The call fails (network, quota, a safety block) or the answer is empty.
+- The call fails (network, quota, a safety block, a timeout) or the answer is empty. Each call gets one attempt: a quota error fails at once instead of the SDK retrying for hours.
 - The answer doesn't fit the schema: a field missing, a made-up rule ID, broken JSON.
 - The decision isn't the deciding rule's action, or `age_restricted` doesn't match it.
 - No finding cites the deciding rule.
@@ -44,7 +48,7 @@ The script never retries to get a cleaner answer. A messy answer is a signal, so
 
 ## What Gemini sees, and what it never sees
 
-It sees the policy (the 14 rules in order, first match decides), the news test, every frame labelled with its file name and time, and the transcript with times, with unreliable lines marked.
+It sees the policy (the 14 rules in order, first match decides), the news test, every frame labelled with its file name and time, and the transcript in short lines of 6 seconds or less, built from each word's own time, with unreliable lines marked. Whisper's own lines can run for a minute in a noisy clip, which left Gemini guessing where inside that minute a word was said.
 
 It never sees Lena's decision, her harm window, the upload's title or category, or the old filter's flag. The harm window is in `pack.json` because stage 02 used it to mark frames, so the prompt leaves it out on purpose. The next stage checks Gemini's calls against Lena's labels, and that check means nothing if her answers were in the prompt.
 

@@ -69,13 +69,54 @@ def pack_text(pack: EvidencePack) -> str:
     lines = [f"Clip ID: {pack.clip_id}",
              f"Length: {pack.duration:g} seconds, {len(pack.frames)} frames, one every {pack.frame_every:g} seconds.",
              f"Audio: {pack.audio}.", "", "Transcript (clip seconds):"]
-    if not pack.segments:
-        lines.append("(no speech)")
-    for s in pack.segments:
-        mark = " [unreliable]" if s.likely_not_speech else ""
-        lines.append(f"[{s.start:.1f}s - {s.end:.1f}s]{mark} {s.text}")
+    chunks = transcript_chunks(pack)
+    lines += chunks or ["(no speech)"]
     lines += ["", "Frames follow, each after its label."]
     return "\n".join(lines)
+
+
+CHUNK = 6.0     # seconds of speech per transcript line
+GAP = 1.5       # a pause this long starts a new line
+
+
+def transcript_chunks(pack: EvidencePack) -> list[str]:
+    """The transcript as short lines built from each word's own time.
+
+    Whisper's lines can run for a minute in a noisy clip, which leaves Gemini guessing where
+    inside that minute a word was said. Lines of 6 seconds or less, cut at pauses, let it cite
+    a quote at the right second."""
+    bad = [(s.start, s.end) for s in pack.segments if s.likely_not_speech]
+
+    def unreliable(t: float) -> bool:
+        return any(a - 0.05 <= t <= b + 0.05 for a, b in bad)
+
+    lines: list[str] = []
+    cur: list = []
+    flag = False
+    for w in pack.words:
+        u = unreliable(w.start)
+        if cur and (u != flag or w.start - cur[0].start >= CHUNK or w.start - cur[-1].end > GAP):
+            lines.append(_line(cur, flag))
+            cur = []
+        if not cur:
+            flag = u
+        cur.append(w)
+    if cur:
+        lines.append(_line(cur, flag))
+    return lines
+
+
+def _line(words: list, unreliable: bool) -> str:
+    mark = " [unreliable]" if unreliable else ""
+    return f"[{words[0].start:.1f}s - {words[-1].end:.1f}s]{mark} " + _join(w.text for w in words)
+
+
+def _join(texts) -> str:
+    # Whisper splits contractions into their own words ("y" + "'all"): glue them back
+    out = ""
+    for t in texts:
+        out += t if t[:1] in ("'", "’") or not out else " " + t
+    return out
 
 
 def frame_bytes(path: Path) -> bytes:
