@@ -38,7 +38,7 @@ The page can also run on a clip that already has a pack from stage 02. That stil
 - [app.py](app.py): the Streamlit page. Only drawing.
 - [core.py](core.py): building the pack, calling the script, and shaping what the reviewer sees.
 - [test_core.py](test_core.py): 11 tests, including the page drawn by Streamlit's test runner.
-- `screenshot-news-report.png`: the news report clip on the page. **Not captured yet**, see Status.
+- [screenshot-news-report.png](screenshot-news-report.png): the news report clip on the page, from a real run.
 
 ## Prompt note
 
@@ -55,5 +55,17 @@ What I checked against the sign-off criteria, and what I changed or rejected:
 ## Status
 
 - The page, the routed view, the loading state and the trace link all work and were run in the browser. Building a pack from an uploaded file was run on a real 61-second video (31 frames, 14 seconds).
-- **The required screenshot is not captured yet.** Gemini returned 503 (overloaded) on every call on 6 December, so the news report clip came back `routed_to_human_review`, not restrict. The screenshot has to be a real run of that clip, so it waits for Gemini.
-- **Known risk:** in stage 03 the news report clip (CLIP-007) came back as allow with no findings. The sign-off needs restrict citing NEWS-01, so that has to be fixed in the prompt or the pack, not on the page.
+- The required screenshot is captured, from a real run (below).
+- **Still open:** stages 03 and 04 hold results for CLIP-007 from the old stand-in, on `gemini-4-hydrogen`. They need a rerun before the score in `04-clip-decision-report/REPORT.md` reflects the new clip.
+
+## The news report clip
+
+![The news report clip on the page: restrict, Age restricted, one NEWS-01 finding from 00:00:52 to 00:00:56](screenshot-news-report.png)
+
+A real run of CLIP-007 on 6 December 2026: **restrict**, **Age restricted**, `validated`, one finding citing **NEWS-01** from 00:00:52 to 00:00:56, with the transcript line and the two frames that show it.
+
+How that run came about, in order:
+
+- **The first stand-in could never be restricted.** It was a news report that showed only fires and the aftermath of a protest. Two Gemini models both said allow, and they were right: NEWS-01 needs a news report **and** real harm on screen. So the stand-in was swapped for an ABC News bulletin where people are punched and one is shown bleeding (see `02-evidence-packs/RUN_SUMMARY.md`). The policy and the prompt were not touched.
+- **One run was routed to a person.** Gemini gave restrict under NEWS-01, but quoted a long passage that started before the moment it cited. The check found the quote wasn't said inside the finding's window, so the page showed "Routed to human review" and no decision label. The next answered run quoted the right line and passed.
+- **The model is `gemini-3.8-flash`, not the stage 03 default.** `gemini-4-hydrogen` returned 503 (overloaded) on almost every call that day. The page reads an optional `GEMINI_MODEL` from `.env` and shows which model answered. The stage 03 script is unchanged.

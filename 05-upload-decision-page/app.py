@@ -95,6 +95,9 @@ if view:
     else:
         c3.markdown("**LangSmith trace**  \nnot available")
 
+    if view["model"]:
+        st.caption(f"Model: {view['model']}")
+
     if not validated:
         st.subheader("Why it was routed")
         for r in view["review_reasons"]:

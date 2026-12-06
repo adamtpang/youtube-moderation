@@ -154,9 +154,13 @@ def _trace_url() -> str:
         return ""
 
 
-def decide_upload(clip_id: str, packs: Path, client=None, model: str = decide.MODEL) -> tuple[dict, str]:
+def decide_upload(clip_id: str, packs: Path, client=None, model: str | None = None) -> tuple[dict, str]:
     """Run the stage 03 script on one pack: the same Gemini call, the same Pydantic check, the same
-    checks against the pack. Returns its outcome and the LangSmith trace link."""
+    checks against the pack. Returns its outcome and the LangSmith trace link.
+
+    The model is stage 03's default unless GEMINI_MODEL is set in .env, for days when that model
+    is overloaded. The outcome records which model answered, and the page shows it."""
+    model = model or os.environ.get("GEMINI_MODEL") or decide.MODEL
     r = _decide(clip_id, packs, client or gemini_client(), model,
                 langsmith_extra={"metadata": {"clip_id": clip_id}})
     return r["outcome"], r["langsmith_trace_url"]

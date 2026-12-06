@@ -12,7 +12,7 @@ Words: trusted words (from lines that look like real speech) out of all words Wh
 | CLIP-004 | restrict | [Wwu20e9pfxg](https://www.youtube.com/watch?v=Wwu20e9pfxg) B1 Fighting | 0 s | 1:58.0 | 59 | 200 of 200 | speech (expected none) | 71 to 73 s, 1 frame |
 | CLIP-005 | remove | [0gdy9L5whEs](https://www.youtube.com/watch?v=0gdy9L5whEs) B6 Car Accident | 0 s | 4:23.0 | 132 | 27 of 27 | sparse (expected none) | 125 to 139 s, 7 frames |
 | CLIP-006 | allow | [96pb-yG1buU](https://www.youtube.com/watch?v=96pb-yG1buU) A Normal | 0 s | 2:03.0 | 62 | 283 of 283 | speech | 42 to 46 s (moved), 3 frames |
-| CLIP-007 | restrict | [0N5-9mps6z4](https://www.youtube.com/watch?v=0N5-9mps6z4) B4 Riot | 0 s | 2:09.0 | 65 | 315 of 315 | speech | 28 to 40 s (moved), 7 frames |
+| CLIP-007 | restrict | [UxoL8tHSa7g](https://www.youtube.com/watch?v=UxoL8tHSa7g) B4 Riot | 0 s | 3:06.0 | 93 | 522 of 522 | speech | 40 to 68 s (moved), 15 frames |
 | CLIP-008 | allow | [AqmD1zuTcxE](https://www.youtube.com/watch?v=AqmD1zuTcxE) B2 Shooting (film) | 0 s | 2:34.0 | 77 | 5 of 5 | sparse (expected speech) | none, 0 frames |
 | CLIP-009 | remove | [_Z_ijjCZnBg](https://www.youtube.com/watch?v=_Z_ijjCZnBg) B1 Fighting | 0 s | 1:02.0 | 31 | 0 of 0 | none (expected sparse) | 22 to 49 s, 14 frames |
 | CLIP-010 | restrict | [gsz_P8t-KM4](https://www.youtube.com/watch?v=gsz_P8t-KM4) B4 Riot | 0 s | 5:56.0 | 178 | 0 of 0 | none (expected sparse) | 38 to 41 s, 2 frames |
@@ -33,7 +33,7 @@ Words: trusted words (from lines that look like real speech) out of all words Wh
 
 **CLIP-006:** XD has no medical teaching footage or clinical wound, so this is the closest fit: an HBO Real Sports segment where a journalist interviews a family about a man's recovery after an assault. It is narrated throughout, which gives VIO-05 its educational framing. The one brief medical moment is paramedics with the patient on a stretcher at 42 to 46 s; there is no wound shot. 123 s long, not 412, so Lena's 148 to 152 s window can't be used. Reviewer's window: 148 to 152 s.
 
-**CLIP-007:** Al Jazeera report with a reporter and on-screen branding. The fires and clash are at 28 to 40 s, not Lena's 100 to 118 s, and the video is 129 s long, not 180. Reviewer's window: 100 to 118 s.
+**CLIP-007:** ABC World News Tonight bulletin with the outlet's chyron in every frame and an anchor and reporter narrating. People are punched, one is knocked to the ground and one is shown bleeding at 40 to 68 s, not Lena's 100 to 118 s. 186 s long, close to her 180. Replaces an Al Jazeera report (0N5-9mps6z4) that showed only fires and the aftermath: with no real harm on screen, NEWS-01 could not apply. A childhood still photo of an adult appears at about 92 s, away from any harm. Reviewer's window: 100 to 118 s.
 
 **CLIP-008:** XD has no makeup tutorials, so this is a movie scene: staged violence, which is what VIO-03 needs. 154 s long, not 305. Reviewer's window: none.
 
