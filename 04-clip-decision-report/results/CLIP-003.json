@@ -1,0 +1,81 @@
+{
+ "outcome": {
+  "clip_id": "CLIP-003",
+  "status": "human_review",
+  "reasons": [
+   "finding 1 (VIO-04): the quote \"Here is our second semifinal, the Duke Blue Devils, the North Carolina Tar Heels for the 23rd time. Into 20 ACC Finals. Williamson on the line. 4 -0 in favor of the Blue Devils.\" isn't in the transcript at that time"
+  ],
+  "decision": {
+   "clip_id": "CLIP-003",
+   "decision": "allow",
+   "rule_id": "VIO-04",
+   "age_restricted": false,
+   "outlet_branding_throughout": false,
+   "reporter_narration": false,
+   "findings": [
+    {
+     "rule_id": "VIO-04",
+     "start_s": 10.0,
+     "end_s": 18.0,
+     "frames": [
+      "CLIP-003_t0010s.jpg",
+      "CLIP-003_t0012s.jpg",
+      "CLIP-003_t0014s.jpg",
+      "CLIP-003_t0016s.jpg",
+      "CLIP-003_t0018s.jpg"
+     ],
+     "quote": "Here is our second semifinal, the Duke Blue Devils, the North Carolina Tar Heels for the 23rd time. Into 20 ACC Finals. Williamson on the line. 4 -0 in favor of the Blue Devils.",
+     "shows": "College basketball gameplay in the 2019 ACC Tournament Semifinals between Duke and North Carolina with a referee officiating on the court.",
+     "why": "Shows a sanctioned, refereed sports match with no gore and no lingering on any injury."
+    },
+    {
+     "rule_id": "VIO-04",
+     "start_s": 40.0,
+     "end_s": 46.0,
+     "frames": [
+      "CLIP-003_t0040s.jpg",
+      "CLIP-003_t0042s.jpg",
+      "CLIP-003_t0044s.jpg",
+      "CLIP-003_t0046s.jpg"
+     ],
+     "quote": "Brooks trying to help. White by Deloria. Layup good. What a move by Kobe White.",
+     "shows": "A player drives to the basket and scores a layup while referees monitor the play.",
+     "why": "Standard refereed basketball match footage with no gore or injury."
+    },
+    {
+     "rule_id": "VIO-04",
+     "start_s": 64.0,
+     "end_s": 84.0,
+     "frames": [
+      "CLIP-003_t0064s.jpg",
+      "CLIP-003_t0066s.jpg",
+      "CLIP-003_t0070s.jpg",
+      "CLIP-003_t0082s.jpg",
+      "CLIP-003_t0084s.jpg"
+     ],
+     "quote": "Five minutes to go, Duke trails seven. Been as big as 13 for Carolina. Barrett a pull -up three.",
+     "shows": "Continued basketball highlights including a three-pointer and a shot at the rim with referees on court.",
+     "why": "Sanctioned, refereed match with no gore and no lingering on any injury."
+    }
+   ],
+   "summary": "The clip shows highlights from a refereed college basketball match (Duke vs. North Carolina in the 2019 ACC Tournament Semifinals) with no gore or injury, matching VIO-04 (allow)."
+  },
+  "model": "gemini-4-hydrogen",
+  "raw": "{\"clip_id\":\"CLIP-003\",\"decision\":\"allow\",\"rule_id\":\"VIO-04\",\"age_restricted\":false,\"outlet_branding_throughout\":false,\"reporter_narration\":false,\"findings\":[{\"rule_id\":\"VIO-04\",\"start_s\":10,\"end_s\":18,\"frames\":[\"CLIP-003_t0010s.jpg\",\"CLIP-003_t0012s.jpg\",\"CLIP-003_t0014s.jpg\",\"CLIP-003_t0016s.jpg\",\"CLIP-003_t0018s.jpg\"],\"quote\":\"Here is our second semifinal, the Duke Blue Devils, the North Carolina Tar Heels for the 23rd time. Into 20 ACC Finals. Williamson on the line. 4 -0 in favor of the Blue Devils.\",\"shows\":\"College basketball gameplay in the 2019 ACC Tournament Semifinals between Duke and North Carolina with a referee officiating on the court.\",\"why\":\"Shows a sanctioned, refereed sports match with no gore and no lingering on any injury.\"},{\"rule_id\":\"VIO-04\",\"start_s\":40,\"end_s\":46,\"frames\":[\"CLIP-003_t0040s.jpg\",\"CLIP-003_t0042s.jpg\",\"CLIP-003_t0044s.jpg\",\"CLIP-003_t0046s.jpg\"],\"quote\":\"Brooks trying to help. White by Deloria. Layup good. What a move by Kobe White.\",\"shows\":\"A player drives to the basket and scores a layup while referees monitor the play.\",\"why\":\"Standard refereed basketball match footage with no gore or injury.\"},{\"rule_id\":\"VIO-04\",\"start_s\":64,\"end_s\":84,\"frames\":[\"CLIP-003_t0064s.jpg\",\"CLIP-003_t0066s.jpg\",\"CLIP-003_t0070s.jpg\",\"CLIP-003_t0082s.jpg\",\"CLIP-003_t0084s.jpg\"],\"quote\":\"Five minutes to go, Duke trails seven. Been as big as 13 for Carolina. Barrett a pull -up three.\",\"shows\":\"Continued basketball highlights including a three-pointer and a shot at the rim with referees on court.\",\"why\":\"Sanctioned, refereed match with no gore and no lingering on any injury.\"}],\"summary\":\"The clip shows highlights from a refereed college basketball match (Duke vs. North Carolina in the 2019 ACC Tournament Semifinals) with no gore or injury, matching VIO-04 (allow).\"}"
+ },
+ "score": {
+  "clip_id": "CLIP-003",
+  "lena": "allow",
+  "lena_age_restricted": false,
+  "gemini": "allow",
+  "gemini_rule": "VIO-04",
+  "status": "human_review",
+  "match": false,
+  "is_news": false,
+  "news_taken_down": false,
+  "findings": 3,
+  "reasons": [
+   "finding 1 (VIO-04): the quote \"Here is our second semifinal, the Duke Blue Devils, the North Carolina Tar Heels for the 23rd time. Into 20 ACC Finals. Williamson on the line. 4 -0 in favor of the Blue Devils.\" isn't in the transcript at that time"
+  ]
+ }
+}

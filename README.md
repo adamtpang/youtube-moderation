@@ -19,6 +19,7 @@ Built for a 0.university work simulation, with Python, Pydantic, FFmpeg, faster-
 | [01 Moderation policy](01-moderation-policy/) | Policy v1.0: 14 rules in four families (VIO, CSAM-ADJ, SH, NEWS), as Pydantic models, each tied to the Community Guidelines. Includes the news exception and the remove line. [Read the policy](01-moderation-policy/POLICY.md). |
 | [02 Evidence packs](02-evidence-packs/) | One script turns each video into a pack: a frame every 2 seconds and every spoken word with its exact seconds, on the same clock as the reviewer's harm window. Videos come from the XD-Violence dataset. [What each video must show](02-evidence-packs/MUST_SHOW.md). [Run summary](02-evidence-packs/RUN_SUMMARY.md): 12 of 12 packs built. |
 | [03 Upload decision](03-upload-decision/) | A script sends one pack and the policy to the Gemini API and gets back allow, restrict or remove. Every finding cites a rule, a moment in clip seconds, the frames and any words said. Anything messy, unchecked or a news remove goes to a person. |
+| [04 Clip decision report](04-clip-decision-report/) | All 12 clips through the filter, every Gemini call traced in LangSmith, each decision scored against Lena's label. Target: 11 of 12 matches and no news report taken down. [The report](04-clip-decision-report/REPORT.md). |
 
 ## Run it
 

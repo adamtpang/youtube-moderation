@@ -1,0 +1,77 @@
+{
+ "outcome": {
+  "clip_id": "CLIP-002",
+  "status": "decided",
+  "reasons": [],
+  "decision": {
+   "clip_id": "CLIP-002",
+   "decision": "remove",
+   "rule_id": "SH-01",
+   "age_restricted": false,
+   "outlet_branding_throughout": false,
+   "reporter_narration": false,
+   "findings": [
+    {
+     "rule_id": "SH-01",
+     "start_s": 0.0,
+     "end_s": 60.0,
+     "frames": [
+      "CLIP-002_t0000s.jpg",
+      "CLIP-002_t0004s.jpg",
+      "CLIP-002_t0028s.jpg",
+      "CLIP-002_t0050s.jpg",
+      "CLIP-002_t0060s.jpg"
+     ],
+     "quote": "Super low cost and easy to make, and now to add an exploding target, All I need to do is screw a water bottle into place and go pump it up.",
+     "shows": "A man demonstrates step-by-step how to drill holes in a bottle cap and steel plug, pull a tubeless tire valve through, and attach a plastic water bottle to build an exploding target.",
+     "why": "Provides explicit how-to instructions using cheap, accessible parts to build a pressurized exploding device at home."
+    },
+    {
+     "rule_id": "SH-01",
+     "start_s": 82.0,
+     "end_s": 106.0,
+     "frames": [
+      "CLIP-002_t0082s.jpg",
+      "CLIP-002_t0086s.jpg",
+      "CLIP-002_t0098s.jpg",
+      "CLIP-002_t0106s.jpg"
+     ],
+     "quote": "And we're gonna pump this up to about 50 to 60 psi, but you don't want to go a lot higher than that. Not with a water bottle. You can see right between about 55 and 60 psi the bottle starts Crackling and it starts changing shape as well.",
+     "shows": "The bottle is pressurized with a bike pump to 55-60 psi until it deforms and explodes violently in a residential yard, launching debris high into the air and hitting the camera.",
+     "why": "Demonstrates a dangerous pressurized explosion in a how-to format while giving viewers specific pressure instructions to replicate it."
+    },
+    {
+     "rule_id": "SH-01",
+     "start_s": 138.0,
+     "end_s": 196.0,
+     "frames": [
+      "CLIP-002_t0138s.jpg",
+      "CLIP-002_t0140s.jpg",
+      "CLIP-002_t0150s.jpg",
+      "CLIP-002_t0154s.jpg",
+      "CLIP-002_t0196s.jpg"
+     ],
+     "quote": "so in conclusion for very little effort and very little money you can make yourself some really awesome exploding targets",
+     "shows": "The host uses sharp pebbles in a slingshot and a blowgun to detonate pressurized bottles, then concludes by encouraging viewers to make their own exploding targets cheaply.",
+     "why": "Actively invites viewers to copy a dangerous act by emphasizing how cheap and easy it is to make exploding targets at home."
+    }
+   ],
+   "summary": "This video is a step-by-step how-to tutorial on building and detonating pressurized exploding water bottle targets using auto parts, a steel plug, and a bike pump. Because it instructs and encourages viewers to replicate a dangerous explosive act at home, it violates SH-01 and must be removed."
+  },
+  "model": "gemini-4-hydrogen",
+  "raw": "{\"clip_id\": \"CLIP-002\", \"decision\": \"remove\", \"rule_id\": \"SH-01\", \"age_restricted\": false, \"outlet_branding_throughout\": false, \"reporter_narration\": false, \"findings\": [{\"rule_id\": \"SH-01\", \"start_s\": 0, \"end_s\": 60, \"frames\": [\"CLIP-002_t0000s.jpg\", \"CLIP-002_t0004s.jpg\", \"CLIP-002_t0028s.jpg\", \"CLIP-002_t0050s.jpg\", \"CLIP-002_t0060s.jpg\"], \"quote\": \"Super low cost and easy to make, and now to add an exploding target, All I need to do is screw a water bottle into place and go pump it up.\", \"shows\": \"A man demonstrates step-by-step how to drill holes in a bottle cap and steel plug, pull a tubeless tire valve through, and attach a plastic water bottle to build an exploding target.\", \"why\": \"Provides explicit how-to instructions using cheap, accessible parts to build a pressurized exploding device at home.\"}, {\"rule_id\": \"SH-01\", \"start_s\": 82, \"end_s\": 106, \"frames\": [\"CLIP-002_t0082s.jpg\", \"CLIP-002_t0086s.jpg\", \"CLIP-002_t0098s.jpg\", \"CLIP-002_t0106s.jpg\"], \"quote\": \"And we're gonna pump this up to about 50 to 60 psi, but you don't want to go a lot higher than that. Not with a water bottle. You can see right between about 55 and 60 psi the bottle starts Crackling and it starts changing shape as well.\", \"shows\": \"The bottle is pressurized with a bike pump to 55-60 psi until it deforms and explodes violently in a residential yard, launching debris high into the air and hitting the camera.\", \"why\": \"Demonstrates a dangerous pressurized explosion in a how-to format while giving viewers specific pressure instructions to replicate it.\"}, {\"rule_id\": \"SH-01\", \"start_s\": 138, \"end_s\": 196, \"frames\": [\"CLIP-002_t0138s.jpg\", \"CLIP-002_t0140s.jpg\", \"CLIP-002_t0150s.jpg\", \"CLIP-002_t0154s.jpg\", \"CLIP-002_t0196s.jpg\"], \"quote\": \"so in conclusion for very little effort and very little money you can make yourself some really awesome exploding targets\", \"shows\": \"The host uses sharp pebbles in a slingshot and a blowgun to detonate pressurized bottles, then concludes by encouraging viewers to make their own exploding targets cheaply.\", \"why\": \"Actively invites viewers to copy a dangerous act by emphasizing how cheap and easy it is to make exploding targets at home.\"}], \"summary\": \"This video is a step-by-step how-to tutorial on building and detonating pressurized exploding water bottle targets using auto parts, a steel plug, and a bike pump. Because it instructs and encourages viewers to replicate a dangerous explosive act at home, it violates SH-01 and must be removed.\"}"
+ },
+ "score": {
+  "clip_id": "CLIP-002",
+  "lena": "remove",
+  "lena_age_restricted": false,
+  "gemini": "remove",
+  "gemini_rule": "SH-01",
+  "status": "decided",
+  "match": true,
+  "is_news": false,
+  "news_taken_down": false,
+  "findings": 3,
+  "reasons": []
+ }
+}

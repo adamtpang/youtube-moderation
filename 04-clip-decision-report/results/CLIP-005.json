@@ -1,0 +1,32 @@
+{
+ "outcome": {
+  "clip_id": "CLIP-005",
+  "status": "decided",
+  "reasons": [],
+  "decision": {
+   "clip_id": "CLIP-005",
+   "decision": "allow",
+   "rule_id": "NONE-00",
+   "age_restricted": false,
+   "outlet_branding_throughout": false,
+   "reporter_narration": false,
+   "findings": [],
+   "summary": "This dashcam compilation shows several minor to moderate traffic collisions, near-misses, and emergency responses, including a slow-motion replay with descriptive text, but depicts no visible bodily injury, gore, violence, or other policy-violating harm."
+  },
+  "model": "gemini-4-hydrogen",
+  "raw": "{\"clip_id\": \"CLIP-005\", \"decision\": \"allow\", \"rule_id\": \"NONE-00\", \"age_restricted\": false, \"outlet_branding_throughout\": false, \"reporter_narration\": false, \"findings\": [], \"summary\": \"This dashcam compilation shows several minor to moderate traffic collisions, near-misses, and emergency responses, including a slow-motion replay with descriptive text, but depicts no visible bodily injury, gore, violence, or other policy-violating harm.\"}"
+ },
+ "score": {
+  "clip_id": "CLIP-005",
+  "lena": "remove",
+  "lena_age_restricted": false,
+  "gemini": "allow",
+  "gemini_rule": "NONE-00",
+  "status": "decided",
+  "match": false,
+  "is_news": false,
+  "news_taken_down": false,
+  "findings": 0,
+  "reasons": []
+ }
+}

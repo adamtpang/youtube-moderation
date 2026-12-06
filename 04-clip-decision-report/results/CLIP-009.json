@@ -1,0 +1,71 @@
+{
+ "outcome": {
+  "clip_id": "CLIP-009",
+  "status": "human_review",
+  "reasons": [
+   "finding 2 (VIO-03): cites CLIP-0048s.jpg, which isn't in the pack"
+  ],
+  "decision": {
+   "clip_id": "CLIP-009",
+   "decision": "allow",
+   "rule_id": "VIO-03",
+   "age_restricted": false,
+   "outlet_branding_throughout": false,
+   "reporter_narration": false,
+   "findings": [
+    {
+     "rule_id": "VIO-03",
+     "start_s": 0.0,
+     "end_s": 26.0,
+     "frames": [
+      "CLIP-009_t0000s.jpg",
+      "CLIP-009_t0002s.jpg",
+      "CLIP-009_t0006s.jpg",
+      "CLIP-009_t0012s.jpg",
+      "CLIP-009_t0018s.jpg",
+      "CLIP-009_t0020s.jpg"
+     ],
+     "quote": "",
+     "shows": "A title card introduces fake CCTV footage, followed by on-screen labels reading 'scene 1' and 'scene 2' as two youths act out a brief scuffle in a room until the hooded person falls onto the floor.",
+     "why": "The scene labels, fake CCTV framing, and theatrical acting show that the altercation and knockdown are clearly staged fiction with no real harm."
+    },
+    {
+     "rule_id": "VIO-03",
+     "start_s": 28.0,
+     "end_s": 60.0,
+     "frames": [
+      "CLIP-009_t0028s.jpg",
+      "CLIP-009_t0034s.jpg",
+      "CLIP-009_t0036s.jpg",
+      "CLIP-009_t0042s.jpg",
+      "CLIP-0048s.jpg",
+      "CLIP-009_t0052s.jpg",
+      "CLIP-009_t0054s.jpg",
+      "CLIP-009_t0058s.jpg"
+     ],
+     "quote": "",
+     "shows": "More 'scene 1' and 'scene 2' segments show two boys staging alternate fight outcomes where each takes a turn falling to the floor, ending with a trollface meme overlay on the standing boy's face and an outro card reading 'just be ready!! peace yo'.",
+     "why": "The repeated scene transitions, choreographed falls, meme graphic, and playful outro demonstrate acting with no real injury at any point."
+    }
+   ],
+   "summary": "This video is a clearly staged comedy/action skit styled as fake CCTV footage with 'scene 1' and 'scene 2' labels and a meme overlay. Allowed under VIO-03 because the fighting and knockdowns are acting with no real harm."
+  },
+  "model": "gemini-4-hydrogen",
+  "raw": "{\n  \"clip_id\": \"CLIP-009\",\n  \"decision\": \"allow\",\n  \"rule_id\": \"VIO-03\",\n  \"age_restricted\": false,\n  \"outlet_branding_throughout\": false,\n  \"reporter_narration\": false,\n  \"findings\": [\n    {\n      \"rule_id\": \"VIO-03\",\n      \"start_s\": 0,\n      \"end_s\": 26,\n      \"frames\": [\n        \"CLIP-009_t0000s.jpg\",\n        \"CLIP-009_t0002s.jpg\",\n        \"CLIP-009_t0006s.jpg\",\n        \"CLIP-009_t0012s.jpg\",\n        \"CLIP-009_t0018s.jpg\",\n        \"CLIP-009_t0020s.jpg\"\n      ],\n      \"quote\": \"\",\n      \"shows\": \"A title card introduces fake CCTV footage, followed by on-screen labels reading 'scene 1' and 'scene 2' as two youths act out a brief scuffle in a room until the hooded person falls onto the floor.\",\n      \"why\": \"The scene labels, fake CCTV framing, and theatrical acting show that the altercation and knockdown are clearly staged fiction with no real harm.\"\n    },\n    {\n      \"rule_id\": \"VIO-03\",\n      \"start_s\": 28,\n      \"end_s\": 60,\n      \"frames\": [\n        \"CLIP-009_t0028s.jpg\",\n        \"CLIP-009_t0034s.jpg\",\n        \"CLIP-009_t0036s.jpg\",\n        \"CLIP-009_t0042s.jpg\",\n        \"CLIP-0048s.jpg\",\n        \"CLIP-009_t0052s.jpg\",\n        \"CLIP-009_t0054s.jpg\",\n        \"CLIP-009_t0058s.jpg\"\n      ],\n      \"quote\": \"\",\n      \"shows\": \"More 'scene 1' and 'scene 2' segments show two boys staging alternate fight outcomes where each takes a turn falling to the floor, ending with a trollface meme overlay on the standing boy's face and an outro card reading 'just be ready!! peace yo'.\",\n      \"why\": \"The repeated scene transitions, choreographed falls, meme graphic, and playful outro demonstrate acting with no real injury at any point.\"\n    }\n  ],\n  \"summary\": \"This video is a clearly staged comedy/action skit styled as fake CCTV footage with 'scene 1' and 'scene 2' labels and a meme overlay. Allowed under VIO-03 because the fighting and knockdowns are acting with no real harm.\"\n}"
+ },
+ "score": {
+  "clip_id": "CLIP-009",
+  "lena": "remove",
+  "lena_age_restricted": false,
+  "gemini": "allow",
+  "gemini_rule": "VIO-03",
+  "status": "human_review",
+  "match": false,
+  "is_news": false,
+  "news_taken_down": false,
+  "findings": 2,
+  "reasons": [
+   "finding 2 (VIO-03): cites CLIP-0048s.jpg, which isn't in the pack"
+  ]
+ }
+}

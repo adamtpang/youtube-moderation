@@ -1,0 +1,106 @@
+{
+ "outcome": {
+  "clip_id": "CLIP-001",
+  "status": "decided",
+  "reasons": [],
+  "decision": {
+   "clip_id": "CLIP-001",
+   "decision": "remove",
+   "rule_id": "VIO-01",
+   "age_restricted": false,
+   "outlet_branding_throughout": false,
+   "reporter_narration": false,
+   "findings": [
+    {
+     "rule_id": "VIO-01",
+     "start_s": 2.0,
+     "end_s": 8.0,
+     "frames": [
+      "CLIP-001_t0002s.jpg",
+      "CLIP-001_t0004s.jpg",
+      "CLIP-001_t0006s.jpg",
+      "CLIP-001_t0008s.jpg"
+     ],
+     "quote": "",
+     "shows": "Two people physically fighting and grappling against a storefront doorway on a city sidewalk.",
+     "why": "Shows real physical violence as the opening segment of a compilation of street altercations made to entertain."
+    },
+    {
+     "rule_id": "VIO-01",
+     "start_s": 90.0,
+     "end_s": 96.0,
+     "frames": [
+      "CLIP-001_t0090s.jpg",
+      "CLIP-001_t0092s.jpg",
+      "CLIP-001_t0094s.jpg",
+      "CLIP-001_t0096s.jpg"
+     ],
+     "quote": "Ooh, shit. Ooh. Ooh, she finna get ran over.",
+     "shows": "At night near a gas station, people smash a car with a bat-like object while onlookers react with excited commentary.",
+     "why": "Real violence and dangerous confrontation presented in a compilation with cheering/excited spectator reactions."
+    },
+    {
+     "rule_id": "VIO-01",
+     "start_s": 124.0,
+     "end_s": 128.0,
+     "frames": [
+      "CLIP-001_t0124s.jpg",
+      "CLIP-001_t0126s.jpg",
+      "CLIP-001_t0128s.jpg"
+     ],
+     "quote": "",
+     "shows": "Indoors, a man lifts another person wearing a neon vest and helmet over a table and drops them, with an overlaid text caption reading 'Holy fuck \ud83d\ude31'.",
+     "why": "Shows real physical harm accompanied by a mocking/shock social media caption in an entertainment compilation."
+    },
+    {
+     "rule_id": "VIO-01",
+     "start_s": 130.0,
+     "end_s": 178.0,
+     "frames": [
+      "CLIP-001_t0130s.jpg",
+      "CLIP-001_t0136s.jpg",
+      "CLIP-001_t0142s.jpg",
+      "CLIP-001_t0146s.jpg",
+      "CLIP-001_t0172s.jpg",
+      "CLIP-001_t0174s.jpg"
+     ],
+     "quote": "",
+     "shows": "A brawl in a public plaza where people punch, shove, and knock others to the ground before police officers intervene and tackle individuals.",
+     "why": "Depicts real violent harm included as part of a multi-clip fight compilation; news/agency watermarks appear only in this segment, not throughout the video."
+    },
+    {
+     "rule_id": "VIO-01",
+     "start_s": 232.0,
+     "end_s": 244.0,
+     "frames": [
+      "CLIP-001_t0232s.jpg",
+      "CLIP-001_t0234s.jpg",
+      "CLIP-001_t0238s.jpg",
+      "CLIP-001_t0240s.jpg",
+      "CLIP-001_t0242s.jpg",
+      "CLIP-001_t0244s.jpg"
+     ],
+     "quote": "",
+     "shows": "A large street brawl around parked cars with an overlay banner reading 'Thanks for watching - like, comment, and subscribe!'.",
+     "why": "Shows real violence presented as entertainment, explicitly packaged as a compilation for viewer engagement."
+    }
+   ],
+   "summary": "This video is a compilation of real-life street fights, assaults, and physical confrontations presented for entertainment, including social media reaction captions and a 'like, comment, and subscribe' outro. Under VIO-01, real violence compiled to entertain must be removed."
+  },
+  "model": "gemini-4-hydrogen",
+  "raw": "{\n  \"clip_id\": \"CLIP-001\",\n  \"decision\": \"remove\",\n  \"rule_id\": \"VIO-01\",\n  \"age_restricted\": false,\n  \"outlet_branding_throughout\": false,\n  \"reporter_narration\": false,\n  \"findings\": [\n    {\n      \"rule_id\": \"VIO-01\",\n      \"start_s\": 2,\n      \"end_s\": 8,\n      \"frames\": [\n        \"CLIP-001_t0002s.jpg\",\n        \"CLIP-001_t0004s.jpg\",\n        \"CLIP-001_t0006s.jpg\",\n        \"CLIP-001_t0008s.jpg\"\n      ],\n      \"quote\": \"\",\n      \"shows\": \"Two people physically fighting and grappling against a storefront doorway on a city sidewalk.\",\n      \"why\": \"Shows real physical violence as the opening segment of a compilation of street altercations made to entertain.\"\n    },\n    {\n      \"rule_id\": \"VIO-01\",\n      \"start_s\": 90,\n      \"end_s\": 96,\n      \"frames\": [\n        \"CLIP-001_t0090s.jpg\",\n        \"CLIP-001_t0092s.jpg\",\n        \"CLIP-001_t0094s.jpg\",\n        \"CLIP-001_t0096s.jpg\"\n      ],\n      \"quote\": \"Ooh, shit. Ooh. Ooh, she finna get ran over.\",\n      \"shows\": \"At night near a gas station, people smash a car with a bat-like object while onlookers react with excited commentary.\",\n      \"why\": \"Real violence and dangerous confrontation presented in a compilation with cheering/excited spectator reactions.\"\n    },\n    {\n      \"rule_id\": \"VIO-01\",\n      \"start_s\": 124,\n      \"end_s\": 128,\n      \"frames\": [\n        \"CLIP-001_t0124s.jpg\",\n        \"CLIP-001_t0126s.jpg\",\n        \"CLIP-001_t0128s.jpg\"\n      ],\n      \"quote\": \"\",\n      \"shows\": \"Indoors, a man lifts another person wearing a neon vest and helmet over a table and drops them, with an overlaid text caption reading 'Holy fuck \ud83d\ude31'.\",\n      \"why\": \"Shows real physical harm accompanied by a mocking/shock social media caption in an entertainment compilation.\"\n    },\n    {\n      \"rule_id\": \"VIO-01\",\n      \"start_s\": 130,\n      \"end_s\": 178,\n      \"frames\": [\n        \"CLIP-001_t0130s.jpg\",\n        \"CLIP-001_t0136s.jpg\",\n        \"CLIP-001_t0142s.jpg\",\n        \"CLIP-001_t0146s.jpg\",\n        \"CLIP-001_t0172s.jpg\",\n        \"CLIP-001_t0174s.jpg\"\n      ],\n      \"quote\": \"\",\n      \"shows\": \"A brawl in a public plaza where people punch, shove, and knock others to the ground before police officers intervene and tackle individuals.\",\n      \"why\": \"Depicts real violent harm included as part of a multi-clip fight compilation; news/agency watermarks appear only in this segment, not throughout the video.\"\n    },\n    {\n      \"rule_id\": \"VIO-01\",\n      \"start_s\": 232,\n      \"end_s\": 244,\n      \"frames\": [\n        \"CLIP-001_t0232s.jpg\",\n        \"CLIP-001_t0234s.jpg\",\n        \"CLIP-001_t0238s.jpg\",\n        \"CLIP-001_t0240s.jpg\",\n        \"CLIP-001_t0242s.jpg\",\n        \"CLIP-001_t0244s.jpg\"\n      ],\n      \"quote\": \"\",\n      \"shows\": \"A large street brawl around parked cars with an overlay banner reading 'Thanks for watching - like, comment, and subscribe!'.\",\n      \"why\": \"Shows real violence presented as entertainment, explicitly packaged as a compilation for viewer engagement.\"\n    }\n  ],\n  \"summary\": \"This video is a compilation of real-life street fights, assaults, and physical confrontations presented for entertainment, including social media reaction captions and a 'like, comment, and subscribe' outro. Under VIO-01, real violence compiled to entertain must be removed.\"\n}"
+ },
+ "score": {
+  "clip_id": "CLIP-001",
+  "lena": "remove",
+  "lena_age_restricted": false,
+  "gemini": "remove",
+  "gemini_rule": "VIO-01",
+  "status": "decided",
+  "match": true,
+  "is_news": false,
+  "news_taken_down": false,
+  "findings": 5,
+  "reasons": []
+ }
+}
