@@ -13,3 +13,6 @@ __pycache__/
 02-evidence-packs/packs/
 02-evidence-packs/videos/
 02-evidence-packs/packs_run.log
+
+# Videos uploaded through the page, and their packs
+05-upload-decision-page/uploads/
