@@ -8,10 +8,10 @@ cp .env.example .env                  # then paste your Gemini key into .env
 python decide.py --dry-run            # builds every prompt, calls nothing
 python decide.py CLIP-007             # one clip
 python decide.py                      # all 12
-python -m pytest                      # 16 tests, Gemini faked, no key needed
+python -m pytest                      # 18 tests, Gemini faked, no key needed
 ```
 
-Each result is written to `output/<clip_id>.json` (kept local) with a status: `decided` or `human_review`, and the reasons.
+Each result is written to `output/<clip_id>.json` (kept local) with a status: `decided` or `human_review`, and the reasons. **[RUN.md](RUN.md)** shows a real run on CLIP-007.
 
 ## What every finding must include
 

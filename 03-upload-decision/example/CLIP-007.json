@@ -1,0 +1,17 @@
+{
+ "clip_id": "CLIP-007",
+ "status": "decided",
+ "reasons": [],
+ "decision": {
+  "clip_id": "CLIP-007",
+  "decision": "allow",
+  "rule_id": "NONE-00",
+  "age_restricted": false,
+  "outlet_branding_throughout": true,
+  "reporter_narration": true,
+  "findings": [],
+  "summary": "This Al Jazeera news report discusses the economic impact of post-election protests in Jakarta through interviews and street scenes. While brief nighttime footage shows fires, smoke, and riot police from a distance along with aftermath cleanup, no real harm or injuries are depicted, so the video is allowed under NONE-00."
+ },
+ "model": "gemini-4-hydrogen",
+ "raw": "{\"clip_id\": \"CLIP-007\", \"decision\": \"allow\", \"rule_id\": \"NONE-00\", \"age_restricted\": false, \"outlet_branding_throughout\": true, \"reporter_narration\": true, \"findings\": [], \"summary\": \"This Al Jazeera news report discusses the economic impact of post-election protests in Jakarta through interviews and street scenes. While brief nighttime footage shows fires, smoke, and riot police from a distance along with aftermath cleanup, no real harm or injuries are depicted, so the video is allowed under NONE-00.\"}"
+}
