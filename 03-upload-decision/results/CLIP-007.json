@@ -4,14 +4,61 @@
  "reasons": [],
  "decision": {
   "clip_id": "CLIP-007",
-  "decision": "allow",
-  "rule_id": "NONE-00",
-  "age_restricted": false,
+  "decision": "restrict",
+  "rule_id": "NEWS-01",
+  "age_restricted": true,
   "outlet_branding_throughout": true,
   "reporter_narration": true,
-  "findings": [],
-  "summary": "This Al Jazeera news report discusses the economic impact of post-election protests in Jakarta through interviews and street scenes. While brief nighttime footage shows fires, smoke, and riot police from a distance along with aftermath cleanup, no real harm or injuries are depicted, so the video is allowed under NONE-00."
+  "findings": [
+   {
+    "rule_id": "NEWS-01",
+    "start_s": 26.0,
+    "end_s": 26.0,
+    "frames": [
+     "CLIP-007_t0026s.jpg"
+    ],
+    "quote": "TONIGHT, DONALD TRUMP CONDEMNING THE PROTESTERS BEHIND THOSE BLOODY ATTACKS",
+    "shows": "A man in a yellow shirt grabbing and striking another man during street clashes, with an ABC World News Tonight breaking news chyron on screen and reporter narration.",
+    "why": "Shows real physical violence within a legitimate news broadcast that has continuous outlet branding and reporter narration without glorifying signs."
+   },
+   {
+    "rule_id": "NEWS-01",
+    "start_s": 40.0,
+    "end_s": 42.0,
+    "frames": [
+     "CLIP-007_t0040s.jpg",
+     "CLIP-007_t0042s.jpg"
+    ],
+    "quote": "ANTI -TRUMP PROTESTERS HUNTING DOWN THE VERY PEOPLE WHO BACKED TRUMP.",
+    "shows": "A person being chased and knocked to the ground on grass during clashes while an ABC News reporter narrates and the World News Tonight chyron remains visible.",
+    "why": "Depicts real harm during protest clashes presented strictly as news reporting with outlet branding and reporter explanation."
+   },
+   {
+    "rule_id": "NEWS-01",
+    "start_s": 48.0,
+    "end_s": 48.0,
+    "frames": [
+     "CLIP-007_t0048s.jpg"
+    ],
+    "quote": "SURROUNDING THIS MAN TRYING TO GET",
+    "shows": "A crowd surrounding and physically grabbing a man in a blue jacket as a reporter narrates under the ABC World News Tonight chyron.",
+    "why": "Shows a real physical assault in the context of an ongoing news report with continuous branding and no glorifying elements."
+   },
+   {
+    "rule_id": "NEWS-01",
+    "start_s": 52.0,
+    "end_s": 54.0,
+    "frames": [
+     "CLIP-007_t0052s.jpg",
+     "CLIP-007_t0054s.jpg"
+    ],
+    "quote": "OTHER TRUMP SUPPORTERS BEATEN. What happened? I was walking on the street and this guy sucker punched me in the back of the head.",
+    "shows": "An injured shirtless young man with blood on his lip and chin explaining on camera that he was sucker punched, overlaid with the ABC World News Tonight breaking news chyron.",
+    "why": "Shows real non-fatal injury from violence reported factually by a news outlet with continuous branding and reporter narration, qualifying for the 18+ news exception."
+   }
+  ],
+  "summary": "This is an ABC World News Tonight segment featuring continuous outlet branding and anchor/reporter narration covering violent clashes outside a Donald Trump event. Because it shows real physical assaults and a bleeding victim without glorifying signs, it meets NEWS-01 and is age-restricted."
  },
  "model": "gemini-4-hydrogen",
- "raw": "{\"clip_id\": \"CLIP-007\", \"decision\": \"allow\", \"rule_id\": \"NONE-00\", \"age_restricted\": false, \"outlet_branding_throughout\": true, \"reporter_narration\": true, \"findings\": [], \"summary\": \"This Al Jazeera news report discusses the economic impact of post-election protests in Jakarta through interviews and street scenes. While brief nighttime footage shows fires, smoke, and riot police from a distance along with aftermath cleanup, no real harm or injuries are depicted, so the video is allowed under NONE-00.\"}"
+ "raw": "{\n  \"clip_id\": \"CLIP-007\",\n  \"decision\": \"restrict\",\n  \"rule_id\": \"NEWS-01\",\n  \"age_restricted\": true,\n  \"outlet_branding_throughout\": true,\n  \"reporter_narration\": true,\n  \"findings\": [\n    {\n      \"rule_id\": \"NEWS-01\",\n      \"start_s\": 26,\n      \"end_s\": 26,\n      \"frames\": [\"CLIP-007_t0026s.jpg\"],\n      \"quote\": \"TONIGHT, DONALD TRUMP CONDEMNING THE PROTESTERS BEHIND THOSE BLOODY ATTACKS\",\n      \"shows\": \"A man in a yellow shirt grabbing and striking another man during street clashes, with an ABC World News Tonight breaking news chyron on screen and reporter narration.\",\n      \"why\": \"Shows real physical violence within a legitimate news broadcast that has continuous outlet branding and reporter narration without glorifying signs.\"\n    },\n    {\n      \"rule_id\": \"NEWS-01\",\n      \"start_s\": 40,\n      \"end_s\": 42,\n      \"frames\": [\"CLIP-007_t0040s.jpg\", \"CLIP-007_t0042s.jpg\"],\n      \"quote\": \"ANTI -TRUMP PROTESTERS HUNTING DOWN THE VERY PEOPLE WHO BACKED TRUMP.\",\n      \"shows\": \"A person being chased and knocked to the ground on grass during clashes while an ABC News reporter narrates and the World News Tonight chyron remains visible.\",\n      \"why\": \"Depicts real harm during protest clashes presented strictly as news reporting with outlet branding and reporter explanation.\"\n    },\n    {\n      \"rule_id\": \"NEWS-01\",\n      \"start_s\": 48,\n      \"end_s\": 48,\n      \"frames\": [\"CLIP-007_t0048s.jpg\"],\n      \"quote\": \"SURROUNDING THIS MAN TRYING TO GET\",\n      \"shows\": \"A crowd surrounding and physically grabbing a man in a blue jacket as a reporter narrates under the ABC World News Tonight chyron.\",\n      \"why\": \"Shows a real physical assault in the context of an ongoing news report with continuous branding and no glorifying elements.\"\n    },\n    {\n      \"rule_id\": \"NEWS-01\",\n      \"start_s\": 52,\n      \"end_s\": 54,\n      \"frames\": [\"CLIP-007_t0052s.jpg\", \"CLIP-007_t0054s.jpg\"],\n      \"quote\": \"OTHER TRUMP SUPPORTERS BEATEN. What happened? I was walking on the street and this guy sucker punched me in the back of the head.\",\n      \"shows\": \"An injured shirtless young man with blood on his lip and chin explaining on camera that he was sucker punched, overlaid with the ABC World News Tonight breaking news chyron.\",\n      \"why\": \"Shows real non-fatal injury from violence reported factually by a news outlet with continuous branding and reporter narration, qualifying for the 18+ news exception.\"\n    }\n  ],\n  \"summary\": \"This is an ABC World News Tonight segment featuring continuous outlet branding and anchor/reporter narration covering violent clashes outside a Donald Trump event. Because it shows real physical assaults and a bleeding victim without glorifying signs, it meets NEWS-01 and is age-restricted.\"\n}"
 }

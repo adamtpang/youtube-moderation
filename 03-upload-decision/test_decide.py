@@ -149,6 +149,27 @@ def test_quotes_only_count_from_trusted_speech_at_that_time(packs):
     assert not quote_in_transcript("thanks", pack, 8, 9)                       # flagged as not speech
 
 
+def test_a_quote_may_run_past_the_moment_but_must_begin_in_it(packs):
+    """Gemini cites one instant and quotes the whole sentence that starts there."""
+    from pack import load_pack
+    pack = load_pack(packs / CLIP / "pack.json")
+    assert quote_in_transcript("Police cleared the square", pack, 2, 2)        # begins at 4.0, runs to 5.7
+    assert not quote_in_transcript("the square", pack, 0, 2)                   # begins at 5.0: too late
+    assert not quote_in_transcript("Police cleared the square", pack, 8, 9)    # began before the moment
+    assert not quote_in_transcript("Police stormed the square", pack, 4, 6)    # not what was said
+
+
+def test_recheck_runs_the_checks_again_without_calling_gemini(packs):
+    from decide import recheck
+    good = {"clip_id": CLIP, "status": "human_review", "reasons": ["an old reason"], "model": "m",
+            "raw": json.dumps(answer())}
+    assert recheck(good, packs).status == "decided"
+    bad = dict(good, raw=json.dumps(answer(decision="remove")))
+    assert recheck(bad, packs).status == "human_review"
+    failed = {"clip_id": CLIP, "status": "human_review", "reasons": ["Gemini call failed"], "model": "m"}
+    assert recheck(failed, packs).reasons == ["Gemini call failed"]            # nothing to check again
+
+
 def test_news_is_never_removed_without_a_person(packs):
     a = answer(decision="remove", rule_id="VIO-01", age_restricted=False)
     a["findings"][0]["rule_id"] = "VIO-01"

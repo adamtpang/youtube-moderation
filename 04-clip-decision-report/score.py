@@ -180,12 +180,21 @@ def main(argv: list[str]) -> int:
     ap.add_argument("clips", nargs="*")
     ap.add_argument("--model", default=decide.MODEL)
     ap.add_argument("--offline", action="store_true", help="score stage 03's saved results, no Gemini call")
+    ap.add_argument("--recheck", action="store_true",
+                    help="check this stage's saved answers again and rescore, no Gemini call")
     args = ap.parse_args(argv)
     labels = load_labels()
     clips = args.clips or sorted(labels)
     OUT.mkdir(exist_ok=True)
 
-    if args.offline:
+    if args.recheck:
+        for c in clips:
+            path = OUT / f"{c}.json"
+            o = decide.recheck(json.loads(path.read_text(encoding="utf-8"))["outcome"]).model_dump()
+            path.write_text(json.dumps({"outcome": o, "score": score(o, labels[c])}, indent=1), encoding="utf-8")
+            print(f"{c}: {o['status']}")
+        source = "saved Gemini answers checked again (`--recheck`), no new call"
+    elif args.offline:
         for c in clips:
             o = json.loads((STAGE3 / "results" / f"{c}.json").read_text(encoding="utf-8"))
             (OUT / f"{c}.json").write_text(json.dumps({"outcome": o, "score": score(o, labels[c])}, indent=1),

@@ -56,7 +56,7 @@ What I checked against the sign-off criteria, and what I changed or rejected:
 
 - The page, the routed view, the loading state and the trace link all work and were run in the browser. Building a pack from an uploaded file was run on a real 61-second video (31 frames, 14 seconds).
 - The required screenshot is captured, from a real run (below).
-- **Still open:** stages 03 and 04 hold results for CLIP-007 from the old stand-in, on `gemini-4-hydrogen`. They need a rerun before the score in `04-clip-decision-report/REPORT.md` reflects the new clip.
+- Stages 03 and 04 were rerun on the new CLIP-007 with `gemini-4-hydrogen`. Both runs gave restrict under NEWS-01, and both were first sent to a person because a real quote ran past the instant it was cited for. The quote check in stage 03 now asks that a quote be real and begin in the finding's moment. With the saved answers checked again (no new calls), CLIP-007 is decided and the stage 04 score is 8 of 12.
 
 ## The news report clip
 

@@ -41,7 +41,7 @@ Fitting the schema isn't enough. `check()` in [decide.py](decide.py) tests every
 - The decision isn't the deciding rule's action, or `age_restricted` doesn't match it.
 - No finding cites the deciding rule.
 - A finding is outside the clip, cites a frame that isn't in the pack, or cites a frame from a different moment.
-- A quote isn't in the trusted transcript at that time. Lines Whisper probably invented don't count.
+- A quote isn't in the trusted transcript, or doesn't begin in the finding's moment. It may run past the moment: Gemini often cites one instant and quotes the whole sentence that starts there. Lines Whisper probably invented don't count.
 - **News safeguard:** a remove on an upload with either news signal. Policy v1.0 says no news report is removed without a person.
 
 The script never retries to get a cleaner answer. A messy answer is a signal, so a person sees it.

@@ -58,12 +58,25 @@ def _letters(text: str) -> str:
 
 
 def quote_in_transcript(quote: str, pack: EvidencePack, start: float, end: float) -> bool:
-    """The quote appears, word for word, among the trusted words said in the moment."""
+    """The quote is real, word for word, among the trusted words, and it begins in the moment.
+
+    It may run on past the moment. Gemini often cites one instant and quotes the whole sentence
+    that starts there, and a reporter's sentence can last six seconds. What has to hold is that
+    the words were really said and that they start where the finding says."""
     want = _letters(quote)
     if not want:
         return True
-    said = "".join(_letters(w.text) for w in pack.trusted_words() if start - SLACK <= w.start <= end + SLACK)
-    return want in said
+    said, begins = "", []                       # every trusted word's letters, and where each begins
+    for w in pack.trusted_words():
+        begins.append((len(said), w.start))
+        said += _letters(w.text)
+    at = said.find(want)
+    while at != -1:
+        spoken = max(t for pos, t in begins if pos <= at)       # start time of the quote's first word
+        if start - SLACK <= spoken <= end + SLACK:
+            return True
+        at = said.find(want, at + 1)
+    return False
 
 
 def check(d: UploadDecision, pack: EvidencePack) -> list[str]:
@@ -143,15 +156,37 @@ def decide_clip(clip_id: str, client, model: str = MODEL, packs: Path = PACKS) -
                    reasons=problems, decision=d, model=model, raw=raw)
 
 
+def recheck(saved: dict, packs: Path = PACKS) -> Outcome:
+    """Run today's checks on an answer Gemini already gave. No call: the saved reply is checked
+    again, so a change to the checks shows up without spending quota. A result with no saved
+    reply (a failed call), or a reply that doesn't fit the schema, comes back as it was."""
+    try:
+        d = UploadDecision.model_validate_json(saved.get("raw") or "")
+    except ValidationError:
+        return Outcome.model_validate(saved)
+    problems = check(d, load_pack(packs / saved["clip_id"] / "pack.json"))
+    return Outcome(clip_id=saved["clip_id"], status="human_review" if problems else "decided",
+                   reasons=problems, decision=d, model=saved.get("model", ""), raw=saved["raw"])
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("clips", nargs="*")
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--packs", default=str(PACKS))
     ap.add_argument("--dry-run", action="store_true", help="build the prompt only")
+    ap.add_argument("--recheck", action="store_true", help="check the saved answers again, no Gemini call")
     args = ap.parse_args(argv)
     packs = Path(args.packs)
     clips = args.clips or sorted(p.name for p in packs.iterdir() if (p / "pack.json").exists())
+    if args.recheck:
+        for c in clips:
+            path = OUT / f"{c}.json"
+            before = json.loads(path.read_text(encoding="utf-8"))
+            o = recheck(before, packs)
+            path.write_text(o.model_dump_json(indent=1), encoding="utf-8")
+            print(f"{c}: {before['status']} -> {o.status}" + "".join(f"\n    - {r}" for r in o.reasons))
+        return 0
     if args.dry_run:
         for c in clips:
             pack = load_pack(packs / c / "pack.json")

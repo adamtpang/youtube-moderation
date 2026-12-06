@@ -8,6 +8,7 @@ cp .env.example .env            # then fill in GEMINI_API_KEY and LANGSMITH_API_
 python score.py                 # all 12, live and traced, then REPORT.md
 python score.py CLIP-004        # one clip; the others keep their last result
 python score.py --offline       # score stage 03's saved results: no Gemini call, no trace
+python score.py --recheck       # check this stage's saved answers again and rescore: no Gemini call
 python -m pytest                # Gemini faked, tracing off, no keys needed
 ```
 

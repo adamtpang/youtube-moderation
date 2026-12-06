@@ -30,4 +30,4 @@ The prompt was not tuned to make Gemini agree with Lena. The next stage scores G
 
 ## Tests
 
-`python -m pytest` in this folder: 20 passed. Gemini is faked, so they run without a key. They cover a clean answer being decided, and every way an answer goes to a person: broken JSON, a missing field, an empty answer, a failed call, a decision that isn't the rule's action, no finding for the deciding rule, a frame that isn't in the pack or is from another moment, a moment past the end, an end before the start, an invented quote, and a remove on news.
+`python -m pytest` in this folder: 22 passed. Gemini is faked, so they run without a key. They cover a clean answer being decided, and every way an answer goes to a person: broken JSON, a missing field, an empty answer, a failed call, a decision that isn't the rule's action, no finding for the deciding rule, a frame that isn't in the pack or is from another moment, a moment past the end, an end before the start, an invented quote, and a remove on news.

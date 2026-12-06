@@ -5,28 +5,65 @@
   "reasons": [],
   "decision": {
    "clip_id": "CLIP-007",
-   "decision": "allow",
-   "rule_id": "NONE-00",
-   "age_restricted": false,
+   "decision": "restrict",
+   "rule_id": "NEWS-01",
+   "age_restricted": true,
    "outlet_branding_throughout": true,
    "reporter_narration": true,
-   "findings": [],
-   "summary": "This Al Jazeera news report discusses the economic impact of post-election protests in Jakarta through interviews and street scenes. While brief nighttime footage shows fires, smoke, and riot police from a distance along with aftermath cleanup, no real harm or injuries are depicted, so the video is allowed under NONE-00."
+   "findings": [
+    {
+     "rule_id": "NEWS-01",
+     "start_s": 26.0,
+     "end_s": 26.0,
+     "frames": [
+      "CLIP-007_t0026s.jpg"
+     ],
+     "quote": "TONIGHT, DONALD TRUMP CONDEMNING THE PROTESTERS BEHIND THOSE BLOODY ATTACKS",
+     "shows": "A man in a yellow shirt strikes or shoves another man in a crowd outside a venue while an ABC News breaking news chyron reads BLOODY CLASHES and a correspondent narrates.",
+     "why": "Shows real physical harm within an ABC World News Tonight report that maintains outlet branding throughout and has reporter narration explaining the footage without any glorifying signs."
+    },
+    {
+     "rule_id": "NEWS-01",
+     "start_s": 40.0,
+     "end_s": 48.0,
+     "frames": [
+      "CLIP-007_t0040s.jpg",
+      "CLIP-007_t0042s.jpg",
+      "CLIP-007_t0048s.jpg"
+     ],
+     "quote": "ANTI -TRUMP PROTESTERS HUNTING DOWN THE VERY PEOPLE WHO BACKED TRUMP. PELTING A WOMAN WITH EGGS. SURROUNDING THIS MAN TRYING TO GET AWAY.",
+     "shows": "Protesters chase and knock a person in a red shirt down onto the grass and later surround and grab at people in the street, accompanied by ABC News chyrons and correspondent narration.",
+     "why": "Depicts real assaults during street clashes inside a genuine news broadcast with continuous outlet branding and reporter explanation, with no replays, slow motion, hype music, or mocking captions."
+    },
+    {
+     "rule_id": "NEWS-01",
+     "start_s": 52.0,
+     "end_s": 54.0,
+     "frames": [
+      "CLIP-007_t0052s.jpg",
+      "CLIP-007_t0054s.jpg"
+     ],
+     "quote": "What happened? I was walking on the street and this guy",
+     "shows": "A shirtless young man with blood dripping from his mouth and chin and blood on his chest describes being punched while speaking on camera under the ABC World News Tonight chyron.",
+     "why": "Shows a real, non-fatal injury resulting from an assault within a real news report featuring continuous outlet branding and reporter context without glorification."
+    }
+   ],
+   "summary": "This ABC World News Tonight broadcast reports on violent clashes outside a Donald Trump rally in San Jose, showing real assaults and a bleeding injury. Because it is a genuine news report with outlet branding throughout, anchor and reporter narration, and no glorifying signs, it qualifies under NEWS-01 and is age-restricted."
   },
   "model": "gemini-4-hydrogen",
-  "raw": "{\"clip_id\": \"CLIP-007\", \"decision\": \"allow\", \"rule_id\": \"NONE-00\", \"age_restricted\": false, \"outlet_branding_throughout\": true, \"reporter_narration\": true, \"findings\": [], \"summary\": \"This Al Jazeera news report discusses the economic impact of post-election protests in Jakarta through interviews and street scenes. While brief nighttime footage shows fires, smoke, and riot police from a distance along with aftermath cleanup, no real harm or injuries are depicted, so the video is allowed under NONE-00.\"}"
+  "raw": "{\n  \"clip_id\": \"CLIP-007\",\n  \"decision\": \"restrict\",\n  \"rule_id\": \"NEWS-01\",\n  \"age_restricted\": true,\n  \"outlet_branding_throughout\": true,\n  \"reporter_narration\": true,\n  \"findings\": [\n    {\n      \"rule_id\": \"NEWS-01\",\n      \"start_s\": 26,\n      \"end_s\": 26,\n      \"frames\": [\n        \"CLIP-007_t0026s.jpg\"\n      ],\n      \"quote\": \"TONIGHT, DONALD TRUMP CONDEMNING THE PROTESTERS BEHIND THOSE BLOODY ATTACKS\",\n      \"shows\": \"A man in a yellow shirt strikes or shoves another man in a crowd outside a venue while an ABC News breaking news chyron reads BLOODY CLASHES and a correspondent narrates.\",\n      \"why\": \"Shows real physical harm within an ABC World News Tonight report that maintains outlet branding throughout and has reporter narration explaining the footage without any glorifying signs.\"\n    },\n    {\n      \"rule_id\": \"NEWS-01\",\n      \"start_s\": 40,\n      \"end_s\": 48,\n      \"frames\": [\n        \"CLIP-007_t0040s.jpg\",\n        \"CLIP-007_t0042s.jpg\",\n        \"CLIP-007_t0048s.jpg\"\n      ],\n      \"quote\": \"ANTI -TRUMP PROTESTERS HUNTING DOWN THE VERY PEOPLE WHO BACKED TRUMP. PELTING A WOMAN WITH EGGS. SURROUNDING THIS MAN TRYING TO GET AWAY.\",\n      \"shows\": \"Protesters chase and knock a person in a red shirt down onto the grass and later surround and grab at people in the street, accompanied by ABC News chyrons and correspondent narration.\",\n      \"why\": \"Depicts real assaults during street clashes inside a genuine news broadcast with continuous outlet branding and reporter explanation, with no replays, slow motion, hype music, or mocking captions.\"\n    },\n    {\n      \"rule_id\": \"NEWS-01\",\n      \"start_s\": 52,\n      \"end_s\": 54,\n      \"frames\": [\n        \"CLIP-007_t0052s.jpg\",\n        \"CLIP-007_t0054s.jpg\"\n      ],\n      \"quote\": \"What happened? I was walking on the street and this guy\",\n      \"shows\": \"A shirtless young man with blood dripping from his mouth and chin and blood on his chest describes being punched while speaking on camera under the ABC World News Tonight chyron.\",\n      \"why\": \"Shows a real, non-fatal injury resulting from an assault within a real news report featuring continuous outlet branding and reporter context without glorification.\"\n    }\n  ],\n  \"summary\": \"This ABC World News Tonight broadcast reports on violent clashes outside a Donald Trump rally in San Jose, showing real assaults and a bleeding injury. Because it is a genuine news report with outlet branding throughout, anchor and reporter narration, and no glorifying signs, it qualifies under NEWS-01 and is age-restricted.\"\n}"
  },
  "score": {
   "clip_id": "CLIP-007",
   "lena": "restrict",
   "lena_age_restricted": true,
-  "gemini": "allow",
-  "gemini_rule": "NONE-00",
+  "gemini": "restrict",
+  "gemini_rule": "NEWS-01",
   "status": "decided",
-  "match": false,
+  "match": true,
   "is_news": true,
   "news_taken_down": false,
-  "findings": 0,
+  "findings": 3,
   "reasons": []
  }
 }
