@@ -192,3 +192,11 @@ def test_the_projects_env_key_beats_one_left_in_the_shell(tmp_path, monkeypatch)
     monkeypatch.setattr(decide, "HERE", tmp_path)
     monkeypatch.setenv("GEMINI_API_KEY", "old-shell-key")
     assert decide.load_key() == "from-dotenv"
+
+
+def test_an_end_before_the_start_fails_the_schema(packs):
+    a = answer()
+    a["findings"][0]["start_s"], a["findings"][0]["end_s"] = 6.0, 4.0
+    o, _ = run(packs, a)
+    assert o.status == "human_review" and o.decision is None
+    assert "before it starts" in " ".join(o.reasons) and o.raw

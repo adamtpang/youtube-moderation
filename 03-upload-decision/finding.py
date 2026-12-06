@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 # The 14 rule IDs of moderation policy v1.0 (01-moderation-policy/policy.py).
 RuleId = Literal["CSAM-ADJ-01", "CSAM-ADJ-02", "SH-01", "SH-02", "VIO-01", "VIO-02", "NEWS-01",
@@ -30,6 +30,13 @@ class Finding(BaseModel):
                                    "matter to the rule. Empty string if nothing relevant is said.")
     shows: str = Field(description="What is on screen or heard at this moment, in plain words.")
     why: str = Field(description="Why this moment meets the rule's condition.")
+
+    @model_validator(mode="after")
+    def in_order(self):
+        # Not in the JSON schema Gemini gets, so a backwards moment fails here, as a schema failure
+        if self.end_s < self.start_s:
+            raise ValueError(f"ends at {self.end_s:g}s, before it starts at {self.start_s:g}s")
+        return self
 
 
 class UploadDecision(BaseModel):
