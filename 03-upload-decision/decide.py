@@ -98,12 +98,13 @@ def check(d: UploadDecision, pack: EvidencePack) -> list[str]:
 # ---------- calling Gemini ----------
 
 def load_key() -> str:
+    """The key in this project's .env wins over a GEMINI_API_KEY left in the shell by another project."""
     for env in (HERE / ".env", HERE.parent / ".env"):
         if env.exists():
-            for line in env.read_text(encoding="utf-8").splitlines():
+            for line in env.read_text(encoding="utf-8-sig").splitlines():
                 k, _, v = line.partition("=")
                 if k.strip() == "GEMINI_API_KEY" and v.strip():
-                    os.environ.setdefault("GEMINI_API_KEY", v.strip().strip('"\''))
+                    return v.strip().strip('"\'')
     key = os.environ.get("GEMINI_API_KEY", "")
     if not key:
         sys.exit("No GEMINI_API_KEY. Copy .env.example to .env in this folder and paste your key "

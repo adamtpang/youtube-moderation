@@ -184,3 +184,11 @@ def test_check_passes_a_clean_decision(packs):
     from pack import load_pack
     pack = load_pack(packs / CLIP / "pack.json")
     assert check(UploadDecision.model_validate(answer()), pack) == []
+
+
+def test_the_projects_env_key_beats_one_left_in_the_shell(tmp_path, monkeypatch):
+    import decide
+    (tmp_path / ".env").write_text("GEMINI_API_KEY=from-dotenv\n", encoding="utf-8")
+    monkeypatch.setattr(decide, "HERE", tmp_path)
+    monkeypatch.setenv("GEMINI_API_KEY", "old-shell-key")
+    assert decide.load_key() == "from-dotenv"
