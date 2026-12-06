@@ -4,7 +4,7 @@ An upload filter almost took down a real news report. This repo builds the rules
 
 Built for a 0.university work simulation, with Python, Pydantic, FFmpeg, faster-whisper, the Gemini API and Claude Code. The data is simulated, and this project isn't affiliated with or endorsed by YouTube.
 
-**Site:** youtube-moderation.vercel.app is reserved and goes live with a later stage.
+**Site:** [youtube-moderation.vercel.app](https://youtube-moderation.vercel.app)
 
 ## Results so far
 
